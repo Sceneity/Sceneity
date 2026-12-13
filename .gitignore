@@ -16,6 +16,7 @@ pnpm-debug.log*
 server/uploads/
 client/dist/
 admin/dist/
+.cloudflare/
 
 .DS_Store
 .idea/
