@@ -1,0 +1,272 @@
+/**
+ * Utility Component Styles - Badge, Spinner, Tabs, Tooltip
+ */
+
+/* ═══════════════════════════════════════════════════════════
+   BADGE
+   ═══════════════════════════════════════════════════════════ */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.badge-sm {
+    padding: 2px 8px;
+    font-size: 11px;
+}
+
+.badge-default {
+    background: rgba(255, 255, 255, 0.1);
+    color: #888;
+}
+
+.badge-primary {
+    background: rgba(139, 92, 246, 0.15);
+    color: #a78bfa;
+}
+
+.badge-success {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+.badge-warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+}
+
+.badge-danger {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+.badge-dot-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: badgePulse 2s infinite;
+}
+
+@keyframes badgePulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SPINNER
+   ═══════════════════════════════════════════════════════════ */
+
+.spinner {
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-top-color: currentColor;
+    animation: spinnerRotate 0.8s linear infinite;
+}
+
+.spinner-sm {
+    width: 16px;
+    height: 16px;
+}
+
+.spinner-md {
+    width: 24px;
+    height: 24px;
+}
+
+.spinner-lg {
+    width: 40px;
+    height: 40px;
+    border-width: 3px;
+}
+
+.spinner-primary {
+    color: #8b5cf6;
+}
+
+.spinner-white {
+    color: white;
+}
+
+@keyframes spinnerRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TABS
+   ═══════════════════════════════════════════════════════════ */
+
+.tabs {
+    display: flex;
+    gap: 4px;
+}
+
+.tabs-full {
+    width: 100%;
+}
+
+.tabs-full .tab-item {
+    flex: 1;
+}
+
+.tab-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: transparent;
+    border: none;
+    color: #888;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 8px;
+}
+
+.tab-item:hover:not(:disabled) {
+    color: #ccc;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-item.active {
+    color: #fff;
+    background: rgba(139, 92, 246, 0.15);
+}
+
+.tab-item:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.tab-icon {
+    display: flex;
+    align-items: center;
+}
+
+.tab-badge {
+    padding: 2px 6px;
+    background: rgba(139, 92, 246, 0.2);
+    color: #a78bfa;
+    font-size: 11px;
+    border-radius: 10px;
+}
+
+/* Pills Variant */
+.tabs-pills .tab-item {
+    border-radius: 20px;
+}
+
+.tabs-pills .tab-item.active {
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: white;
+}
+
+/* Underline Variant */
+.tabs-underline {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    gap: 0;
+}
+
+.tabs-underline .tab-item {
+    border-radius: 0;
+    padding: 12px 20px;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+}
+
+.tabs-underline .tab-item.active {
+    background: transparent;
+    color: #8b5cf6;
+    border-bottom-color: #8b5cf6;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TOOLTIP
+   ═══════════════════════════════════════════════════════════ */
+
+.tooltip-wrapper {
+    position: relative;
+    display: inline-flex;
+}
+
+.tooltip-content {
+    position: absolute;
+    z-index: 1000;
+    padding: 8px 12px;
+    background: rgba(30, 30, 40, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #eee;
+    font-size: 13px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.95);
+    transition: all 0.15s ease;
+    pointer-events: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.tooltip-wrapper:hover .tooltip-content {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.tooltip-top {
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.95);
+}
+
+.tooltip-wrapper:hover .tooltip-top {
+    transform: translateX(-50%) scale(1);
+}
+
+.tooltip-bottom {
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.95);
+}
+
+.tooltip-wrapper:hover .tooltip-bottom {
+    transform: translateX(-50%) scale(1);
+}
+
+.tooltip-left {
+    right: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%) scale(0.95);
+}
+
+.tooltip-wrapper:hover .tooltip-left {
+    transform: translateY(-50%) scale(1);
+}
+
+.tooltip-right {
+    left: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%) scale(0.95);
+}
+
+.tooltip-wrapper:hover .tooltip-right {
+    transform: translateY(-50%) scale(1);
+}

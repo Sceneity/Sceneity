@@ -1,0 +1,82 @@
+# Sceneity robots.txt
+# https://www.robotstxt.org/
+
+User-agent: *
+Allow: /
+Allow: /landing
+Allow: /chat
+Allow: /image
+Allow: /video
+Allow: /audio
+Allow: /create
+Allow: /pricing
+Allow: /credits
+Allow: /credit-consumption
+Allow: /contact
+Allow: /privacy
+Allow: /terms
+Allow: /refund-policy
+Allow: /subscription-policy
+Allow: /credit-usage-policy
+Allow: /content-policy
+Allow: /copyright-policy
+Allow: /acceptable-use
+Allow: /cookie-policy
+
+# Disallow private user workspaces, auth endpoints, admin panels, and backend APIs
+Disallow: /api/
+Disallow: /admin/
+Disallow: /uploads/
+Disallow: /c/
+Disallow: /new
+Disallow: /auth
+Disallow: /auth/
+Disallow: /auth/success
+Disallow: /help
+Disallow: /checkout/
+Disallow: /settings
+Disallow: /settings/
+Disallow: /setting
+Disallow: /setting/
+Disallow: /image-editor/
+Disallow: /image-editor
+Disallow: /video-editor/
+Disallow: /video-editor
+Disallow: /flow
+Disallow: /flow/
+Disallow: /storyboard
+Disallow: /storyboard/
+
+# Search Engine Crawlers
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 5
+
+User-agent: Yandex
+Allow: /
+Crawl-delay: 10
+
+# AI Crawlers - block training data scraping
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+Sitemap: https://sceneity.com/sitemap.xml

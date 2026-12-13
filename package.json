@@ -1,0 +1,26 @@
+{
+  "name": "ai-studio-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "client",
+    "admin",
+    "server"
+  ],
+  "scripts": {
+    "build:shared": "npm --workspace=shared run build",
+    "build:client": "npm --workspace=client run build",
+    "build:admin": "npm --workspace=admin run build",
+    "build:server": "npm --workspace=server run build",
+    "build": "npm run build:shared && npm run build:server && npm run build:client && npm run build:admin",
+    "typecheck:shared": "npm --workspace=shared run typecheck",
+    "typecheck:client": "npm --workspace=client run typecheck",
+    "typecheck:admin": "npm --workspace=admin run typecheck",
+    "typecheck:server": "npm --workspace=server run typecheck",
+    "typecheck": "npm run typecheck:shared && npm run typecheck:server && npm run typecheck:client && npm run typecheck:admin",
+    "lint:client": "npm --workspace=client run lint",
+    "lint:admin": "npm --workspace=admin run lint",
+    "test:server": "npm --workspace=server test"
+  }
+}

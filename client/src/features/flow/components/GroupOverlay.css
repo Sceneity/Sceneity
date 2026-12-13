@@ -1,0 +1,92 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   GroupOverlay Component Styles (Plain CSS)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.flow-group-overlay {
+    position: absolute;
+    left: var(--group-x, 0px);
+    top: var(--group-y, 0px);
+    width: var(--group-width, auto);
+    height: var(--group-height, auto);
+    border: 2px dashed var(--group-border-color, rgba(16, 104, 118, 0.25));
+    border-radius: 16px;
+    background: var(--group-bg-color, rgba(16, 104, 118, 0.03));
+    pointer-events: none;
+    z-index: 2;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+}
+
+.flow-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    background: var(--group-header-bg, rgba(16, 104, 118, 0.08));
+    border-bottom: 1px solid var(--group-header-border, rgba(16, 104, 118, 0.15));
+    pointer-events: auto;
+    cursor: default;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+}
+
+.flow-group-header-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.flow-group-grip-icon {
+    color: var(--group-color, #106876);
+    opacity: 0.5;
+}
+
+.flow-group-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--group-color, #106876);
+    cursor: text;
+    user-select: text;
+    outline: none;
+}
+
+.flow-group-name:focus {
+    box-shadow: 0 0 0 1px var(--group-color, #106876);
+    border-radius: 2px;
+}
+
+.flow-group-count {
+    font-size: 10px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.flow-group-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.flow-group-action-btn {
+    background: transparent;
+    border: none;
+    color: var(--group-color, #64748b);
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    transition: all 0.15s ease;
+}
+
+.flow-group-action-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.flow-group-action-btn.dissolve {
+    color: #94a3b8;
+}
+
+.flow-group-action-btn.dissolve:hover {
+    color: #ef4444;
+}

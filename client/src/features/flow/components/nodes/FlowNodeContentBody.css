@@ -1,0 +1,598 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sceneity Creative OS — Flow Node Content Body Plain Custom Styling
+   Dedicated Stylesheet for Node Content Bodies (Agent, AI, Logic, Input, Output, etc.)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Node Content Body Base ─── */
+.flow-node-content-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ─── Field Groups & Labels ─── */
+.flow-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+.flow-field-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.flow-field-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2px;
+}
+
+.flow-field-hint {
+    font-size: 10px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+/* ─── Grid Form Layouts ─── */
+.flow-node-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+}
+
+.flow-node-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+}
+
+/* ─── Form Inputs, Selects, Textareas ─── */
+.flow-input,
+.flow-select,
+.flow-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 12px;
+    color: #0f172a;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 6px 10px;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.flow-input:focus,
+.flow-select:focus,
+.flow-textarea:focus {
+    border-color: #106876;
+    box-shadow: 0 0 0 2px rgba(16, 104, 118, 0.12);
+}
+
+.flow-textarea {
+    resize: vertical;
+    min-height: 56px;
+    line-height: 1.45;
+}
+
+/* ─── Media Preview Containers ─── */
+.flow-node-media-box {
+    width: 100%;
+    margin-top: 6px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flow-node-media-img {
+    width: 100%;
+    height: 112px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+.flow-node-media-video {
+    width: 100%;
+    height: 112px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+.flow-node-media-audio {
+    width: 100%;
+    height: 32px;
+    margin-top: 6px;
+}
+
+/* ─── Status / Evaluation Badges ─── */
+.flow-node-status-banner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.flow-node-status-banner.success {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+}
+
+.flow-node-status-banner.danger {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+.flow-node-status-banner.info {
+    background: #f0fdfa;
+    border: 1px solid rgba(16, 104, 118, 0.25);
+    color: #106876;
+}
+
+/* ─── Sliders & Values ─── */
+.flow-node-slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+}
+
+.flow-node-slider-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 2px;
+}
+
+.flow-node-slider-val {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 11px;
+    color: #475569;
+    font-weight: 600;
+}
+
+.flow-node-range-input,
+.flow-slider {
+    width: 100%;
+    accent-color: #106876;
+    height: 4px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+/* ─── Checkbox Row ─── */
+.flow-node-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #334155;
+    cursor: pointer;
+    user-select: none;
+}
+
+.flow-node-checkbox {
+    accent-color: #106876;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* ─── Code and Monospace Inputs ─── */
+.flow-node-code-input {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 11px;
+    letter-spacing: -0.01em;
+}
+
+/* ─── Generic Info Box ─── */
+.flow-node-info-box {
+    padding: 8px 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 11.5px;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ─── Card Sub-boxes (Character Vault, Info) ─── */
+.flow-node-card-subbox {
+    padding: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.flow-node-card-subbox-title {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.flow-node-card-subbox-desc {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/* ─── Audio Waveform Bars ─── */
+.flow-audio-waveform-bar {
+    width: 2.5px;
+    background: #cbd5e1;
+    border-radius: 9999px;
+    transition: height 0.15s ease, background-color 0.15s ease;
+}
+
+.flow-audio-waveform-bar:hover {
+    background: #106876;
+}
+
+.flow-audio-waveform-bar.flow-waveform-h-20 { height: 20%; }
+.flow-audio-waveform-bar.flow-waveform-h-25 { height: 25%; }
+.flow-audio-waveform-bar.flow-waveform-h-30 { height: 30%; }
+.flow-audio-waveform-bar.flow-waveform-h-35 { height: 35%; }
+.flow-audio-waveform-bar.flow-waveform-h-40 { height: 40%; }
+.flow-audio-waveform-bar.flow-waveform-h-45 { height: 45%; }
+.flow-audio-waveform-bar.flow-waveform-h-50 { height: 50%; }
+.flow-audio-waveform-bar.flow-waveform-h-55 { height: 55%; }
+.flow-audio-waveform-bar.flow-waveform-h-60 { height: 60%; }
+.flow-audio-waveform-bar.flow-waveform-h-65 { height: 65%; }
+.flow-audio-waveform-bar.flow-waveform-h-70 { height: 70%; }
+.flow-audio-waveform-bar.flow-waveform-h-75 { height: 75%; }
+.flow-audio-waveform-bar.flow-waveform-h-80 { height: 80%; }
+.flow-audio-waveform-bar.flow-waveform-h-85 { height: 85%; }
+.flow-audio-waveform-bar.flow-waveform-h-90 { height: 90%; }
+.flow-audio-waveform-bar.flow-waveform-h-95 { height: 95%; }
+.flow-audio-waveform-bar.flow-waveform-h-100 { height: 100%; }
+
+/* ─── Composition Node Stage & Tracks ─── */
+.flow-comp-monitor-box {
+    position: relative;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1px solid #e2e8f0;
+}
+
+.flow-comp-monitor-img {
+    width: 100%;
+    height: 176px;
+    object-fit: cover;
+    display: block;
+}
+
+.flow-comp-monitor-empty {
+    width: 100%;
+    height: 144px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    color: #64748b;
+    gap: 6px;
+    padding: 12px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.flow-comp-monitor-empty-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.flow-comp-monitor-empty-desc {
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+.flow-comp-monitor-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.flow-comp-monitor-box:hover .flow-comp-monitor-overlay {
+    opacity: 1;
+}
+
+.flow-comp-overlay-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: transform 0.12s ease;
+}
+
+.flow-comp-overlay-btn:hover {
+    transform: scale(1.08);
+}
+
+.flow-comp-time-ruler {
+    padding: 3px 6px;
+    background: #f8fafc;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9px;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    color: #94a3b8;
+    user-select: none;
+}
+
+.flow-comp-track-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+.flow-comp-track-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 7px;
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+.flow-comp-track-row.video-track {
+    background: #faf5ff;
+    border: 1px solid #e9d5ff;
+    color: #581c87;
+}
+
+.flow-comp-track-row.audio-track {
+    background: #fdf2f8;
+    border: 1px solid #fbcfe8;
+    color: #831843;
+}
+
+.flow-comp-track-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid #d8b4fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3e8ff;
+}
+
+.flow-comp-track-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.flow-comp-actions-grid {
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+}
+
+.flow-comp-action-btn {
+    padding: 5px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #334155;
+    transition: all 0.15s ease;
+}
+
+.flow-comp-action-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.flow-comp-action-btn.theme-purple {
+    background: #faf5ff;
+    border-color: #e9d5ff;
+    color: #7e22ce;
+}
+.flow-comp-action-btn.theme-purple:hover {
+    background: #f3e8ff;
+}
+
+.flow-comp-action-btn.theme-amber {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #b45309;
+}
+.flow-comp-action-btn.theme-amber:hover {
+    background: #fef3c7;
+}
+
+.flow-comp-action-btn.theme-teal {
+    background: rgba(16, 104, 118, 0.08);
+    border-color: rgba(16, 104, 118, 0.2);
+    color: #106876;
+}
+.flow-comp-action-btn.theme-teal:hover {
+    background: rgba(16, 104, 118, 0.15);
+}
+
+/* ─── AI Audio Waveform Player Bar ─── */
+.flow-audio-player-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.flow-audio-player-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.flow-audio-play-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #0f172a;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    transition: background-color 0.15s ease;
+    flex-shrink: 0;
+}
+
+.flow-audio-play-btn:hover {
+    background: #106876;
+}
+
+.flow-audio-timecode {
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-weight: 500;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.flow-audio-waveform-container {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 1;
+    height: 20px;
+    padding: 0 4px;
+}
+
+.flow-audio-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 8px;
+    flex-shrink: 0;
+}
+
+.flow-audio-icon-btn {
+    padding: 4px;
+    color: #94a3b8;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.flow-audio-icon-btn:hover {
+    color: #334155;
+    background: #f1f5f9;
+}
+
+/* Voice Selector Row */
+.flow-audio-voice-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.flow-audio-voice-row:hover {
+    border-color: #cbd5e1;
+}
+
+.flow-audio-voice-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #a855f7;
+    flex-shrink: 0;
+}
+
+.flow-audio-voice-title {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

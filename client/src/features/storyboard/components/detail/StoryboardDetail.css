@@ -1,0 +1,286 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sceneity Creative OS — Storyboard Studio
+   Component: StoryboardDetail.css
+   Single-shot cinema view stage, metadata overlays, and bottom shot filmstrip
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.storyboard-detail-view {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #0b0f19;
+    color: #ffffff;
+    overflow: hidden;
+    min-height: 0;
+    min-width: 0;
+}
+
+.storyboard-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: rgba(11, 15, 25, 0.95);
+    flex-shrink: 0;
+}
+
+.detail-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.detail-scene-badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    background-color: #106876;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+}
+
+.detail-shot-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin: 0;
+}
+
+.detail-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.detail-nav-btn {
+    padding: 5px 10px;
+    border-radius: 6px;
+    background-color: #1e293b;
+    color: #f1f5f9;
+    font-size: 11px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.detail-nav-btn:hover:not(:disabled) {
+    background-color: #334155;
+}
+
+.detail-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.storyboard-detail-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at center, rgba(16, 104, 118, 0.08) 0%, rgba(11, 15, 25, 0.95) 80%);
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.detail-preview-frame {
+    position: relative;
+    max-width: 100%;
+    max-height: calc(100vh - 240px);
+    aspect-ratio: 16 / 9;
+    width: auto;
+    height: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    background-color: #020617;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.detail-overlay-actions-cluster {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 10;
+}
+
+.detail-generate-overlay-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background-color: #106876;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(16, 104, 118, 0.35);
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.detail-generate-overlay-btn:hover {
+    background-color: #0d5460;
+}
+
+.detail-generate-overlay-btn:active {
+    transform: scale(0.97);
+}
+
+.detail-flow-overlay-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #e2e8f0;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(16, 104, 118, 0.45);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    transition: all 0.15s ease;
+}
+
+.detail-flow-overlay-btn:hover {
+    background: rgba(16, 104, 118, 0.3);
+    border-color: #106876;
+    color: #38bdf8;
+    box-shadow: 0 4px 16px rgba(16, 104, 118, 0.3);
+}
+
+.detail-flow-overlay-btn:active {
+    transform: scale(0.97);
+}
+
+.detail-meta-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 65%, transparent 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    z-index: 5;
+}
+
+.detail-prompt-caption {
+    margin: 0;
+    max-width: 60%;
+    color: #f1f5f9;
+    font-size: 12px;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.detail-specs-cluster {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    color: #94a3b8;
+    flex-shrink: 0;
+}
+
+.detail-spec-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.storyboard-filmstrip-strip {
+    height: 84px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #070a12;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    flex-shrink: 0;
+}
+
+.filmstrip-thumb-item {
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+    opacity: 0.6;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.filmstrip-thumb-item:hover {
+    opacity: 0.95;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.filmstrip-thumb-item.selected {
+    opacity: 1;
+    border-color: #106876;
+    outline: 2px solid #106876;
+}
+
+.filmstrip-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.filmstrip-empty-placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #64748b;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.detail-empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    text-align: center;
+    background-color: #f8fafc;
+    color: #64748b;
+}
+
+.detail-empty-state p {
+    font-size: 12px;
+    font-weight: 500;
+    margin: 8px 0 0 0;
+}

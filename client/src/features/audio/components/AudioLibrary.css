@@ -1,0 +1,616 @@
+/* AudioLibrary.css - Modern Responsive Audio Library */
+
+.audio-content-grid {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+}
+
+.audio-list-section,
+.audio-library-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  background: var(--bg-surface, #ffffff);
+  border: none;
+  overflow: hidden;
+}
+
+/* ─── Library Top Tabs ─── */
+.library-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  background: var(--bg-surface, #ffffff);
+  flex-shrink: 0;
+}
+
+.library-tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary, #6b7280);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.library-tab-btn:hover {
+  color: var(--text-primary, #111827);
+  background: var(--bg-card, #f3f4f6);
+}
+
+.library-tab-btn.active {
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.08);
+  font-weight: 600;
+}
+
+/* ─── Controls Bar: Search, Sort & Category Chips ─── */
+.library-controls-bar {
+  padding: 12px 18px 8px;
+  border-bottom: 1px solid var(--border-color, #f0f0f0);
+  background: var(--bg-surface, #ffffff);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.library-controls-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.library-search-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.library-search-icon {
+  position: absolute;
+  left: 10px;
+  color: var(--text-tertiary, #9ca3af);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.library-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 30px 0 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  background: var(--bg-card, #f9fafb);
+  font-size: 13px;
+  color: var(--text-primary, #111827);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.library-search-input:focus {
+  border-color: #6366f1;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.12);
+}
+
+.library-search-clear-btn {
+  position: absolute;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary, #9ca3af);
+  font-size: 16px;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.library-search-clear-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary, #111827);
+}
+
+/* ─── Custom Sort Dropdown (Button & Menu) ─── */
+.library-sort-container {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.library-sort-btn {
+  height: 36px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  background: var(--bg-card, #f9fafb);
+  color: var(--text-primary, #374151);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.library-sort-btn:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: var(--text-primary, #111827);
+}
+
+.library-sort-btn.is-open {
+  border-color: #6366f1;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.12);
+}
+
+.library-sort-icon {
+  color: var(--text-secondary, #6b7280);
+  flex-shrink: 0;
+}
+
+.library-sort-label {
+  white-space: nowrap;
+  font-size: 12.5px;
+}
+
+.library-sort-chevron {
+  color: var(--text-tertiary, #9ca3af);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.library-sort-chevron.open {
+  transform: rotate(180deg);
+  color: #6366f1;
+}
+
+/* Dropdown Menu Popup */
+.library-sort-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 165px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 5px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: libraryMenuFadeIn 0.15s ease-out;
+}
+
+@keyframes libraryMenuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.library-sort-menu-header {
+  padding: 4px 8px 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #9ca3af;
+}
+
+.library-sort-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.12s ease;
+}
+
+.library-sort-option:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.library-sort-option.active {
+  background: rgba(99, 102, 241, 0.08);
+  color: #6366f1;
+  font-weight: 600;
+}
+
+.library-sort-check {
+  color: #6366f1;
+  flex-shrink: 0;
+}
+
+/* ─── Category Chips (Scrollable Strip) ─── */
+.library-category-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 6px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.library-category-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.library-chip-btn {
+  padding: 5px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  background: var(--bg-card, #f9fafb);
+  color: var(--text-secondary, #4b5563);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.library-chip-btn:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: var(--text-primary, #111827);
+}
+
+.library-chip-btn.active {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.25);
+}
+
+.library-reset-filters-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px dashed #ef4444;
+  background: rgba(239, 68, 68, 0.06);
+  color: #ef4444;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.library-reset-filters-btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+  border-style: solid;
+}
+
+/* ─── List Header ─── */
+.audio-list-header {
+  height: 42px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.audio-list-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #111827);
+}
+
+.library-count-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary, #6b7280);
+  background: var(--bg-card, #f3f4f6);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* ─── Audio List ─── */
+.audio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d4 transparent;
+}
+
+.audio-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.audio-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.audio-list::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 10px;
+}
+
+.audio-list-item,
+.song-library-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: transparent;
+  color: #000000;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  min-width: 0;
+}
+
+.audio-list-item:hover,
+.song-library-card:hover {
+  background: #f5f5f5;
+}
+
+.audio-list-item.active,
+.song-library-card.active {
+  background: #f0f0f0;
+}
+
+.audio-list-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  margin: 0 12px;
+  overflow: hidden;
+}
+
+.audio-list-info strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary, #111827);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audio-list-info small {
+  font-size: 12px;
+  color: var(--text-secondary, #6b7280);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audio-list-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #f5f5f5;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.audio-list-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.audio-list-actions button,
+.audio-list-download-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary, #9ca3af);
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.audio-list-actions button:hover,
+.audio-list-download-btn:hover {
+  color: var(--text-primary, #111827);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.audio-list-download-btn.is-favorited {
+  color: #ef4444;
+}
+
+.audio-list-download-btn.is-favorited:hover {
+  color: #dc2626;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.audio-list-duration-badge {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #71717a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.2px;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  margin: 0 4px;
+}
+
+.audio-list-delete-btn:hover {
+  color: #ef4444 !important;
+}
+
+.audio-list-date {
+  font-size: 11.5px;
+  color: #a1a1aa;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+
+/* ─── Mobile Responsiveness ─── */
+@media (max-width: 768px) {
+  .library-tabs {
+    padding: 10px 14px;
+    gap: 4px;
+  }
+
+  .library-tab-btn {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .library-controls-bar {
+    padding: 10px 14px 6px;
+    gap: 8px;
+  }
+
+  .library-controls-search-row {
+    gap: 8px;
+  }
+
+  .library-search-input {
+    height: 34px;
+    font-size: 12.5px;
+  }
+
+  .library-sort-btn {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .library-category-chips {
+    gap: 5px;
+    padding-bottom: 4px;
+  }
+
+  .library-chip-btn {
+    padding: 4px 10px;
+    font-size: 11.5px;
+  }
+
+  .audio-list-header {
+    padding: 0 14px;
+    height: 38px;
+  }
+
+  .audio-list {
+    padding: 4px 8px 80px; /* Safe padding for bottom sticky player */
+  }
+
+  .audio-list-item,
+  .song-library-card {
+    padding: 8px 10px;
+  }
+
+  .audio-list-info {
+    margin: 0 8px;
+  }
+
+  .audio-list-info strong {
+    font-size: 13px;
+  }
+
+  .audio-list-info small {
+    font-size: 11px;
+  }
+
+  .audio-list-date {
+    display: none; /* Hide date on small mobile to give room for actions */
+  }
+}
+
+@media (max-width: 480px) {
+  .library-controls-search-row {
+    gap: 6px;
+  }
+
+  .library-sort-label {
+    max-width: 75px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11.5px;
+  }
+
+  .library-sort-btn {
+    padding: 0 8px;
+    gap: 4px;
+  }
+
+  .library-sort-menu {
+    right: 0;
+    min-width: 150px;
+  }
+
+  .audio-list-actions {
+    gap: 2px;
+  }
+
+  .audio-list-actions button,
+  .audio-list-download-btn {
+    padding: 5px;
+  }
+}

@@ -1,0 +1,178 @@
+/* AudioTabs.css - B&W Minimal Tabs */
+.audio-tabs-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.audio-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: #f5f5f5;
+  border: none;
+  border-radius: 10px;
+  padding: 3px;
+  max-width: 100%;
+}
+
+.audio-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 34px;
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  color: #888888;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease;
+  white-space: nowrap;
+  outline: none;
+  z-index: 1;
+  gap: 8px;
+}
+
+.audio-tab:hover:not(.active) {
+  color: #333333;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.audio-tab.active {
+  color: #000000;
+}
+
+.audio-active-tab-bg {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  z-index: 0;
+}
+
+.audio-tab-icon,
+.audio-tab-label {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.audio-tab-icon {
+  display: flex;
+  align-items: center;
+}
+
+.audio-tab-more-wrapper {
+  position: relative;
+}
+
+.audio-tab-more.open {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* More Dropdown */
+.audio-more-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 210px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.audio-more-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  color: #555555;
+  font-size: 13.5px;
+  font-weight: 500;
+  font-family: inherit;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+  text-align: left;
+  width: 100%;
+}
+
+.audio-more-dropdown-item:hover {
+  background: #f5f5f5;
+  color: #000000;
+}
+
+.audio-more-dropdown-item.active {
+  background: #f0f0f0;
+  color: #000000;
+  font-weight: 600;
+}
+
+.audio-more-dropdown-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  opacity: 0.7;
+}
+
+.audio-more-dropdown-item.active .audio-more-dropdown-icon {
+  opacity: 1;
+}
+
+/* Responsive Tabs */
+@media (max-width: 768px) {
+  .audio-tab {
+    padding: 6px 10px;
+    font-size: 12.5px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 580px) {
+  .audio-tabs-container {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .audio-tabs {
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .audio-tab .audio-tab-label {
+    display: none;
+  }
+
+  .audio-tab {
+    padding: 6px 10px;
+    min-width: 34px;
+  }
+
+  .audio-more-dropdown {
+    position: fixed;
+    top: 60px;
+    left: 12px;
+    right: 12px;
+    min-width: auto;
+    width: auto;
+  }
+}

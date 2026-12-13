@@ -1,0 +1,179 @@
+.flow-search-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    padding-top: 15vh;
+    z-index: 110;
+    animation: fadeIn 0.15s ease-out;
+}
+
+.flow-search-modal {
+    width: 540px;
+    max-width: calc(100vw - 24px);
+    max-height: 480px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (max-width: 640px) {
+    .flow-search-modal-backdrop {
+        padding-top: 5vh;
+    }
+    .flow-search-modal {
+        width: calc(100vw - 20px);
+        max-height: 75vh;
+    }
+}
+
+.flow-search-input-wrapper {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #ffffff;
+}
+
+.flow-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    padding: 4px 12px;
+    color: #0f172a;
+    background: transparent;
+}
+
+.flow-search-clear {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.flow-search-clear:hover {
+    color: #0f172a;
+}
+
+.flow-search-badge {
+    font-size: 10px;
+    font-weight: 600;
+    color: #94a3b8;
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+}
+
+.flow-search-results {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.flow-search-empty,
+.flow-search-hint {
+    padding: 32px 16px;
+    text-align: center;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.flow-search-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+}
+
+.flow-search-item:hover {
+    background: #f8fafc;
+}
+
+.flow-search-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.flow-search-item-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.flow-search-item-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.flow-search-item-category {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.flow-search-item-category.cat-ai {
+    background: #eef8f8;
+    color: #106876;
+}
+
+.flow-search-item-category.cat-input {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.flow-search-item-category.cat-processing {
+    background: #f5f3ff;
+    color: #8b5cf6;
+}
+
+.flow-search-item-category.cat-logic {
+    background: #fffbeb;
+    color: #d97706;
+}
+
+.flow-search-item-category.cat-output {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.flow-search-item-id {
+    font-size: 11px;
+    color: #94a3b8;
+    font-family: monospace;
+}
+
+.flow-search-item-snippet {
+    margin: 4px 0 0 0;
+    font-size: 11px;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.flow-search-item-arrow {
+    color: #cbd5e1;
+    transition: transform 0.12s ease;
+}
+
+.flow-search-item:hover .flow-search-item-arrow {
+    color: #106876;
+    transform: translateX(3px);
+}

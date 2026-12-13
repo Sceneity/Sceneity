@@ -1,0 +1,613 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sceneity Creative OS — Flow Studio Base Node Styling (Simple & Clean)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+@import './FlowNodeContentBody.css';
+
+.flow-node-card {
+    position: absolute;
+    transform: translate3d(var(--node-x, 0px), var(--node-y, 0px), 0);
+    width: 330px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -4px rgba(15, 23, 42, 0.06);
+    user-select: none;
+    cursor: grab;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    z-index: 10;
+    color: #0f172a;
+    box-sizing: border-box;
+}
+
+.flow-node-card:active {
+    cursor: grabbing;
+}
+
+.flow-node-card:hover {
+    box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.08), 0 16px 32px -4px rgba(15, 23, 42, 0.08);
+    border-color: #cbd5e1;
+}
+
+.flow-node-card.selected {
+    border-color: #106876;
+    box-shadow: 0 0 0 2px #106876, 0 12px 28px -4px rgba(16, 104, 118, 0.18);
+    z-index: 20;
+}
+
+/* Status States */
+.flow-node-card.status-running {
+    border-color: #106876;
+    box-shadow: 0 0 0 2px rgba(16, 104, 118, 0.3), 0 0 20px rgba(16, 104, 118, 0.15);
+    animation: flowPulse 2s infinite ease-in-out;
+}
+
+.flow-node-card.status-running::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: linear-gradient(90deg, transparent 0%, rgba(16, 104, 118, 0.06) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmerSlide 2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes shimmerSlide {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.flow-node-card.status-completed {
+    border-color: #10b981;
+}
+
+.flow-node-card.status-waiting {
+    border-color: #94a3b8;
+}
+
+.flow-node-card.status-waiting_approval {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3), 0 0 16px rgba(245, 158, 11, 0.15);
+    animation: flowApprovalPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes flowApprovalPulse {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3), 0 0 8px rgba(245, 158, 11, 0.1); }
+    50% { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.5), 0 0 18px rgba(245, 158, 11, 0.25); }
+}
+
+.flow-node-state-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.flow-node-state-pill.waiting {
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+}
+
+.flow-node-state-pill.running {
+    background: rgba(16, 104, 118, 0.1);
+    color: #106876;
+    border: 1px solid rgba(16, 104, 118, 0.25);
+}
+
+.flow-node-state-pill.completed {
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+}
+
+.flow-node-state-pill.failed {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    cursor: pointer;
+}
+
+.flow-node-state-pill.failed:hover {
+    background: #fee2e2;
+}
+
+.flow-node-state-pill.approval {
+    background: #fffbeb;
+    color: #d97706;
+    border: 1px solid #fde68a;
+    cursor: pointer;
+    animation: approvalBadgePulse 1.5s infinite alternate;
+}
+
+.flow-node-state-pill.approval:hover {
+    background: #fef3c7;
+}
+
+@keyframes approvalBadgePulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+}
+
+/* ─── Circular Border Sockets ─── */
+.flow-socket-container {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 22px;
+    z-index: 30;
+    pointer-events: none;
+}
+
+.flow-socket-container.left {
+    left: -11px;
+}
+
+.flow-socket-container.right {
+    right: -11px;
+}
+
+.flow-port-badge-wrapper {
+    position: absolute;
+    pointer-events: auto;
+    cursor: crosshair;
+    padding: 2px;
+}
+
+/* Dedicated track input socket position for composition nodes */
+.flow-port-badge-wrapper.flow-comp-socket {
+    position: absolute;
+    left: -23px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 35;
+}
+
+/* Precise socket vertical alignment */
+.flow-port-badge-wrapper.socket-pos-media {
+    top: 85px;
+}
+
+.flow-port-badge-wrapper.socket-pos-prompt {
+    top: 225px;
+}
+
+.flow-port-badge-wrapper.socket-pos-audio {
+    top: 40px;
+}
+
+/* Indexed Socket Vertical Positions */
+.flow-port-badge-wrapper.port-idx-single { top: 75px; }
+.flow-port-badge-wrapper.port-idx-0 { top: 50px; }
+.flow-port-badge-wrapper.port-idx-1 { top: 86px; }
+.flow-port-badge-wrapper.port-idx-2 { top: 122px; }
+.flow-port-badge-wrapper.port-idx-3 { top: 158px; }
+.flow-port-badge-wrapper.port-idx-4 { top: 194px; }
+.flow-port-badge-wrapper.port-idx-5 { top: 230px; }
+.flow-port-badge-wrapper.port-idx-6 { top: 266px; }
+
+.flow-port-circular-badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: crosshair;
+}
+
+.flow-port-circular-badge:hover {
+    transform: scale(1.25);
+    box-shadow: 0 0 0 3px rgba(16, 104, 118, 0.25), 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Badge Theme Colors */
+.flow-port-circular-badge.port-badge-image {
+    background: #eff6ff;
+    border: 1.5px solid #93c5fd;
+    color: #3b82f6;
+}
+
+.flow-port-circular-badge.port-badge-text {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    color: #64748b;
+}
+
+.flow-port-circular-badge.port-badge-video {
+    background: #f5f3ff;
+    border: 1.5px solid #c4b5fd;
+    color: #8b5cf6;
+}
+
+.flow-port-circular-badge.port-badge-audio {
+    background: #fdf2f8;
+    border: 1.5px solid #fbcfe8;
+    color: #d946ef;
+}
+
+/* ─── Header ─── */
+.flow-node-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: #ffffff;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: grab;
+    gap: 8px;
+    box-sizing: border-box;
+}
+
+.flow-node-header:active {
+    cursor: grabbing;
+}
+
+.flow-node-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.flow-node-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.flow-node-lock-btn {
+    padding: 3px;
+    color: #94a3b8;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease;
+}
+
+.flow-node-lock-btn:hover {
+    color: #334155;
+}
+
+.flow-node-footer-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.flow-node-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.flow-node-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+
+.flow-node-model-text {
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+/* ─── Body ─── */
+.flow-node-body {
+    padding: 12px 14px;
+    box-sizing: border-box;
+}
+
+.flow-node-content-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Field Groups & Labels inside Nodes */
+.flow-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.flow-field-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Standard Inputs inside Nodes */
+.flow-input,
+.flow-select,
+.flow-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: #0f172a;
+    outline: none;
+    transition: all 0.15s ease;
+    font-family: inherit;
+}
+
+.flow-textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.flow-input:focus,
+.flow-select:focus,
+.flow-textarea:focus {
+    background: #ffffff;
+    border-color: #106876;
+    box-shadow: 0 0 0 2.5px rgba(16, 104, 118, 0.1);
+}
+
+.flow-node-preview-box {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    transition: border-color 0.15s ease;
+}
+
+.flow-node-preview-box:hover {
+    border-color: #cbd5e1;
+}
+
+.flow-node-preview-box img,
+.flow-node-preview-box video {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+/* ─── Prompt Box with Run Button ─── */
+.flow-prompt-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin-top: 10px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    transition: all 0.15s ease;
+}
+
+.flow-prompt-container:hover,
+.flow-prompt-container:focus-within {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.flow-prompt-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #0f172a;
+    background: transparent;
+    resize: none;
+    font-family: inherit;
+    display: block;
+    box-sizing: border-box;
+}
+
+.flow-run-btn-black {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 7px;
+    background: #0f172a;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    shrink: 0;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
+}
+
+.flow-run-btn-black:hover:not(:disabled) {
+    background: #106876;
+    transform: translateY(-0.5px);
+}
+
+.flow-run-btn-black:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mention Tags (e.g. @Image 1) */
+.flow-mention-badge {
+    display: inline-flex;
+    align-items: center;
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+    border-radius: 4px;
+    padding: 0 5px;
+    font-weight: 600;
+    font-size: 11px;
+    line-height: 1.4;
+    margin: 0 2px;
+    user-select: none;
+}
+
+.flow-prompt-input-wrapper {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.flow-prompt-formatted-view {
+    width: 100%;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #334155;
+    word-break: break-word;
+    cursor: text;
+    user-select: text;
+    min-height: 68px;
+    box-sizing: border-box;
+}
+
+.flow-audio-waveform-bar {
+    width: 4px;
+    background: #cbd5e1;
+    border-radius: 9999px;
+    height: var(--bar-height, 50%);
+    transition: all 0.2s ease;
+}
+
+.flow-img-ref-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.flow-comp-socket {
+    position: absolute;
+    left: -21px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: auto;
+    cursor: crosshair;
+    z-index: 35;
+}
+
+/* ─── Bottom Footer Bar ─── */
+.flow-node-footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px 12px;
+    background: #ffffff;
+    border-top: 1px solid #f8fafc;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    gap: 8px;
+    box-sizing: border-box;
+}
+
+.flow-node-footer-pill {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #475569;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.flow-node-footer-pill:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+.flow-node-footer-icon-btn {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    padding: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.flow-node-footer-icon-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+/* Collapse Button & State */
+.flow-node-collapse-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    padding: 3px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 2px;
+    transition: all 0.12s ease;
+}
+
+.flow-node-collapse-btn:hover {
+    color: #106876;
+    background: #eef8f8;
+}
+
+.flow-node-card.is-collapsed {
+    min-height: unset;
+    border-radius: 10px;
+}
+
+.flow-node-card.is-collapsed .flow-node-header {
+    border-bottom: none;
+}

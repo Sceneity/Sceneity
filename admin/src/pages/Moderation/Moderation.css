@@ -1,0 +1,137 @@
+.moderation-page {
+  padding: 24px;
+}
+
+.mod-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.mod-filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-pill {
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--border-color);
+  background: none;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.filter-pill.active {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.mod-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mod-item {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 16px;
+  background: var(--bg-secondary);
+}
+
+.mod-item-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.type-badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.type-badge.chat { background: #dbeafe; color: #1e40af; }
+.type-badge.image { background: #fef3c7; color: #92400e; }
+.type-badge.injection { background: #fee2e2; color: #991b1b; }
+
+.mod-user { font-size: 13px; font-weight: 500; }
+.mod-time { font-size: 12px; color: var(--text-secondary); margin-left: auto; }
+
+.mod-content {
+  font-size: 14px;
+  margin: 0 0 16px 0;
+  background: var(--bg-card);
+  padding: 10px;
+  border-radius: 6px;
+  font-family: monospace;
+}
+
+.mod-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.action-btn-sm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.action-btn-sm:hover { background: var(--bg-card); }
+.text-error { color: #ef4444; }
+.text-warning { color: #f59e0b; }
+.text-success { color: #22c55e; }
+
+.setting-toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.setting-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toggle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toggle-label { font-size: 14px; font-weight: 600; }
+.toggle-desc { font-size: 12px; color: var(--text-secondary); }
+
+.ip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ip-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  padding: 8px;
+  background: var(--bg-secondary);
+  border-radius: 6px;
+}
+
+.mt-20 { margin-top: 20px; }

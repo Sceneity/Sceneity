@@ -1,0 +1,12 @@
+.git
+.gitignore
+.runtime
+app
+doc
+node_modules
+*/node_modules
+dist
+*/dist
+*.log
+*/uploads/*
+!server/uploads/.gitkeep

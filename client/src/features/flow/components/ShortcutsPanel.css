@@ -1,0 +1,128 @@
+.flow-shortcuts-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 120;
+    animation: fadeIn 0.15s ease-out;
+}
+
+.flow-shortcuts-modal {
+    width: 620px;
+    max-width: calc(100vw - 24px);
+    max-height: 80vh;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (max-width: 640px) {
+    .flow-shortcuts-modal {
+        width: calc(100vw - 20px);
+        max-height: 85vh;
+        border-radius: 14px;
+    }
+}
+
+.flow-shortcuts-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #f8fafc;
+}
+
+.flow-shortcuts-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 0;
+}
+
+.flow-shortcuts-close {
+    background: none;
+    border: none;
+    padding: 4px;
+    border-radius: 6px;
+    color: #94a3b8;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.12s ease;
+}
+
+.flow-shortcuts-close:hover {
+    color: #0f172a;
+    background: #e2e8f0;
+}
+
+.flow-shortcuts-body {
+    padding: 16px 20px 24px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.flow-shortcuts-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #106876;
+    margin: 0 0 8px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #eef8f8;
+}
+
+.flow-shortcuts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 24px;
+}
+
+.flow-shortcuts-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+.flow-shortcuts-desc {
+    font-size: 12px;
+    color: #334155;
+}
+
+.flow-shortcuts-keys {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.flow-kbd {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-family: inherit;
+    font-weight: 600;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.flow-kbd-plus {
+    font-size: 10px;
+    color: #94a3b8;
+}

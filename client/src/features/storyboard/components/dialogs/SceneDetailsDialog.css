@@ -1,0 +1,219 @@
+/* SceneDetailsDialog.css */
+
+.scene-details-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.scene-details-modal {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 38rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: fadeInScale 0.15s ease-out;
+}
+
+.scene-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    background: #020617;
+    border-bottom: 1px solid #1e293b;
+}
+
+.scene-details-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.scene-details-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin: 0;
+}
+
+.scene-details-subtitle {
+    font-size: 11px;
+    color: #94a3b8;
+    display: block;
+    margin-top: 1px;
+}
+
+.scene-details-close-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    padding: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scene-details-close-btn:hover {
+    color: #ffffff;
+    background: #1e293b;
+}
+
+.scene-details-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: #090d16;
+}
+
+.scene-form-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.scene-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.scene-field-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.scene-field-input,
+.scene-field-select,
+.scene-field-textarea {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    color: #f1f5f9;
+    font-size: 12px;
+    padding: 7px 10px;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.scene-field-input:focus,
+.scene-field-select:focus,
+.scene-field-textarea:focus {
+    border-color: #106876;
+    box-shadow: 0 0 0 1px #106876;
+}
+
+.scene-field-textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.scene-intext-toggle {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    background: #020617;
+}
+
+.intext-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 7px 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.intext-btn:hover {
+    color: #f1f5f9;
+}
+
+.intext-btn.active {
+    background: #106876;
+    color: #ffffff;
+}
+
+.scene-density-card {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.density-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.density-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.density-card-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.density-badge {
+    font-size: 10px;
+    font-weight: 600;
+    color: #38bdf8;
+    background: rgba(2, 132, 199, 0.15);
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+.density-slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.5px;
+    color: #94a3b8;
+    margin-bottom: 4px;
+}
+
+.density-range-input {
+    width: 100%;
+    height: 4px;
+    accent-color: #0284c7;
+    cursor: pointer;
+}
+
+.scene-details-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 0.85rem 1.25rem;
+    background: #020617;
+    border-top: 1px solid #1e293b;
+}

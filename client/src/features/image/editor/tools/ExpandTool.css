@@ -1,0 +1,79 @@
+.expand-presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.expand-presets button {
+  height: 44px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.expand-presets button:hover {
+  background: #f1f5f9;
+}
+
+.expand-presets button.active {
+  background: #ffffff;
+  color: #0ea5e9;
+  border-color: #0ea5e9;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.15);
+  transform: scale(1.02);
+  z-index: 2;
+}
+
+.expand-presets button:last-child {
+  grid-column: 1 / -1;
+}
+
+.expand-prompt-textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  border: 1px solid transparent;
+  color: #0f172a;
+  font: inherit;
+  font-size: 14px;
+  resize: none;
+  outline: none;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.expand-prompt-textarea:focus {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.expand-prompt-textarea::placeholder {
+  color: #94a3b8;
+}
+
+.expand-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 10px;
+  display: block;
+}
+
+@media (max-width: 620px) {
+  .expand-presets button {
+    height: 48px;
+    font-size: 14px;
+  }
+}

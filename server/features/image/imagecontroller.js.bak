@@ -1,0 +1,964 @@
+/**
+ * Image Controller — Design, Edit, History, Favorites
+ * Persists all generations to PostgreSQL
+ */
+
+import { callImage, callAI, callUpscale, providers } from '../../providers/router.js';
+import pool from '../../config/db.js';
+import { getDefaultProvider, getImageCreditCost } from '../../config/pricing.js';
+import { chargeSuccessfulGeneration, isSuccessfulGeneration } from '../../services/generationBilling.service.js';
+import { getCreditAvailability } from '../../services/creditWallet.service.js';
+import dotenv from 'dotenv';
+import axios from 'axios';
+import sharp from 'sharp';
+import fs from 'fs';
+import path from 'path';
+import { materializeImageUrl, toPublicImageUrl } from './services/imageUrlStorage.js';
+import { normalizeStyleReference, STYLE_REFERENCE_PROMPT_INSTRUCTION } from './services/styleReference.js';
+
+dotenv.config();
+
+const getLogoPath = () => {
+    const candidates = [
+        path.resolve(process.cwd(), 'public/logo.png'),
+        path.resolve(process.cwd(), 'server/public/logo.png'),
+        path.resolve(process.cwd(), 'client/public/logo.png'),
+        path.resolve(process.cwd(), 'client/src/assets/logo.png')
+    ];
+    for (const p of candidates) {
+        if (fs.existsSync(p)) return p;
+    }
+    return null;
+};
+const DEFAULT_IMAGE_PROVIDER = 'flux';
+const DEFAULT_FLUX_MODEL = 'flux-1-schnell';
+
+/* ── Style map for prompt enhancement ── */
+const STYLE_MAP = {
+    'photorealistic': 'hyper-realistic photograph, 8K, ultra detailed, cinematic lighting',
+    'digital-art': 'digital artwork, vibrant colors, clean lines, artstation trending',
+    'oil-painting': 'oil painting on canvas, visible brushstrokes, rich textures, museum quality',
+    'watercolor': 'watercolor painting, soft edges, flowing pigments, paper texture',
+    'anime': 'anime illustration, cel-shaded, vibrant anime style, high quality anime',
+    'sketch': 'pencil sketch, detailed line work, artistic graphite drawing',
+    'cyberpunk': 'cyberpunk aesthetic, neon lights, futuristic, dark atmosphere, rain reflections',
+    '3d-render': '3D render, volumetric lighting, octane render, realistic materials, C4D',
+    'pixel-art': 'pixel art style, retro 16-bit graphics, clean pixels',
+    'minimalist': 'minimalist design, clean, simple shapes, negative space, modern',
+    'fantasy': 'fantasy art, magical, ethereal lighting, epic scene, detailed',
+    'vintage': 'vintage photograph, film grain, faded colors, retro 1970s',
+    'pop-art': 'pop art style, bold colors, halftone pattern, Roy Lichtenstein',
+    'surreal': 'surrealist art, dreamlike, impossible geometry, Salvador Dali inspired',
+    'isometric': 'isometric illustration, flat design, geometric, clean vector',
+    'cinematic': 'cinematic photography, dramatic lighting, 35mm film, bokeh',
+};
+
+const extractImageUrl = (value) => {
+    if (!value) return '';
+    if (typeof value === 'string') {
+        const trimmed = value.trim();
+        if ((trimmed.startsWith('{') && trimmed.endsWith('}')) || (trimmed.startsWith('[') && trimmed.endsWith(']'))) {
+            try {
+                return extractImageUrl(JSON.parse(trimmed));
+            } catch {
+                return trimmed;
+            }
+        }
+        return trimmed;
+    }
+
+    if (Array.isArray(value)) {
+        return extractImageUrl(value[0]);
+    }
+
+    return extractImageUrl(
+        value.url ||
+        value.image_url ||
+        value.image ||
+        value.src ||
+        value.sample ||
+        value.output?.[0] ||
+        value.images?.[0]?.url ||
+        value.images?.[0]?.image_url
+    );
+};
+
+const normalizeImageUrl = (req, value) => {
+    const url = extractImageUrl(value);
+    if (!url) return '';
+    if (/^(data:|blob:|https?:\/\/)/i.test(url)) return url;
+    if (url.startsWith('//')) return `${req.protocol}:${url}`;
+
+    const origin = process.env.PUBLIC_SERVER_URL || `${req.protocol}://${req.get('host')}`;
+    if (url.startsWith('/')) return `${origin}${url}`;
+    if (url.startsWith('uploads/')) return `${origin}/${url}`;
+
+    return url;
+};
+
+const normalizeImageRow = (req, row) => ({
+    ...row,
+    image_url: normalizeImageUrl(req, row.image_url),
+    reference_image_url: normalizeImageUrl(req, row.reference_image_url),
+});
+
+const materializeImageRow = async (req, row) => ({
+    ...row,
+    image_url: await materializeImageUrl(req, row.image_url, {
+        pool,
+        table: 'image_generations',
+        id: row.id,
+        idHint: row.id,
+    }),
+});
+
+const isFreeTier = (tier) => !tier || String(tier).toLowerCase() === 'free';
+
+const isLikelyBase64Image = (value) => {
+    if (!value || typeof value !== 'string') return false;
+    const compact = value.trim().replace(/\s/g, '');
+    return compact.length > 100 && /^[A-Za-z0-9+/]+={0,2}$/.test(compact);
+};
+
+const getImageBuffer = async (imageInput, { maxBytes = 50 * 1024 * 1024 } = {}) => {
+    const imageUrl = String(imageInput || '').trim();
+    if (!imageUrl) throw new Error('Image reference is empty');
+
+    const ensureAllowedSize = (buffer) => {
+        if (buffer.length > maxBytes) {
+            throw new Error(`Image exceeds the ${Math.round(maxBytes / 1024 / 1024)} MB limit`);
+        }
+        return buffer;
+    };
+
+    if (imageUrl.startsWith('data:')) {
+        const match = imageUrl.match(/^data:image\/[a-zA-Z0-9.+-]+;base64,(.+)$/);
+        if (!match) throw new Error('Unsupported image data URL');
+        return ensureAllowedSize(Buffer.from(match[1], 'base64'));
+    }
+
+    if (isLikelyBase64Image(imageUrl)) {
+        return ensureAllowedSize(Buffer.from(imageUrl.replace(/\s/g, ''), 'base64'));
+    }
+
+    // Try reading local file directly from disk if possible (much faster & safer than HTTP GET loopback)
+    try {
+        let localPath = null;
+        if (imageUrl.includes('/uploads/')) {
+            const parts = imageUrl.split('/uploads/');
+            const fileName = parts[parts.length - 1];
+            localPath = path.resolve(process.cwd(), 'uploads', fileName);
+        } else if (imageUrl.startsWith('uploads/')) {
+            localPath = path.resolve(process.cwd(), imageUrl);
+        } else if (imageUrl.startsWith('/uploads/')) {
+            localPath = path.resolve(process.cwd(), imageUrl.substring(1));
+        }
+
+        if (localPath && fs.existsSync(localPath)) {
+            console.log(`[ImageController] Reading local reference file directly: ${localPath}`);
+            const stats = await fs.promises.stat(localPath);
+            if (stats.size > maxBytes) {
+                throw new Error(`Image exceeds the ${Math.round(maxBytes / 1024 / 1024)} MB limit`);
+            }
+            return ensureAllowedSize(await fs.promises.readFile(localPath));
+        }
+    } catch (localErr) {
+        console.warn('[ImageController] Local file read fallback failed, trying HTTP request:', localErr.message);
+    }
+
+    const response = await axios.get(imageUrl, {
+        responseType: 'arraybuffer',
+        proxy: false,
+        timeout: 15_000,
+        maxContentLength: maxBytes,
+        maxBodyLength: maxBytes,
+    });
+    return ensureAllowedSize(Buffer.from(response.data));
+};
+
+const addFreeWatermark = async (imageUrl, _userTier) => {
+    return imageUrl;
+};
+
+/**
+ * POST /api/image/design
+ * Generate an image from a text prompt and save to DB
+ */
+export const designImage = async (req, res) => {
+    const startTime = Date.now();
+    try {
+        const { 
+            prompt, provider, model, style, quality = '720p', width, height, negativePrompt,
+            referenceImage, references = [],
+            character, element, colour, effect, promptStrength, strength, tune
+        } = req.body;
+
+        if (!prompt) {
+            return res.status(400).json({ error: 'Prompt is required' });
+        }
+
+        const requestedStrength = Number(strength ?? promptStrength ?? 0.75);
+        const numericStrength = Number.isFinite(requestedStrength)
+            ? Math.max(0.1, Math.min(1.0, requestedStrength))
+            : 0.75;
+        const hasReferencePayload = Boolean(referenceImage)
+            || (Array.isArray(references) && references.length > 0);
+        const styleReference = normalizeStyleReference(referenceImage, references);
+
+        if (hasReferencePayload && !styleReference) {
+            return res.status(400).json({ error: 'A valid style reference image is required' });
+        }
+
+        // Build enhanced prompt
+        let enhancedPrompt = prompt;
+        if (style && style !== 'none') {
+            if (STYLE_MAP[style]) {
+                enhancedPrompt += `, ${STYLE_MAP[style]}`;
+            } else {
+                enhancedPrompt += `, in ${style.replaceAll('-', ' ')} style`;
+            }
+        }
+
+        if (character && character !== 'none') {
+            enhancedPrompt += `, featuring a ${character.replaceAll('-', ' ')}`;
+        }
+
+        if (element && element !== 'none') {
+            enhancedPrompt += `, with ${element.replaceAll('-', ' ')} elements`;
+        }
+
+        if (colour && colour !== 'none') {
+            enhancedPrompt += `, color palette: ${colour.replaceAll('-', ' ')}`;
+        }
+
+        if (effect && effect !== 'none') {
+            enhancedPrompt += `, with ${effect.replaceAll('-', ' ')} effect`;
+        }
+
+        if (tune) {
+            const tuneList = Array.isArray(tune) ? tune : String(tune).split(',').map(t => t.trim()).filter(Boolean);
+            if (tuneList.length > 0) {
+                enhancedPrompt += `, tune accents: ${tuneList.join(', ')}`;
+            }
+        }
+
+        if (numericStrength >= 0.85) {
+            enhancedPrompt += ` (high precision detail adherence, exact style execution)`;
+        }
+        
+        if (styleReference) {
+            enhancedPrompt += STYLE_REFERENCE_PROMPT_INSTRUCTION;
+        }
+
+        if (negativePrompt) {
+            enhancedPrompt += `. Avoid: ${negativePrompt}`;
+        }
+
+        // Resolve default provider based on user's subscription tier (Power subscribers automatically use OpenAI GPT Image)
+        const userTier = (req.user?.plan || 'free').toLowerCase();
+        const tierDefault = getDefaultProvider(userTier, 'image');
+        const effectiveProvider = (userTier === 'power' || userTier === 'admin') 
+            ? 'gpt-image' 
+            : (provider || tierDefault || DEFAULT_IMAGE_PROVIDER);
+        const effectiveModel = model || (effectiveProvider === 'gpt-image' ? 'dall-e-3' : (effectiveProvider === DEFAULT_IMAGE_PROVIDER ? DEFAULT_FLUX_MODEL : undefined));
+
+        if ((effectiveProvider === 'gpt-image' || effectiveProvider === 'dall-e-3') && userTier !== 'power' && userTier !== 'admin') {
+            return res.status(403).json({
+                success: false,
+                error: 'OpenAI GPT Image API generator requires a Power Subscription tier.',
+                requiresTier: 'power',
+                purchaseUrl: '/pricing'
+            });
+        }
+
+        const userId = req.user?.id;
+        const imageGenerationCost = getImageCreditCost({ quality, action: 'generate' });
+
+        if (userId && req.user?.plan !== 'admin') {
+            const availability = await getCreditAvailability(userId, 'image_generation');
+            const creditsAvailable = availability.available;
+
+            if (creditsAvailable < imageGenerationCost) {
+                return res.status(402).json({
+                    success: false,
+                    error: 'Insufficient credits',
+                    creditsNeeded: imageGenerationCost,
+                    creditsAvailable,
+                    purchaseUrl: '/pricing'
+                });
+            }
+        }
+
+        console.log(`[ImageController] Design — provider: ${effectiveProvider}, model: ${effectiveModel || 'default'}, quality: ${quality}, style: ${style || 'auto'}, prompt: "${prompt.substring(0, 60)}..."`);
+
+        let initImageBase64 = undefined;
+        if (styleReference) {
+            try {
+                const refUrl = normalizeImageUrl(req, styleReference.url);
+                const initImageBuffer = await getImageBuffer(refUrl, { maxBytes: 20 * 1024 * 1024 });
+                const preparedReference = await sharp(initImageBuffer)
+                    .rotate()
+                    .resize({ width: 1440, height: 1440, fit: 'inside', withoutEnlargement: true })
+                    .jpeg({ quality: 88 })
+                    .toBuffer();
+                initImageBase64 = preparedReference.toString('base64');
+                console.log(`[ImageController] Using style reference image: ${refUrl}`);
+            } catch (err) {
+                console.error('[ImageController] Failed to load reference image:', err.message);
+                return res.status(400).json({
+                    error: 'The selected style reference could not be loaded',
+                    details: err.message,
+                    creditsCharged: 0,
+                });
+            }
+        }
+
+        // Use callImage for dedicated image providers like Stability
+        const rawImageResult = await callImage(effectiveProvider, enhancedPrompt, {
+            style_preset: style !== 'none' ? style : undefined,
+            width: width || 1024,
+            height: height || 1024,
+            model: effectiveModel,
+            negative_prompt: negativePrompt,
+            image: initImageBase64,
+            strength: initImageBase64 ? numericStrength : undefined
+        });
+        const providerReturnedMock = Boolean(rawImageResult?.mock || rawImageResult?.simulated);
+        let imageUrl = normalizeImageUrl(req, rawImageResult);
+
+        // Handle high resolution (2k/4k) via upscaling
+        if ((quality === '2k' || quality === '4k')) {
+            try {
+                imageUrl = normalizeImageUrl(req, await callUpscale(effectiveProvider, imageUrl));
+                if (quality === '4k') {
+                    // One more pass for 4k if supported
+                    imageUrl = normalizeImageUrl(req, await callUpscale(effectiveProvider, imageUrl));
+                }
+            } catch (upscaleErr) {
+                console.error('[ImageController] Upscale failed, returning original:', upscaleErr.message);
+            }
+        }
+
+        imageUrl = await addFreeWatermark(imageUrl, userTier);
+        imageUrl = await materializeImageUrl(req, imageUrl);
+        const generationOutcome = {
+            success: true,
+            kind: 'image',
+            output: imageUrl,
+            status: 'completed',
+            mock: providerReturnedMock,
+        };
+        if (!isSuccessfulGeneration(generationOutcome)) {
+            return res.status(502).json({ success: false, error: 'Image provider returned no usable image', creditsCharged: 0 });
+        }
+
+        const generationTime = Date.now() - startTime;
+
+        // Save to DB if user is authenticated
+        let savedId = null;
+        let remainingCredits = null;
+        let creditsCharged = 0;
+        if (userId && req.user?.plan !== 'admin') {
+            const deduction = await chargeSuccessfulGeneration({
+                req, userId, amount: imageGenerationCost,
+                reason: `api_call:image_design:${effectiveProvider}`,
+                service: 'image_generation', model: effectiveProvider,
+                outcome: generationOutcome, metadata: { quality, action: 'design' }
+            });
+            if (!deduction.success) {
+                return res.status(402).json({
+                    success: false, error: 'Insufficient credits',
+                    creditsNeeded: imageGenerationCost, purchaseUrl: '/pricing'
+                });
+            }
+            remainingCredits = deduction.remainingCredits;
+            creditsCharged = deduction.creditsCharged || 0;
+        }
+        if (userId && imageUrl) {
+            try {
+                // Determine final dimensions (rough estimate based on quality)
+                let finalW = width || 1024;
+                let finalH = height || 1024;
+                if (quality === '2k') { finalW *= 2; finalH *= 2; }
+                if (quality === '4k') { finalW *= 4; finalH *= 4; }
+
+                const result = await pool.query(
+                    `INSERT INTO image_generations
+                        (user_id, prompt, style, provider, image_url, width, height, negative_prompt,
+                         generation_time_ms, reference_image_url, reference_type, reference_source, reference_strength)
+                     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+                     RETURNING id`,
+                    [
+                        userId, prompt, style || 'none', effectiveProvider, imageUrl, finalW, finalH,
+                        negativePrompt || null, generationTime, styleReference?.url || null,
+                        styleReference?.type || null, styleReference?.source || null,
+                        styleReference ? numericStrength : null,
+                    ]
+                );
+                savedId = result.rows[0].id;
+            } catch (dbErr) {
+                console.error('[ImageController] DB save error:', dbErr.message);
+            }
+        }
+
+        res.json({
+            success: true,
+            image: imageUrl,
+            image_url: imageUrl,
+            url: imageUrl,
+            id: savedId,
+            provider: effectiveProvider,
+            model: effectiveModel,
+            prompt: prompt,
+            style: style || 'none',
+            quality,
+            generationTime,
+            referenceImage: styleReference ? {
+                ...styleReference,
+                strength: numericStrength,
+            } : null,
+            creditsCharged,
+            remainingCredits,
+        });
+
+    } catch (err) {
+        console.error('[ImageController] Design error:', err);
+        res.status(500).json({ error: 'Image generation failed', details: err.message, creditsCharged: 0 });
+    }
+};
+
+/**
+ * POST /api/image/edit
+ * Edit an existing image with a text instruction
+ */
+export const editImage = async (req, res) => {
+    try {
+        const { instruction, image, provider } = req.body;
+
+        if (!instruction) {
+            return res.status(400).json({ error: 'Instruction is required' });
+        }
+        if (!image || (!image.data && !image.url)) {
+            return res.status(400).json({ error: 'Image data is required' });
+        }
+
+        const effectiveProvider = provider || 'gemini-2.0-flash-exp';
+        const userTier = req.user?.plan || 'free';
+        const editCost = getImageCreditCost({ action: 'edit' });
+        const userId = req.user?.id;
+
+        if (userId && userTier !== 'admin') {
+            const availability = await getCreditAvailability(userId, 'image_generation');
+            const creditsAvailable = availability.available;
+            if (creditsAvailable < editCost) {
+                return res.status(402).json({
+                    success: false,
+                    error: 'Insufficient credits',
+                    creditsNeeded: editCost,
+                    creditsAvailable,
+                    purchaseUrl: '/pricing'
+                });
+            }
+        }
+
+        console.log(`[ImageController] Edit — provider: ${effectiveProvider}, instruction: "${instruction.substring(0, 60)}..."`);
+
+        let imageData = image.data;
+        if (!imageData && image.url) {
+            const sourceUrl = normalizeImageUrl(req, image.url);
+            const sourceBuffer = await getImageBuffer(sourceUrl);
+            imageData = sourceBuffer.toString('base64');
+        }
+
+        const images = [{
+            data: imageData,
+            mimeType: image.mimeType || 'image/jpeg',
+        }];
+
+        let imageUrl = null;
+        let rawReply = null;
+
+        // 1. Ask Gemini to parse the intent
+        try {
+            const parsingPrompt = `Analyze this image editing instruction: "${instruction}".
+Decide the action type. It must be exactly one of: "remove_background", "replace_background", "search_and_replace", or "other".
+If it is "replace_background", extract the background prompt as "prompt".
+If it is "search_and_replace", extract what to replace as "search_prompt" and what to replace it with as "prompt".
+Return ONLY valid JSON like: {"action": "search_and_replace", "search_prompt": "dog", "prompt": "cat"}`;
+
+            const parsingReply = await callAI('gemini-2.0-flash-exp', parsingPrompt, {});
+            
+            // Extract JSON from markdown
+            let jsonStr = parsingReply.replace(/```json/gi, '').replace(/```/g, '').trim();
+            const parsed = JSON.parse(jsonStr);
+
+            console.log(`[ImageController] Parsed edit action:`, parsed);
+
+            // 2. Route to specialized provider if possible
+            if (providers.stability && providers.stability.apiKey && parsed.action !== 'other') {
+                if (parsed.action === 'remove_background') {
+                    imageUrl = await providers.stability.removeBackground(imageData);
+                } else if (parsed.action === 'replace_background' && parsed.prompt) {
+                    imageUrl = await providers.stability.replaceBackground(imageData, parsed.prompt);
+                } else if (parsed.action === 'search_and_replace' && parsed.search_prompt && parsed.prompt) {
+                    imageUrl = await providers.stability.searchAndReplace(imageData, parsed.search_prompt, parsed.prompt);
+                }
+            }
+
+            if (imageUrl) {
+                imageUrl = normalizeImageUrl(req, imageUrl);
+            }
+
+        } catch (parseErr) {
+            console.warn('[ImageController] Intelligent routing failed or action "other", falling back to generic AI:', parseErr.message);
+        }
+
+        // 3. Fallback to generic AI prompt if no specialized endpoint handled it
+        if (!imageUrl) {
+            rawReply = await callAI(effectiveProvider, `[IMAGE EDIT] ${instruction}`, {}, images);
+            
+            if (typeof rawReply === 'string') {
+                const imgMatch = rawReply.match(/!\[.*?\]\((data:image\/[^;]+;base64,[^)]+)\)/);
+                if (imgMatch && imgMatch[1]) {
+                    imageUrl = normalizeImageUrl(req, imgMatch[1]);
+                }
+            } else {
+                imageUrl = normalizeImageUrl(req, rawReply);
+            }
+        }
+
+        // If no image was produced, return failure
+        if (!imageUrl) {
+            return res.json({
+                success: false,
+                error: 'No image was produced. Try rephrasing your instruction.',
+                rawReply: typeof rawReply === 'string' ? rawReply : null,
+                provider: effectiveProvider,
+            });
+        }
+
+        imageUrl = await addFreeWatermark(imageUrl, userTier);
+        imageUrl = await materializeImageUrl(req, imageUrl);
+        const generationOutcome = {
+            success: true,
+            kind: 'image',
+            output: imageUrl,
+            status: 'completed',
+            mock: Boolean(rawReply?.mock || rawReply?.simulated),
+        };
+        if (!isSuccessfulGeneration(generationOutcome)) {
+            return res.status(502).json({ success: false, error: 'Image editor returned no usable image', creditsCharged: 0 });
+        }
+
+        // Save edit to DB
+        let remainingCredits = null;
+        let creditsCharged = 0;
+        if (userId && req.user?.plan !== 'admin') {
+            const deduction = await chargeSuccessfulGeneration({
+                req, userId, amount: editCost,
+                reason: `api_call:image_edit:${effectiveProvider}`,
+                service: 'image_generation', model: effectiveProvider,
+                outcome: generationOutcome, metadata: { action: 'edit' }
+            });
+            if (!deduction.success) {
+                return res.status(402).json({
+                    success: false, error: 'Insufficient credits',
+                    creditsNeeded: editCost, purchaseUrl: '/pricing'
+                });
+            }
+            remainingCredits = deduction.remainingCredits;
+            creditsCharged = deduction.creditsCharged || 0;
+        }
+        if (userId && imageUrl) {
+            try {
+                await pool.query(
+                    `INSERT INTO image_generations (user_id, prompt, style, provider, image_url)
+                     VALUES ($1, $2, 'edit', $3, $4)`,
+                    [userId, `[EDIT] ${instruction}`, effectiveProvider, imageUrl]
+                );
+            } catch (dbErr) {
+                console.error('[ImageController] DB save edit error:', dbErr.message);
+            }
+        }
+
+        res.json({
+            success: true,
+            image: imageUrl,
+            image_url: imageUrl,
+            url: imageUrl,
+            rawReply: typeof rawReply === 'string' ? rawReply : null,
+            provider: effectiveProvider,
+            creditsCharged,
+            remainingCredits,
+        });
+
+    } catch (err) {
+        console.error('[ImageController] Edit error:', err);
+        res.status(500).json({ error: 'Image editing failed', details: err.message, creditsCharged: 0 });
+    }
+};
+
+/**
+ * GET /api/image/history
+ * Fetch user's image generation history
+ */
+export const getImageHistory = async (req, res) => {
+    try {
+        const page = Math.max(1, parseInt(req.query.page) || 1);
+        const limit = Math.min(parseInt(req.query.limit) || 50, 100);
+        const offset = (page - 1) * limit;
+
+        const scope = req.query.scope;
+        const userId = req.user?.id;
+        let result, countResult;
+
+        if (userId && scope !== 'global') {
+            result = await pool.query(
+                `SELECT id, prompt, style, provider, image_url, width, height,
+                        is_favorite, generation_time_ms, reference_image_url,
+                        reference_type, reference_source, reference_strength, created_at
+                 FROM image_generations 
+                 WHERE user_id = $1
+                 ORDER BY created_at DESC 
+                 LIMIT $2 OFFSET $3`,
+                [userId, limit, offset]
+            );
+
+            countResult = await pool.query(
+                'SELECT COUNT(*) FROM image_generations WHERE user_id = $1',
+                [userId]
+            );
+        } else if (scope === 'global') {
+            result = await pool.query(
+                `SELECT id, prompt, style, provider, image_url, width, height,
+                        is_favorite, generation_time_ms, reference_image_url,
+                        reference_type, reference_source, reference_strength, created_at
+                 FROM image_generations 
+                 ORDER BY created_at DESC 
+                 LIMIT $1 OFFSET $2`,
+                [limit, offset]
+            );
+
+            countResult = await pool.query(
+                'SELECT COUNT(*) FROM image_generations'
+            );
+        } else {
+            // Guest user requesting their own history (which they don't have)
+            result = { rows: [] };
+            countResult = { rows: [{ count: 0 }] };
+        }
+
+        res.json({
+            success: true,
+            images: await Promise.all(result.rows.map(row => materializeImageRow(req, normalizeImageRow(req, row)))),
+            total: parseInt(countResult.rows[0].count),
+            page,
+            totalPages: Math.ceil(parseInt(countResult.rows[0].count) / limit),
+        });
+    } catch (err) {
+        console.error('[ImageController] History error:', err);
+        res.status(500).json({ error: 'Failed to fetch history' });
+    }
+};
+
+/**
+ * DELETE /api/image/:id
+ * Delete one saved image generation for the authenticated user.
+ */
+export const deleteImage = async (req, res) => {
+    try {
+        const userId = req.user?.id;
+        const imageId = req.params.id;
+
+        if (!userId) return res.status(401).json({ error: 'Authentication required' });
+
+        const result = await pool.query(
+            `DELETE FROM image_generations
+             WHERE id = $1 AND user_id = $2
+             RETURNING id`,
+            [imageId, userId]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({ error: 'Image not found' });
+        }
+
+        res.json({ success: true, id: result.rows[0].id });
+    } catch (err) {
+        console.error('[ImageController] Delete error:', err);
+        res.status(500).json({ error: 'Failed to delete image' });
+    }
+};
+
+/**
+ * PATCH /api/image/:id/favorite
+ * Toggle favorite status
+ */
+export const toggleFavorite = async (req, res) => {
+    try {
+        const userId = req.user?.id;
+        const imageId = req.params.id;
+
+        if (!userId) return res.status(401).json({ error: 'Authentication required' });
+
+        const result = await pool.query(
+            `UPDATE image_generations 
+             SET is_favorite = NOT is_favorite
+             WHERE id = $1 AND user_id = $2 
+             RETURNING id, is_favorite`,
+            [imageId, userId]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({ error: 'Image not found' });
+        }
+
+        res.json({ success: true, ...result.rows[0] });
+    } catch (err) {
+        console.error('[ImageController] Favorite error:', err);
+        res.status(500).json({ error: 'Failed to toggle favorite' });
+    }
+};
+
+
+
+/**
+ * GET /api/image/picker
+ * Get dynamic picker items for style, character, etc.
+ */
+export const getPickerItems = async (req, res) => {
+    try {
+        const type = String(req.query.type || 'style').toLowerCase();
+        let items = [];
+
+        if (type === 'base' || type === 'design') {
+            items = [
+                { id: 'product-layout', name: 'Product Layout', tag: '#layout', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300' },
+                { id: 'portrait-composition', name: 'Portrait Composition', tag: '#portrait', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300' },
+                { id: 'interior-scene', name: 'Interior Scene', tag: '#interior', image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=300' },
+                { id: 'landscape-frame', name: 'Landscape Frame', tag: '#landscape', image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=300' },
+                { id: 'editorial-shot', name: 'Editorial Shot', tag: '#editorial', image: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=300' },
+                { id: 'flatlay', name: 'Flat Lay', tag: '#flatlay', image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=300' }
+            ];
+        } else if (type === 'style') {
+            items = [
+                { id: 'pastel', name: 'Pastel Cartoon', tag: '#pastelcarto', image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=300' },
+                { id: 'dreamy', name: 'Dreamy Anime', tag: '#dreamyani', image: 'https://images.unsplash.com/photo-1578632289114-281cbd6462d4?w=300' },
+                { id: 'cozy', name: 'Warm Cozy', tag: '#warmcozy', image: 'https://images.unsplash.com/photo-1540324155974-7523202daa3f?w=300' },
+                { id: 'bold', name: 'Bold Flat', tag: '#boldflat', image: 'https://images.unsplash.com/photo-1557683316-973673baf926?w=300' },
+                { id: 'classic', name: 'Classical Art', tag: '#classica', image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=300' },
+                { id: 'silent', name: 'Silent Noir', tag: '#silentnoir', image: 'https://images.unsplash.com/photo-1501433370213-33bc0079018c?w=300' },
+                { id: 'illustrate', name: 'Illustrated', tag: '#illustrate', image: 'https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?w=300' }
+            ];
+        } else if (type === 'character') {
+            items = [
+                { id: 'warrior', name: 'Warrior', tag: '#warrior', image: 'https://images.unsplash.com/photo-1535295972055-1c762f4483e5?w=300' },
+                { id: 'cyber', name: 'Cyberpunk', tag: '#cyberpunk', image: 'https://images.unsplash.com/photo-1517594422361-5e18a40205d8?w=300' },
+                { id: 'mage', name: 'Mage', tag: '#mage', image: 'https://images.unsplash.com/photo-1509305717900-84f40e786d82?w=300' },
+                { id: 'detective', name: 'Detective', tag: '#detective', image: 'https://images.unsplash.com/photo-1588673752528-769493f0b2aa?w=300' },
+                { id: 'astronaut', name: 'Astronaut', tag: '#astronaut', image: 'https://images.unsplash.com/photo-1518331483807-f6abc0e1236a?w=300' },
+                { id: 'elf', name: 'Elf', tag: '#elf', image: 'https://images.unsplash.com/photo-1610444365778-0c675317b60e?w=300' }
+            ];
+        } else if (type === 'color') {
+            items = [
+                { id: 'pastel', name: 'Pastel Dreams', tag: '#pastel', image: 'https://images.unsplash.com/photo-1557683311-eac922347aa1?w=300' },
+                { id: 'neon', name: 'Neon Nights', tag: '#neon', image: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=300' },
+                { id: 'earth', name: 'Earth Tones', tag: '#earth', image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=300' },
+                { id: 'ocean', name: 'Ocean Blue', tag: '#ocean', image: 'https://images.unsplash.com/photo-1551970634-747846a548cb?w=300' },
+                { id: 'sunset', name: 'Sunset Glow', tag: '#sunset', image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=300' },
+                { id: 'minimal', name: 'Minimal Mono', tag: '#mono', image: 'https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?w=300' }
+            ];
+        } else if (type === 'element') {
+            items = [
+                { id: 'fire', name: 'Fire', tag: '#fire', image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0afa?w=300' },
+                { id: 'water', name: 'Water', tag: '#water', image: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=300' },
+                { id: 'smoke', name: 'Smoke', tag: '#smoke', image: 'https://images.unsplash.com/photo-1518183214770-9cffbec72538?w=300' },
+                { id: 'crystal', name: 'Crystal', tag: '#crystal', image: 'https://images.unsplash.com/photo-1519750783826-e2420f4d687f?w=300' },
+                { id: 'lightning', name: 'Lightning', tag: '#lightning', image: 'https://images.unsplash.com/photo-1605727216801-e27ce1d0cc28?w=300' },
+                { id: 'flowers', name: 'Flowers', tag: '#flowers', image: 'https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=300' }
+            ];
+        } else if (type === 'effects' || type === 'effect') {
+            items = [
+                { id: 'blur', name: 'Motion Blur', tag: '#motionblur', image: 'https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=300' },
+                { id: 'glow', name: 'Neon Glow', tag: '#neonglow', image: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=300' },
+                { id: 'grain', name: 'Film Grain', tag: '#filmgrain', image: 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=300' },
+                { id: 'double', name: 'Double Exposure', tag: '#doubleexposure', image: 'https://images.unsplash.com/photo-1533628635777-112b2239b1c7?w=300' },
+                { id: 'vignette', name: 'Vignette', tag: '#vignette', image: 'https://images.unsplash.com/photo-1518929458119-e5bf444a2eb4?w=300' },
+                { id: 'lens', name: 'Lens Flare', tag: '#lensflare', image: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=300' }
+            ];
+        } else if (type === 'camera') {
+            items = [
+                { id: 'portrait', name: 'Portrait', tag: '#portrait', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300' },
+                { id: 'aerial', name: 'Aerial', tag: '#aerial', image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300' },
+                { id: 'macro', name: 'Macro', tag: '#macro', image: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=300' },
+                { id: 'wideangle', name: 'Wide Angle', tag: '#wideangle', image: 'https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?w=300' },
+                { id: 'tiltshift', name: 'Tilt Shift', tag: '#tiltshift', image: 'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=300' },
+                { id: 'fisheye', name: 'Fish Eye', tag: '#fisheye', image: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?w=300' }
+            ];
+        } else {
+            // Default or stock
+            items = [
+                { id: 'stock1', name: 'City', tag: '#stock', image: 'https://images.unsplash.com/photo-1449844908441-8829872d2607?w=300' },
+                { id: 'stock2', name: 'Nature', tag: '#stock', image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=300' }
+            ];
+        }
+
+        items = items.map((item) => ({ ...item, type, source: 'preset' }));
+
+        if (type === 'style' && req.user?.id) {
+            try {
+                const recentResult = await pool.query(
+                    `SELECT id, reference_image_url AS image, reference_source, created_at
+                     FROM (
+                        SELECT DISTINCT ON (reference_image_url)
+                            id, reference_image_url, reference_source, created_at
+                        FROM image_generations
+                        WHERE user_id = $1
+                          AND reference_type = 'style'
+                          AND reference_image_url IS NOT NULL
+                        ORDER BY reference_image_url, created_at DESC
+                     ) recent_references
+                     ORDER BY created_at DESC
+                     LIMIT 6`,
+                    [req.user.id]
+                );
+
+                const recentItems = recentResult.rows.map((row, index) => ({
+                    id: `recent-${row.id}`,
+                    name: `Recent style ${index + 1}`,
+                    tag: '#recent',
+                    image: normalizeImageUrl(req, row.image),
+                    type: 'style',
+                    source: 'recent',
+                }));
+                const recentUrls = new Set(recentItems.map((item) => item.image));
+                items = [...recentItems, ...items.filter((item) => !recentUrls.has(item.image))];
+            } catch (recentErr) {
+                console.warn('[ImageController] Recent style references unavailable:', recentErr.message);
+            }
+        }
+
+        res.json({ success: true, items });
+    } catch (err) {
+        console.error('[ImageController] Picker items error:', err);
+        res.status(500).json({ error: 'Failed to fetch picker items' });
+    }
+};
+
+/**
+ * GET /api/image/proxy
+ * Proxy image fetching to bypass CORS
+ */
+export const proxyImage = async (req, res) => {
+    try {
+        const { url } = req.query;
+        if (!url) {
+            return res.status(400).json({ error: 'URL is required' });
+        }
+
+        const response = await axios({
+            method: 'get',
+            url: url,
+            responseType: 'stream',
+            timeout: 15000,
+            headers: {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+            }
+        });
+
+        res.setHeader('Content-Type', response.headers['content-type'] || 'image/jpeg');
+        res.setHeader('Cache-Control', 'public, max-age=31536000'); // Cache for 1 year
+        response.data.pipe(res);
+    } catch (err) {
+        console.error('[ImageProxy] Error fetching image:', err.message);
+        res.status(500).json({ error: 'Failed to proxy image' });
+    }
+};
+
+/**
+ * POST /api/image/img2img
+ * Generate a relative image guided by an input reference image URL & similarity strength
+ */
+export const generateRelativeImage = async (req, res) => {
+    try {
+        const { prompt, referenceImageUrl, similarityStrength = 0.7, aspectRatio = '1:1', style = 'photorealistic' } = req.body;
+        if (!prompt || !referenceImageUrl) {
+            return res.status(400).json({ error: 'Both prompt and referenceImageUrl are required' });
+        }
+
+        const enhancedPrompt = `${prompt}, maintaining visual consistency with reference image, ${STYLE_MAP[style] || ''}`;
+        
+        const result = await callImage({
+            prompt: enhancedPrompt,
+            image_url: referenceImageUrl,
+            strength: parseFloat(similarityStrength),
+            aspect_ratio: aspectRatio,
+            mode: 'img2img'
+        });
+
+        const imageUrl = extractImageUrl(result);
+        const finalUrl = await materializeImageUrl(req, imageUrl, 'relative');
+
+        if (req.user?.id) {
+            await pool.query(
+                `INSERT INTO image_generations (user_id, prompt, image_url, reference_image_url, reference_type, mode)
+                 VALUES ($1, $2, $3, $4, 'img2img', 'img2img')`,
+                [req.user.id, prompt, finalUrl, referenceImageUrl]
+            );
+        }
+
+        res.json({ success: true, imageUrl: finalUrl, originalPrompt: prompt });
+    } catch (err) {
+        console.error('[ImageController] Relative image generation error:', err);
+        res.status(500).json({ error: err.message || 'Failed to generate relative image' });
+    }
+};
+
+/**
+ * POST /api/image/effects/relight
+ */
+export const relightImage = async (req, res) => {
+    try {
+        const { imageUrl, lightDirection = 'left', lightColor = 'warm' } = req.body;
+        if (!imageUrl) return res.status(400).json({ error: 'imageUrl is required' });
+
+        const prompt = `relight subject, light source from ${lightDirection}, ${lightColor} ambient glow, studio lighting`;
+        const result = await callImage({
+            prompt,
+            image_url: imageUrl,
+            mode: 'img2img',
+            strength: 0.45
+        });
+
+        const finalUrl = await materializeImageUrl(req, extractImageUrl(result), 'relight');
+        res.json({ success: true, imageUrl: finalUrl });
+    } catch (err) {
+        console.error('[ImageController] Relight image error:', err);
+        res.status(500).json({ error: err.message || 'Failed to relight image' });
+    }
+};
+
+/**
+ * POST /api/image/effects/restore-face
+ */
+export const restoreFaceImage = async (req, res) => {
+    try {
+        const { imageUrl } = req.body;
+        if (!imageUrl) return res.status(400).json({ error: 'imageUrl is required' });
+
+        const prompt = 'high resolution facial restoration, crisp eye details, smooth skin, GFPGAN enhanced photorealism';
+        const result = await callImage({
+            prompt,
+            image_url: imageUrl,
+            mode: 'img2img',
+            strength: 0.3
+        });
+
+        const finalUrl = await materializeImageUrl(req, extractImageUrl(result), 'face-restore');
+        res.json({ success: true, imageUrl: finalUrl });
+    } catch (err) {
+        console.error('[ImageController] Restore face error:', err);
+        res.status(500).json({ error: err.message || 'Failed to restore face' });
+    }
+};
+

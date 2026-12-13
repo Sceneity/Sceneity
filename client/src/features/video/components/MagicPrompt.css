@@ -1,0 +1,144 @@
+/* Magic Prompt & Negative Prompt Drawer Styles */
+.magic-prompt-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.magic-prompt-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.magic-enhance-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+    border: 1px solid #ddd6fe;
+    color: #7c3aed;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.magic-enhance-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+    box-shadow: 0 2px 5px rgba(124, 58, 237, 0.15);
+}
+
+.magic-enhance-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.sparkle-spin {
+    animation: spin 1s linear infinite;
+}
+
+.negative-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.negative-toggle-btn:hover {
+    color: #1e293b;
+    background: #f1f5f9;
+}
+
+.negative-toggle-btn.active {
+    color: #7c3aed;
+    font-weight: 600;
+}
+
+.neg-chevron {
+    transition: transform 0.2s ease;
+}
+
+.neg-chevron.open {
+    transform: rotate(180deg);
+}
+
+.negative-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    animation: fadeIn 0.15s ease;
+}
+
+.negative-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.negative-chip {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 500;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.12s ease;
+}
+
+.negative-chip:hover {
+    border-color: #cbd5e1;
+    color: #1e293b;
+}
+
+.negative-chip.active {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #ef4444;
+    font-weight: 600;
+}
+
+.negative-textarea {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 12px;
+    color: #334155;
+    background: #ffffff;
+    resize: none;
+    outline: none;
+    font-family: inherit;
+    line-height: 1.4;
+}
+
+.negative-textarea:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.1);
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

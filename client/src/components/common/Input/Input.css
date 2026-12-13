@@ -1,0 +1,129 @@
+/**
+ * Input Styles
+ */
+
+.input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-full {
+    width: 100%;
+}
+
+.input-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #aaa;
+    letter-spacing: 0.01em;
+}
+
+.input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    color: #f0f0f0;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.input-field::placeholder {
+    color: #555;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: rgba(139, 92, 246, 0.5);
+    background: rgba(139, 92, 246, 0.05);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.input-field:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* With Icon */
+.input-with-icon-left .input-field {
+    padding-left: 44px;
+}
+
+.input-with-icon-right .input-field {
+    padding-right: 44px;
+}
+
+.input-icon {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    pointer-events: none;
+}
+
+.input-icon-left {
+    left: 14px;
+}
+
+.input-icon-right {
+    right: 14px;
+}
+
+/* Sizes */
+.input-sm .input-field {
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+.input-lg .input-field {
+    padding: 16px 20px;
+    font-size: 16px;
+    border-radius: 12px;
+}
+
+/* Error */
+.input-error .input-field {
+    border-color: rgba(239, 68, 68, 0.5);
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.input-error .input-field:focus {
+    border-color: rgba(239, 68, 68, 0.7);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.input-error-text {
+    font-size: 12px;
+    color: #ef4444;
+}
+
+.input-hint {
+    font-size: 12px;
+    color: #666;
+}
+
+/* Textarea */
+.textarea-field {
+    min-height: 100px;
+    line-height: 1.5;
+    font-family: inherit;
+}
+
+/* Autofill */
+.input-field:-webkit-autofill,
+.input-field:-webkit-autofill:hover,
+.input-field:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f0f0f0;
+    -webkit-box-shadow: 0 0 0 1000px rgba(30, 30, 40, 1) inset;
+    transition: background-color 5000s ease-in-out 0s;
+}

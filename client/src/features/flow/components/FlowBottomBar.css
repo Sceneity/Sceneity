@@ -1,0 +1,201 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   FlowBottomBar Component Styles (Plain CSS)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Bottom Floating Action Bar & AI Copilot Dock
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.flow-bottom-bar-wrapper {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 40;
+    pointer-events: none;
+}
+
+.flow-bottom-tool-dock,
+.flow-bottom-copilot-bar {
+    pointer-events: auto;
+}
+
+.flow-bottom-tool-dock {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid #e2e8f0;
+    padding: 4px 6px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.flow-dock-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.flow-dock-btn:hover,
+.flow-dock-btn.active {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.flow-dock-btn.add-btn {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.flow-dock-btn.add-btn:hover {
+    background: #106876;
+}
+
+.flow-bottom-copilot-bar {
+    width: 460px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    gap: 8px;
+}
+
+.flow-copilot-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 4px;
+}
+
+.flow-copilot-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 12.5px;
+    color: #0f172a;
+}
+
+.flow-copilot-input::placeholder {
+    color: #94a3b8;
+}
+
+.flow-copilot-btn-icon {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    padding: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: color 0.15s ease;
+}
+
+.flow-copilot-btn-icon:hover {
+    color: #0f172a;
+}
+
+.flow-copilot-submit-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #94a3b8;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: not-allowed;
+    transition: all 0.15s ease;
+}
+
+.flow-copilot-submit-btn.active {
+    background: #106876;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.flow-copilot-submit-btn.active:hover {
+    transform: scale(1.08);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Copilot Bar Enhanced States
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.flow-bottom-copilot-bar:focus-within {
+    border-color: rgba(16, 104, 118, 0.4);
+    box-shadow: 0 0 0 3px rgba(16, 104, 118, 0.08), 0 8px 24px rgba(0, 0, 0, 0.1);
+    width: 520px;
+    transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s;
+}
+
+.copilot-thinking {
+    background: linear-gradient(90deg, transparent 0%, rgba(16, 104, 118, 0.06) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmerSlide 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmerSlide {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Alignment Toolbar (Bottom Bar Extension)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.flow-align-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid #e2e8f0;
+    padding: 3px 5px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    pointer-events: auto;
+}
+
+.flow-align-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: transparent;
+    border: none;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.flow-align-btn:hover {
+    background: #f1f5f9;
+    color: #106876;
+}
+
+.flow-align-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}

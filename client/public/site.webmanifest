@@ -1,0 +1,55 @@
+﻿{
+    "name":  "Sceneity",
+    "short_name":  "Sceneity",
+    "description":  "Create AI images, videos, music, audio, and websites online with Sceneity",
+    "start_url":  "/",
+    "id":  "/",
+    "scope":  "/",
+    "display":  "standalone",
+    "background_color":  "#000000",
+    "theme_color":  "#000000",
+    "orientation":  "portrait-primary",
+    "lang":  "en",
+    "dir":  "ltr",
+    "prefer_related_applications":  false,
+    "icons":  [
+                  {
+                      "src":  "/favicon-32x32.png",
+                      "sizes":  "32x32",
+                      "type":  "image/png"
+                  },
+                  {
+                      "src":  "/icon-192x192.png",
+                      "sizes":  "192x192",
+                      "type":  "image/png",
+                      "purpose":  "any maskable"
+                  },
+                  {
+                      "src":  "/icon-512x512.png",
+                      "sizes":  "512x512",
+                      "type":  "image/png",
+                      "purpose":  "any maskable"
+                  }
+              ],
+    "categories":  [
+                       "productivity",
+                       "utilities",
+                       "entertainment"
+                   ],
+    "screenshots":  [
+                        {
+                            "src":  "/screenshot-wide.png",
+                            "sizes":  "1280x720",
+                            "type":  "image/png",
+                            "form_factor":  "wide",
+                            "label":  "Sceneity desktop experience"
+                        },
+                        {
+                            "src":  "/screenshot-mobile.png",
+                            "sizes":  "540x720",
+                            "type":  "image/png",
+                            "form_factor":  "narrow",
+                            "label":  "Sceneity mobile experience"
+                        }
+                    ]
+}

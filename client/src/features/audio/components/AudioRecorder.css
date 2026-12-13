@@ -1,0 +1,203 @@
+.audio-recorder-container {
+    width: 100%;
+    margin: 8px 0;
+}
+
+.recorder-start-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 2px dashed var(--border-color, #e5e7eb);
+    border-radius: 12px;
+    background: var(--bg-card, #f9fafb);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.recorder-start-btn:hover {
+    border-color: #6366f1;
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.recorder-mic-icon-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #6366f1;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.recorder-btn-text strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary, #111827);
+}
+
+.recorder-btn-text small {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary, #6b7280);
+    margin-top: 2px;
+}
+
+.recorder-active-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    background: #fef2f2;
+    border: 2px solid #f87171;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.recording-indicator-pulse {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ef4444;
+}
+
+.pulse-dot {
+    width: 10px;
+    height: 10px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: mic-pulse 1s infinite alternate;
+}
+
+@keyframes mic-pulse {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(1.4); opacity: 1; }
+}
+
+.recorder-waveform-bars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 32px;
+}
+
+.recorder-waveform-bars .bar {
+    width: 4px;
+    background: #ef4444;
+    border-radius: 2px;
+    animation: bar-wave 0.8s ease-in-out infinite alternate;
+}
+
+.recorder-waveform-bars .b1 { height: 10px; animation-delay: 0.1s; }
+.recorder-waveform-bars .b2 { height: 22px; animation-delay: 0.3s; }
+.recorder-waveform-bars .b3 { height: 16px; animation-delay: 0.2s; }
+.recorder-waveform-bars .b4 { height: 28px; animation-delay: 0.5s; }
+.recorder-waveform-bars .b5 { height: 18px; animation-delay: 0.15s; }
+.recorder-waveform-bars .b6 { height: 24px; animation-delay: 0.4s; }
+.recorder-waveform-bars .b7 { height: 12px; animation-delay: 0.25s; }
+
+@keyframes bar-wave {
+    0% { transform: scaleY(0.3); }
+    100% { transform: scaleY(1.2); }
+}
+
+.recorder-timer-text {
+    font-family: monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: #991b1b;
+}
+
+.recorder-stop-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.recorder-stop-btn:hover {
+    background: #dc2626;
+}
+
+.recorder-complete-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #ecfdf5;
+    border: 1px solid #10b981;
+    border-radius: 12px;
+}
+
+.complete-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.complete-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #065f46;
+}
+
+.complete-sub {
+    font-size: 12px;
+    color: #047857;
+}
+
+.complete-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.preview-play-btn, .re-record-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    border: 1px solid #d1fae5;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #065f46;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.preview-play-btn:hover, .re-record-btn:hover {
+    background: #f0fdf4;
+    border-color: #10b981;
+}
+
+.recorder-error-msg {
+    padding: 8px 12px;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    color: #b91c1c;
+    font-size: 12px;
+    margin-bottom: 8px;
+}

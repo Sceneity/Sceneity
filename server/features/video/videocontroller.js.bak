@@ -1,0 +1,501 @@
+/**
+ * Video Controller — Generate, History, Favorites, Delete
+ * Persists all generations to PostgreSQL
+ */
+
+import { callVideo, callAI } from '../../providers/router.js';
+import pool from '../../config/db.js';
+import { chargeSuccessfulGeneration, isSuccessfulGeneration } from '../../services/generationBilling.service.js';
+import { CREDIT_COSTS, getDefaultProvider, getTierById, canUseModel, getVideoCreditCost } from '../../config/pricing.js';
+import { getCreditAvailability, hasPaygServiceAccess } from '../../services/creditWallet.service.js';
+
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+/* ── Motion style map for prompt enhancement ── */
+const MOTION_MAP = {
+    'cinematic': 'cinematic camera movement, dramatic lighting, film grain, 35mm',
+    'slow-motion': 'slow motion, 120fps, smooth temporal interpolation, detailed',
+    'drone': 'aerial drone shot, smooth flyover, sweeping panoramic view',
+    'timelapse': 'timelapse photography, accelerated motion, smooth transitions',
+    'handheld': 'handheld camera, slight shake, documentary style, intimate',
+    'tracking': 'tracking shot, follow the subject, smooth dolly movement',
+    'zoom': 'smooth zoom in, focus pull, cinematic depth of field',
+    'static': 'locked-off tripod, static composition, minimal camera movement',
+    'orbit': '360 orbit camera, rotating around subject, smooth arc',
+    'first-person': 'first person POV, immersive perspective, forward movement',
+};
+
+/**
+ * POST /api/video/generate
+ * Generate a video from text prompt and save to DB
+ */
+export const generateVideo = async (req, res) => {
+    const startTime = Date.now();
+    try {
+        const { prompt, provider, style, duration, width, height, negativePrompt, quality, includeAudio, aspectRatio } = req.body;
+
+        if (!prompt) {
+            return res.status(400).json({ error: 'Prompt is required' });
+        }
+
+        // Build enhanced prompt
+        let enhancedPrompt = prompt;
+        if (style && style !== 'none' && MOTION_MAP[style]) {
+            enhancedPrompt += `, ${MOTION_MAP[style]}`;
+        }
+        if (negativePrompt) {
+            enhancedPrompt += `. Avoid: ${negativePrompt}`;
+        }
+
+        // Resolve default provider based on user's subscription tier
+        const userTier = req.user?.plan || req.user?.tier || 'free';
+        const tierDefault = getDefaultProvider(userTier, 'video');
+        const effectiveProvider = provider || tierDefault || 'minimax';
+        const effectiveDuration = duration || 5;
+        const userId = req.user?.id;
+        const cost = getVideoCreditCost({ duration: effectiveDuration, quality });
+        const paygVideoAccess = Boolean(userId && userTier !== 'admin'
+            && await hasPaygServiceAccess(userId, 'video_generation', cost));
+
+        console.log(`[VideoController] Generate — provider: ${effectiveProvider}, style: ${style || 'auto'}, quality: ${quality || '480'}, prompt: "${prompt.substring(0, 60)}..."`);
+
+        const tierConfig = getTierById(userTier);
+        
+        // 1. Enforce Provider Access
+        if (userTier !== 'admin' && !paygVideoAccess && !canUseModel(userTier, effectiveProvider)) {
+            return res.status(403).json({ success: false, error: `Your ${tierConfig.name} plan does not include access to ${effectiveProvider}. Please upgrade.` });
+        }
+
+        // 2. Enforce Resolution Limits
+        const resMap = { '480': 480, '720': 720, '1080': 1080, '2k': 1440, '4k': 2160, 'standard': 720, 'high': 1080 };
+        const requestedRes = resMap[quality?.toString().toLowerCase()] || 480;
+        const maxRes = tierConfig.limits?.maxVideoResolution || 480;
+        
+        if (userTier !== 'admin' && requestedRes > maxRes) {
+            return res.status(403).json({ success: false, error: `Your ${tierConfig.name} plan supports up to ${maxRes}p resolution. Please upgrade to generate ${quality} video.` });
+        }
+
+        // Credit check for authenticated users
+        if (userId && userTier !== 'admin') {
+            // 3. Enforce Monthly Quota Limits
+            const quota = tierConfig.limits?.videosPerMonth || 0;
+            if (!paygVideoAccess && quota > 0 && quota !== -1) {
+                const countRes = await pool.query(
+                    `SELECT COUNT(*) FROM video_generations WHERE user_id = $1 AND EXTRACT(MONTH FROM created_at) = EXTRACT(MONTH FROM CURRENT_DATE) AND EXTRACT(YEAR FROM created_at) = EXTRACT(YEAR FROM CURRENT_DATE)`,
+                    [userId]
+                );
+                const generatedCount = parseInt(countRes.rows[0].count) || 0;
+                if (generatedCount >= quota) {
+                    return res.status(403).json({
+                        success: false,
+                        error: `You have reached your monthly limit of ${quota} videos on the ${tierConfig.name} plan. Please upgrade for more access.`,
+                        purchaseUrl: '/pricing'
+                    });
+                }
+            }
+
+            const availability = await getCreditAvailability(userId, 'video_generation');
+            const currentCredits = availability.available;
+            
+            if (currentCredits < cost) {
+                return res.status(402).json({
+                    success: false,
+                    error: 'Insufficient credits',
+                    creditsNeeded: cost,
+                    creditsAvailable: currentCredits,
+                    purchaseUrl: '/pricing'
+                });
+            }
+        }
+
+        // Call the video provider
+        let result;
+        try {
+            result = await callVideo(effectiveProvider, enhancedPrompt, {
+                duration: effectiveDuration,
+                width: width || 1280,
+                height: height || 720,
+                quality: quality || 'standard',
+                audio: includeAudio,
+                aspectRatio: aspectRatio || '16:9',
+                fps: 24,
+            });
+        } catch (providerErr) {
+            if (String(effectiveProvider).toLowerCase().includes('runway')) {
+                throw providerErr;
+            }
+            // Fallback: try via chat endpoint
+            console.log('[VideoController] Direct video call failed, falling back to chat...');
+            result = await callAI(effectiveProvider, `[VIDEO GENERATION] ${enhancedPrompt}`, {}, []);
+        }
+
+        // Extract video URL from result
+        let videoUrl = null;
+        let jobId = null;
+        let status = 'completed';
+
+        if (typeof result === 'string') {
+            const videoMatch = result.match(/https?:\/\/[^\s]+\.(mp4|webm|mov)/i);
+            if (videoMatch) {
+                videoUrl = videoMatch[0];
+            }
+        } else if (result?.url) {
+            videoUrl = result.url;
+            jobId = result.jobId || null;
+            status = result.status || 'completed';
+        } else if (result?.jobId) {
+            jobId = result.jobId;
+            status = result.status || 'processing';
+        }
+        const generationOutcome = {
+            success: true,
+            kind: 'video',
+            output: videoUrl,
+            status,
+            mock: Boolean(result?.mock || result?.simulated),
+        };
+        const generationCompleted = isSuccessfulGeneration(generationOutcome);
+        const generationPending = Boolean(jobId)
+            && ['processing', 'pending', 'queued'].includes(String(status || '').toLowerCase());
+        if (!generationCompleted && !generationPending) {
+            return res.status(502).json({
+                success: false, error: 'Video provider returned no usable video', creditsCharged: 0
+            });
+        }
+
+        const generationTime = Date.now() - startTime;
+
+        // Save to DB if user is authenticated
+        let savedId = null;
+        if (userId) {
+            try {
+                const dbResult = await pool.query(
+                    `INSERT INTO video_generations (user_id, prompt, style, provider, video_url, duration, width, height, status, job_id, negative_prompt, quality, generation_time_ms, aspect_ratio, include_audio)
+                     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15) RETURNING id`,
+                    [userId, prompt, style || 'none', effectiveProvider, videoUrl || '', effectiveDuration, width || 1280, height || 720, status, jobId, negativePrompt || null, quality || 'standard', generationTime, aspectRatio || '16:9', includeAudio || false]
+                );
+                savedId = dbResult.rows[0].id;
+            } catch (dbErr) {
+                console.error('[VideoController] DB save error:', dbErr.message);
+            }
+        }
+
+        let remainingCredits = null;
+        let creditsCharged = 0;
+        if (generationCompleted && userId && userTier !== 'admin') {
+            const deduction = await chargeSuccessfulGeneration({
+                req, userId, amount: cost, reason: `video_generation: ${effectiveProvider}`,
+                service: 'video_generation', model: effectiveProvider, operationId: savedId,
+                outcome: generationOutcome, metadata: { duration: effectiveDuration, quality }
+            });
+            if (!deduction.success) {
+                return res.status(402).json({
+                    success: false,
+                    error: 'Insufficient credits',
+                    creditsNeeded: cost,
+                    purchaseUrl: '/pricing'
+                });
+            }
+            remainingCredits = deduction.remainingCredits;
+            creditsCharged = deduction.creditsCharged || 0;
+        }
+
+        res.json({
+            success: true,
+            video: videoUrl,
+            id: savedId,
+            jobId,
+            status,
+            provider: effectiveProvider,
+            prompt,
+            style: style || 'none',
+            generationTime,
+            creditsCharged,
+            billingStatus: generationPending ? 'pending_output' : 'charged_on_success',
+            remainingCredits,
+        });
+
+    } catch (err) {
+        console.error('[VideoController] Generate error:', err);
+        res.status(500).json({ error: 'Video generation failed', details: err.message, creditsCharged: 0 });
+    }
+};
+
+/**
+ * POST /api/video/edit
+ * Edit a video with a text instruction
+ */
+export const editVideo = async (req, res) => {
+    const startTime = Date.now();
+    try {
+        const { instruction, videoUrl, provider } = req.body;
+
+        if (!instruction) {
+            return res.status(400).json({ error: 'Instruction is required' });
+        }
+        if (!videoUrl) {
+            return res.status(400).json({ error: 'Video URL is required' });
+        }
+
+        const effectiveProvider = provider || 'gemini';
+
+        console.log(`[VideoController] Edit — provider: ${effectiveProvider}, instruction: "${instruction.substring(0, 60)}..."`);
+
+        // Credit check for authenticated users
+        const userId = req.user?.id;
+        const userTier = req.user?.plan || req.user?.tier || 'free';
+        const cost = CREDIT_COSTS.image_edit_inpaint || 10; // Video edit instruction cost
+
+        if (userId && userTier !== 'admin') {
+            const availability = await getCreditAvailability(userId, 'video_generation');
+            const currentCredits = availability.available;
+
+            if (currentCredits < cost) {
+                return res.status(402).json({
+                    success: false,
+                    error: 'Insufficient credits',
+                    creditsNeeded: cost,
+                    creditsAvailable: currentCredits,
+                    purchaseUrl: '/pricing'
+                });
+            }
+        }
+
+        // Use AI provider to process the video edit instruction
+        const editPrompt = `[VIDEO EDIT] I have a video. Please apply this edit: "${instruction}". Return the edited video.`;
+        
+        let result;
+        try {
+            result = await callVideo(effectiveProvider, editPrompt, {
+                videoUrl,
+                instruction,
+            });
+        } catch (providerErr) {
+            // Fallback to chat-based
+            console.log('[VideoController] Direct video edit failed, falling back to chat...');
+            result = await callAI(effectiveProvider, editPrompt, {}, []);
+        }
+
+        // Extract video URL from result
+        let editedVideoUrl = null;
+        if (typeof result === 'string') {
+            const videoMatch = result.match(/https?:\/\/[^\s]+\.(mp4|webm|mov)/i);
+            if (videoMatch) editedVideoUrl = videoMatch[0];
+        } else if (result?.url) {
+            editedVideoUrl = result.url;
+        }
+
+        const generationTime = Date.now() - startTime;
+        const generationOutcome = {
+            success: Boolean(editedVideoUrl),
+            kind: 'video',
+            output: editedVideoUrl,
+            status: editedVideoUrl ? 'completed' : 'failed',
+            mock: Boolean(result?.mock || result?.simulated),
+        };
+        if (editedVideoUrl && !isSuccessfulGeneration(generationOutcome)) {
+            return res.status(502).json({
+                success: false,
+                error: 'Video provider returned a simulated or unusable edit. No credits were charged.',
+                creditsCharged: 0,
+            });
+        }
+
+        // Save to DB if authenticated
+        if (userId && editedVideoUrl) {
+            try {
+                await pool.query(
+                    `INSERT INTO video_generations (user_id, prompt, style, provider, video_url, status, generation_time_ms)
+                     VALUES ($1, $2, 'edit', $3, $4, 'completed', $5)`,
+                    [userId, `[EDIT] ${instruction}`, effectiveProvider, editedVideoUrl, generationTime]
+                );
+            } catch (dbErr) {
+                console.error('[VideoController] DB save edit error:', dbErr.message);
+            }
+        }
+
+        let remainingCredits = null;
+        let creditsCharged = 0;
+        if (userId && userTier !== 'admin' && editedVideoUrl) {
+            const deduction = await chargeSuccessfulGeneration({
+                req, userId, amount: cost, reason: `video_edit: ${effectiveProvider}`,
+                service: 'video_generation', model: effectiveProvider,
+                outcome: generationOutcome, metadata: { action: 'edit' }
+            });
+            if (!deduction.success) {
+                return res.status(402).json({
+                    success: false,
+                    error: 'Insufficient credits',
+                    creditsNeeded: cost,
+                    purchaseUrl: '/pricing'
+                });
+            }
+            remainingCredits = deduction.remainingCredits;
+            creditsCharged = deduction.creditsCharged || 0;
+        }
+
+        res.json({
+            success: !!editedVideoUrl,
+            video: editedVideoUrl,
+            provider: effectiveProvider,
+            generationTime,
+            error: editedVideoUrl ? null : 'Could not produce an edited video. Try a different instruction.',
+            creditsCharged,
+            remainingCredits,
+        });
+
+    } catch (err) {
+        console.error('[VideoController] Edit error:', err);
+        res.status(500).json({ error: 'Video editing failed', details: err.message, creditsCharged: 0 });
+    }
+};
+
+/**
+ * GET /api/video/history
+ * Fetch user's video generation history
+ */
+export const getVideoHistory = async (req, res) => {
+    try {
+        const userId = req.user?.id;
+        if (!userId) {
+            return res.json({ success: true, videos: [] });
+        }
+
+        const page = parseInt(req.query.page) || 1;
+        const limit = parseInt(req.query.limit) || 20;
+        const offset = (page - 1) * limit;
+
+        const result = await pool.query(
+            `SELECT id, prompt, style, provider, video_url, thumbnail_url, duration,
+                    width, height, status, job_id, is_favorite, quality, generation_time_ms, created_at,
+                    aspect_ratio, include_audio
+             FROM video_generations
+             WHERE user_id = $1
+             ORDER BY created_at DESC
+             LIMIT $2 OFFSET $3`,
+            [userId, limit, offset]
+        );
+
+        const countResult = await pool.query(
+            'SELECT COUNT(*) FROM video_generations WHERE user_id = $1',
+            [userId]
+        );
+
+        res.json({
+            success: true,
+            videos: result.rows,
+            total: parseInt(countResult.rows[0].count),
+            page,
+            totalPages: Math.ceil(parseInt(countResult.rows[0].count) / limit),
+        });
+    } catch (err) {
+        console.error('[VideoController] History error:', err);
+        res.status(500).json({ error: 'Failed to fetch video history' });
+    }
+};
+
+/**
+ * PATCH /api/video/:id/favorite
+ */
+export const toggleFavorite = async (req, res) => {
+    try {
+        const userId = req.user?.id;
+        const videoId = req.params.id;
+        if (!userId) return res.status(401).json({ error: 'Authentication required' });
+
+        const result = await pool.query(
+            `UPDATE video_generations
+             SET is_favorite = NOT is_favorite
+             WHERE id = $1 AND user_id = $2
+             RETURNING id, is_favorite`,
+            [videoId, userId]
+        );
+
+        if (result.rowCount === 0) return res.status(404).json({ error: 'Video not found' });
+        res.json({ success: true, ...result.rows[0] });
+    } catch (err) {
+        console.error('[VideoController] Favorite error:', err);
+        res.status(500).json({ error: 'Failed to toggle favorite' });
+    }
+};
+
+/**
+ * DELETE /api/video/:id
+ */
+export const deleteVideo = async (req, res) => {
+    try {
+        const userId = req.user?.id;
+        const videoId = req.params.id;
+        if (!userId) return res.status(401).json({ error: 'Authentication required' });
+
+        const result = await pool.query(
+            'DELETE FROM video_generations WHERE id = $1 AND user_id = $2 RETURNING id',
+            [videoId, userId]
+        );
+
+        if (result.rowCount === 0) return res.status(404).json({ error: 'Video not found' });
+        res.json({ success: true });
+    } catch (err) {
+        console.error('[VideoController] Delete error:', err);
+        res.status(500).json({ error: 'Failed to delete video' });
+    }
+};
+
+/**
+ * POST /api/video/img2video
+ * Animate static image into video motion
+ */
+export const animateImageToVideo = async (req, res) => {
+    try {
+        const { imageUrl, prompt = 'animate image with natural smooth camera motion', motionStrength = 'medium', duration = 5 } = req.body;
+        if (!imageUrl) return res.status(400).json({ error: 'imageUrl is required' });
+
+        const result = await callVideo({
+            prompt: `${prompt}, motion strength: ${motionStrength}`,
+            image_url: imageUrl,
+            duration,
+            mode: 'img2video'
+        });
+
+        const videoUrl = typeof result === 'string' ? result : (result.url || result.video_url || result.output?.[0]);
+
+        if (req.user?.id) {
+            await pool.query(
+                `INSERT INTO video_generations (user_id, prompt, video_url, duration, provider, mode)
+                 VALUES ($1, $2, $3, $4, 'fal', 'img2video')`,
+                [req.user.id, prompt, videoUrl, duration]
+            );
+        }
+
+        res.json({ success: true, videoUrl, duration, originalImage: imageUrl });
+    } catch (err) {
+        console.error('[VideoController] Image to video error:', err);
+        res.status(500).json({ error: err.message || 'Failed to animate image to video' });
+    }
+};
+
+/**
+ * POST /api/video/effects/apply
+ */
+export const applyVideoEffect = async (req, res) => {
+    try {
+        const { videoUrl, effectType = 'cyberpunk', intensity = 0.8 } = req.body;
+        if (!videoUrl) return res.status(400).json({ error: 'videoUrl is required' });
+
+        const prompt = `apply ${effectType} visual style, intensity ${intensity}, cinematic grading`;
+        const result = await callVideo({
+            prompt,
+            video_url: videoUrl,
+            mode: 'video-fx'
+        });
+
+        const outputUrl = typeof result === 'string' ? result : (result.url || result.video_url || result.output?.[0]);
+        res.json({ success: true, videoUrl: outputUrl, effectType });
+    } catch (err) {
+        console.error('[VideoController] Video effect error:', err);
+        res.status(500).json({ error: err.message || 'Failed to apply video effect' });
+    }
+};
+

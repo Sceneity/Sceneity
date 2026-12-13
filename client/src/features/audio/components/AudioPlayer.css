@@ -1,0 +1,373 @@
+/* ==========================================================================
+   AudioPlayer.css - Minimalist, Simple & Clean Bottom Player
+   ========================================================================== */
+
+.song-fixed-player {
+  position: fixed;
+  left: 220px;
+  right: 0;
+  bottom: 0;
+  height: 72px;
+  background: #ffffff;
+  border-top: 1px solid #eaeaea;
+  z-index: 90;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-sizing: border-box;
+  transition: left 0.3s cubic-bezier(0.16, 1, 0.3, 1), padding 0.2s ease;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* Sidebar Collapsed State (Desktop) */
+.song-fixed-player.is-sidebar-collapsed,
+.audio-layout.is-sidebar-collapsed .song-fixed-player,
+.audio-layout:has(.sidebar.collapsed) .song-fixed-player {
+  left: 64px;
+}
+
+/* ─── Top Micro Progress Bar (Mobile Only) ─── */
+.song-player-top-progress {
+  display: none;
+}
+
+.song-player-top-progress-bar {
+  height: 100%;
+  background: #106876;
+  transition: width 0.1s linear;
+}
+
+/* ─── Left Section: Track Info & Thumbnail ─── */
+.song-player-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 180px;
+  max-width: 280px;
+  flex: 0 1 auto;
+}
+
+.song-fixed-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.song-fixed-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #111111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.song-fixed-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 1.2;
+  color: #888888;
+}
+
+.song-fixed-subtitle {
+  color: #777777;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-fixed-dot {
+  color: #cccccc;
+  font-size: 10px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* Minimalist Timing Badge (Mobile only) */
+.song-fixed-timing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #777777;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.song-fixed-timing-badge .song-time-current {
+  color: #222222;
+  font-weight: 600;
+}
+
+.song-fixed-timing-badge .song-time-sep {
+  color: #bbbbbb;
+  margin: 0 1px;
+}
+
+.song-fixed-timing-badge .song-time-duration {
+  color: #888888;
+}
+
+@media (min-width: 992px) {
+  .song-fixed-timing-badge,
+  .song-fixed-dot {
+    display: none;
+  }
+}
+
+/* ─── Center Section: Playback Controls ─── */
+.song-player-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.song-player-ctrl-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #eeeeee;
+  background: #ffffff;
+  color: #444444;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.song-player-ctrl-btn:hover:not(:disabled) {
+  border-color: #000000;
+  color: #000000;
+  background: #fafafa;
+}
+
+.song-player-ctrl-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.song-player-play-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1.5px solid #e5e5e5;
+  color: #111111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.song-player-play-btn:hover {
+  background: #f9f9f9;
+  border-color: #111111;
+  color: #000000;
+  transform: scale(1.04);
+}
+
+.song-player-play-btn:active {
+  transform: scale(0.96);
+  background: #f0f0f0;
+}
+
+/* ─── Right Section: Scrubber & Tools ─── */
+.song-player-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  flex: 1 1 auto;
+  max-width: 650px;
+  min-width: 0;
+}
+
+/* Scrubber Bar & Timers */
+.song-player-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 140px;
+}
+
+.song-time-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #888888;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  user-select: none;
+  min-width: 32px;
+}
+
+.song-time-label:last-child {
+  text-align: right;
+}
+
+.song-progress-slider {
+  width: 100%;
+  height: 4px;
+  accent-color: #000000;
+  border-radius: 99px;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Tools Row */
+.song-player-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.song-player-tool-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid #eeeeee;
+  background: #ffffff;
+  color: #444444;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.song-player-tool-btn:hover:not(:disabled) {
+  border-color: #106876;
+  color: #106876;
+  background: #f0f7f8;
+}
+
+.song-player-tool-btn.is-active {
+  background: #106876;
+  color: #ffffff;
+  border-color: #106876;
+}
+
+.song-player-tool-btn.speed-btn {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ─── Responsive Breakdown ─── */
+
+/* Medium Laptop / Tablet Landscape: <= 1100px */
+@media (max-width: 1100px) {
+  .song-player-right {
+    gap: 10px;
+  }
+
+  .song-player-tool-btn:not(.download-btn) {
+    display: none;
+  }
+}
+
+/* Tablet Portrait / Large Mobile: <= 880px */
+@media (max-width: 880px) {
+  .song-fixed-player {
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .song-player-progress {
+    display: none;
+  }
+
+  .song-fixed-timing-badge,
+  .song-fixed-dot {
+    display: inline-flex;
+  }
+}
+
+/* Mobile Screens: <= 768px */
+@media (max-width: 768px) {
+  .song-fixed-player {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    bottom: 0;
+    height: 66px;
+    padding: 0 12px;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    gap: 10px;
+    border-top: 1px solid #eaeaea;
+    background: #ffffff;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    z-index: 1000;
+  }
+
+  /* Interactive Top Micro Progress Bar */
+  .song-player-top-progress {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .song-player-left {
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 auto;
+    gap: 10px;
+  }
+
+  .song-player-center {
+    gap: 6px;
+  }
+
+  .song-player-ctrl-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .song-player-play-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .song-player-right {
+    flex: 0 0 auto;
+    max-width: none;
+    gap: 6px;
+  }
+
+  .song-player-progress {
+    display: none;
+  }
+
+  .song-player-tool-btn:not(.download-btn) {
+    display: none;
+  }
+
+  .song-fixed-timing-badge,
+  .song-fixed-dot {
+    display: inline-flex;
+  }
+}

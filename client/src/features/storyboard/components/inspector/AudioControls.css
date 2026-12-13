@@ -1,0 +1,109 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sceneity Creative OS — Storyboard Studio
+   Component: AudioControls.css
+   Dialogue, voiceover, sound effects, and music score controls
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.audio-controls-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 12px;
+}
+
+.audio-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.audio-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.audio-textarea {
+    width: 100%;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: #0f172a;
+    line-height: 1.45;
+    outline: none;
+    resize: none;
+    transition: all 0.15s ease;
+}
+
+.audio-textarea:focus {
+    border-color: #106876;
+    box-shadow: 0 0 0 2px rgba(16, 104, 118, 0.12);
+    background-color: #ffffff;
+}
+
+.audio-input {
+    width: 100%;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: #0f172a;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.audio-input:focus {
+    border-color: #106876;
+    box-shadow: 0 0 0 2px rgba(16, 104, 118, 0.12);
+    background-color: #ffffff;
+}
+
+
+.mb-2 { margin-bottom: 8px; }
+
+.audio-select {
+    width: 100%;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 11px;
+    color: #0f172a;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.audio-select:focus {
+    border-color: #106876;
+    box-shadow: 0 0 0 2px rgba(16, 104, 118, 0.12);
+    background-color: #ffffff;
+}
+
+.audio-pill-btn {
+    font-size: 10px;
+    padding: 2px 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.audio-pill-btn:hover {
+    background: #106876;
+    color: #ffffff;
+    border-color: #106876;
+}
+
+.audio-range {
+    width: 100%;
+    accent-color: #106876;
+}

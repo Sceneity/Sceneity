@@ -1,0 +1,133 @@
+/* Shared page header - studio pages */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    padding: 0 22px;
+    border-bottom: none;
+    background: transparent;
+    z-index: 10;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.app-header--sticky {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.app-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+.app-header-center {
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    flex: 1;
+    min-width: 0;
+}
+
+.app-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.app-header-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #6b7280;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.app-header-menu-btn:hover {
+    background: #f3f4f6;
+    color: #111827;
+}
+
+.app-header-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.app-header-logo--clickable {
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.app-header-logo--clickable:hover {
+    opacity: 0.7;
+}
+
+.app-header-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--text-primary, #111827);
+    white-space: nowrap;
+}
+
+/* Icon actions in header right slot */
+.app-header-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border-light, #e5e7eb);
+    border-radius: 10px;
+    background: var(--bg-app, #fff);
+    color: var(--text-secondary, #71717a);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.app-header-icon-btn:hover {
+    background: var(--bg-input, #f4f4f5);
+    color: var(--text-primary, #18181b);
+}
+
+@media (max-width: 900px) {
+    .app-header {
+        min-height: 56px;
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .app-header-menu-btn {
+        display: flex;
+    }
+
+    .app-header-title--hide-mobile {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-header {
+        position: relative;
+        z-index: 1200;
+        flex: 0 0 52px;
+        min-height: 52px;
+        padding: 0 12px;
+    }
+}

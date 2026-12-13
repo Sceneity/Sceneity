@@ -1,0 +1,95 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sceneity Creative OS — Storyboard Studio
+   Component: CameraControls.css
+   Basic & Advanced camera parameters, focal length, angle, and rig selectors
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.camera-controls-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 12px;
+}
+
+.camera-fields-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.camera-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.camera-fields-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.camera-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0;
+}
+
+.camera-select {
+    width: 100%;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: #0f172a;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.camera-select:focus {
+    border-color: #106876;
+    box-shadow: 0 0 0 2px rgba(16, 104, 118, 0.12);
+    background-color: #ffffff;
+}
+
+.camera-advanced-toggle {
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.camera-advanced-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: #106876;
+    cursor: pointer;
+    text-align: left;
+    display: block;
+    width: 100%;
+    transition: color 0.15s ease;
+}
+
+.camera-advanced-btn:hover {
+    color: #0d5460;
+    text-decoration: underline;
+}
+
+.camera-advanced-section {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    background-color: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.camera-advanced-section .camera-select {
+    background-color: #ffffff;
+}

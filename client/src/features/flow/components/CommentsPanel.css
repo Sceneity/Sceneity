@@ -1,0 +1,97 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   CommentsPanel & CanvasCommentNode Component Styles (Plain CSS)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.flow-drawer.right:not(.flow-drawer-docked-right).flow-comments-drawer {
+    width: 380px;
+}
+
+.flow-comments-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.flow-comment-badge-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9999px;
+    background: #106876;
+    color: #ffffff;
+}
+
+.flow-comment-filter-btn {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748b;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.flow-comment-filter-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: #0f172a;
+}
+
+.flow-comment-filter-btn.active {
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.flow-comment-card-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+    transition: all 0.15s ease;
+}
+
+.flow-comment-card-item:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.flow-comment-card-item.resolved {
+    opacity: 0.65;
+    background: #f8fafc;
+}
+
+/* ─── CanvasCommentNode On-Canvas Elements ─── */
+.flow-comment-node-base {
+    position: absolute;
+    left: var(--comment-x);
+    top: var(--comment-y);
+    z-index: var(--comment-z, 25);
+}
+
+.flow-comment-node-base.is-dragging {
+    --comment-z: 50;
+}
+
+.flow-comment-card-box {
+    width: 260px;
+}
+
+.flow-comment-author-badge {
+    background-color: var(--comment-theme-color, #106876);
+}
+
+.flow-comment-color-neutral { background-color: #106876; }
+.flow-comment-color-blue { background-color: #2563eb; }
+.flow-comment-color-emerald { background-color: #059669; }
+.flow-comment-color-amber { background-color: #d97706; }
+.flow-comment-color-purple { background-color: #7c3aed; }
+.flow-comment-color-rose { background-color: #e11d48; }

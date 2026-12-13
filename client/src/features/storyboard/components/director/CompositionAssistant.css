@@ -1,0 +1,71 @@
+.composition-assistant {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ca-title {
+    color: #0f172a;
+    margin: 0;
+}
+
+.ca-toggles-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ca-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #334155;
+    cursor: pointer;
+}
+
+.ca-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ca-field-group label {
+    color: #334155;
+}
+
+.ca-select, .ca-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    outline: none;
+}
+
+.ca-select:focus, .ca-input:focus {
+    border-color: #106876;
+}
+
+.ca-row {
+    display: flex;
+    gap: 12px;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.ca-depth-layers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ca-depth-layers label {
+    color: #334155;
+    margin-bottom: 2px;
+}

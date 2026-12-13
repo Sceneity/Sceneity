@@ -1,0 +1,209 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sceneity Creative OS — Storyboard Studio
+   Component: SceneHeader.css
+   Compact film-production scene header banner
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.storyboard-scene-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+
+.scene-banner-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.scene-banner-identity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.scene-banner-badge {
+    padding: 2px 7px;
+    border-radius: 5px;
+    background-color: #0f172a;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+}
+
+.scene-banner-slugline {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    cursor: pointer;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.15s ease;
+}
+
+.scene-banner-slugline:hover {
+    color: #0284c7;
+}
+
+.scene-banner-title-edit {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    max-width: 320px;
+}
+
+.scene-banner-input {
+    width: 100%;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0f172a;
+    background: #f8fafc;
+    border: 1px solid #0ea5e9;
+    border-radius: 6px;
+    padding: 2px 8px;
+    outline: none;
+}
+
+.scene-banner-save-btn {
+    padding: 3px 6px;
+    border-radius: 5px;
+    background: #0ea5e9;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+}
+
+/* Actions in Scene Banner */
+.scene-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.scene-banner-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s ease;
+}
+
+.scene-banner-btn.primary {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.scene-banner-btn.primary:hover:not(:disabled) {
+    background: #1e293b;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.scene-banner-btn.primary:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.scene-banner-btn.secondary {
+    background: #f8fafc;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+}
+
+.scene-banner-btn.secondary:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+.scene-banner-icon-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: transparent;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.scene-banner-icon-btn:hover {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+.scene-banner-icon-btn.delete:hover {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+/* ─── Metadata Grid ─── */
+.scene-banner-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px 12px;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 11px;
+}
+
+.scene-meta-field {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.scene-meta-label {
+    font-weight: 600;
+    color: #94a3b8;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+}
+
+.scene-meta-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #334155;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.scene-meta-value.highlight {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #106876;
+    font-weight: 600;
+}

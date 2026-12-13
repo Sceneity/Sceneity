@@ -1,0 +1,166 @@
+/* AudioDropdown.css - Clean Unified Dropdown & Spacing */
+
+.audio-dropdown-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.audio-dropdown-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--audio-text, #111827);
+  display: block;
+  user-select: none;
+  line-height: 1.2;
+}
+
+.audio-dropdown-container {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.audio-dropdown-btn {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--audio-bg, #ffffff);
+  border: 1px solid var(--audio-border, #e5e5e5);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--audio-text, #000000);
+  font-family: inherit;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  text-align: left;
+}
+
+.audio-dropdown-btn:hover:not(:disabled) {
+  border-color: #999999;
+}
+
+.audio-dropdown-container.is-open .audio-dropdown-btn {
+  border-color: #000000;
+  box-shadow: 0 0 0 1px #000000;
+}
+
+.audio-dropdown-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.audio-dropdown-selected {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.audio-dropdown-chevron {
+  flex-shrink: 0;
+  color: #777777;
+  transition: transform 0.2s ease;
+}
+
+.audio-dropdown-chevron.open {
+  transform: rotate(180deg);
+  color: #000000;
+}
+
+/* ─── Dropdown Menu ─── */
+.audio-dropdown-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  background: var(--audio-bg, #ffffff);
+  border: 1px solid var(--audio-border, #e5e5e5);
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+  z-index: 100;
+  max-height: 220px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d4 transparent;
+  animation: audioDropdownSlideDown 0.15s ease-out;
+}
+
+@keyframes audioDropdownSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.audio-dropdown-menu::-webkit-scrollbar {
+  width: 4px;
+}
+
+.audio-dropdown-menu::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 10px;
+}
+
+/* ─── Drop-up positioning ─── */
+.audio-dropdown-container.dropup .audio-dropdown-menu {
+  top: auto;
+  bottom: calc(100% + 4px);
+  animation: audioDropdownSlideUp 0.15s ease-out;
+}
+
+@keyframes audioDropdownSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Option Items ─── */
+.audio-dropdown-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  color: var(--audio-text-secondary, #444444);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease, color 0.12s ease;
+  box-sizing: border-box;
+}
+
+.audio-dropdown-option:hover {
+  background: #f5f5f5;
+  color: #000000;
+}
+
+.audio-dropdown-option.active {
+  background: #106876;
+  color: #ffffff;
+  font-weight: 600;
+}

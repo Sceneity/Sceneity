@@ -1,0 +1,25 @@
+/* DubbingPanel.css - B&W */
+.translated-result-card {
+  background: #f5f5f5;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.translated-result-header {
+  color: #000000;
+  font-weight: 600;
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.translated-result-text {
+  font-size: 13.5px;
+  color: #333333;
+  margin: 8px 0 0 0;
+  line-height: 1.5;
+}

@@ -1,0 +1,142 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   QuickAddMenu Component Styles (Plain CSS)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Floating Quick Add Menu (Command Palette)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.flow-quick-menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: transparent;
+}
+
+.flow-quick-menu-box {
+    position: absolute;
+    width: 320px;
+    max-height: 480px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: scaleIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.flow-quick-search-row {
+    padding: 12px 14px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.flow-quick-close-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    padding: 3px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+
+.flow-quick-close-btn:hover {
+    color: #334155;
+    background: #f1f5f9;
+}
+
+.flow-quick-search-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #0f172a;
+}
+
+.flow-quick-search-input::placeholder {
+    color: #94a3b8;
+}
+
+.flow-quick-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 0 14px 10px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.flow-quick-tab {
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.flow-quick-tab.active,
+.flow-quick-tab:hover {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+}
+
+.flow-quick-items-scroll {
+    overflow-y: auto;
+    max-height: 380px;
+    padding: 6px 8px 12px;
+}
+
+.flow-quick-group-title {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #94a3b8;
+    padding: 8px 8px 4px;
+}
+
+.flow-quick-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.12s ease;
+}
+
+.flow-quick-item:hover {
+    background: #f1f5f9;
+}
+
+.flow-quick-item-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+}
+
+.flow-quick-item-label {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #0f172a;
+}

@@ -1,0 +1,725 @@
+/* ==========================================================================
+   Checkout Page - Simple, Clean & Modern Design
+   Theme: Minimalist, crisp typography, clean cards, Sceneity Primary (#106876)
+   ========================================================================== */
+
+:root {
+    --primary-color: #106876;
+    --primary-hover: #0d535e;
+    --primary-light: #e8f4f6;
+    --primary-border: #bce3e8;
+    --primary-glow: rgba(16, 104, 118, 0.14);
+}
+
+.checkout-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 60px;
+    overflow-x: hidden;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Checkout Nav
+   -------------------------------------------------------------------------- */
+.checkout-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: transparent;
+    border: none;
+}
+
+.checkout-nav .back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    color: #64748b;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding: 0;
+}
+
+.checkout-nav .back-btn:hover {
+    color: #0f172a;
+}
+
+.checkout-nav .nav-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.checkout-nav .secure-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #10b981;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Container & Layout
+   -------------------------------------------------------------------------- */
+.checkout-container {
+    display: flex;
+    gap: 36px;
+    max-width: 1080px;
+    margin: 36px auto 0;
+    padding: 0 24px;
+    align-items: flex-start;
+}
+
+/* --------------------------------------------------------------------------
+   Left Column: Billing Details Form
+   -------------------------------------------------------------------------- */
+.checkout-main {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 36px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
+    border: 1px solid #e2e8f0;
+}
+
+.form-section {
+    margin-bottom: 28px;
+}
+
+.form-section h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 0 0 18px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+    letter-spacing: -0.2px;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-group {
+    flex: 1;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #475569;
+}
+
+.form-group input, 
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: #0f172a;
+    transition: all 0.2s ease;
+    outline: none;
+    height: 42px;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+    background: #ffffff;
+    border-color: #106876;
+    box-shadow: 0 0 0 3px rgba(16, 104, 118, 0.12);
+}
+
+.form-group input:disabled, 
+.form-group select:disabled {
+    opacity: 0.6;
+    background: #f1f5f9;
+    cursor: not-allowed;
+}
+
+.checkout-actions {
+    margin-top: 28px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.checkout-btn.proceed {
+    background: #106876;
+    color: #ffffff;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(16, 104, 118, 0.24);
+}
+
+.checkout-btn.proceed:hover:not(:disabled) {
+    background: #0d535e;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(16, 104, 118, 0.32);
+}
+
+.checkout-btn.proceed:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Right Column: Subscription Plan Sidebar
+   -------------------------------------------------------------------------- */
+.checkout-sidebar {
+    width: 380px;
+    position: sticky;
+    top: 92px;
+}
+
+.checkout-summary-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
+    border: 1px solid #e2e8f0;
+}
+
+/* Summary Card Header */
+.summary-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.summary-card-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+}
+
+.subscription-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    background: #e8f4f6;
+    border: 1px solid #bce3e8;
+    color: #106876;
+    font-size: 0.74rem;
+    font-weight: 700;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* Selected Plan Box */
+.plan-detail-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s ease;
+}
+
+.plan-detail-card:hover {
+    border-color: #bce3e8;
+}
+
+.plan-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.plan-name {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.2px;
+}
+
+.plan-cadence {
+    margin: 3px 0 0 0;
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.plan-price-wrap {
+    display: flex;
+    align-items: baseline;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.plan-price-amount {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+}
+
+.plan-price-frequency {
+    font-size: 0.82rem;
+    color: #64748b;
+    font-weight: 500;
+    margin-left: 2px;
+}
+
+.plan-perks {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.plan-perk-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.82rem;
+    color: #334155;
+    font-weight: 500;
+}
+
+.plan-perk-item.savings {
+    color: #106876;
+    font-weight: 600;
+}
+
+.perk-check {
+    color: #106876;
+    flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Coupon / Promo Section
+   -------------------------------------------------------------------------- */
+.coupon-section {
+    margin-bottom: 22px;
+}
+
+.coupon-input-group {
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 3px 4px 3px 12px;
+    transition: all 0.2s ease;
+}
+
+.coupon-input-group:focus-within {
+    background: #ffffff;
+    border-color: #106876;
+    box-shadow: 0 0 0 3px rgba(16, 104, 118, 0.12);
+}
+
+.tag-icon {
+    color: #94a3b8;
+    flex-shrink: 0;
+}
+
+.coupon-input-group input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    outline: none;
+    color: #0f172a;
+    min-width: 0;
+}
+
+.coupon-input-group input::placeholder {
+    color: #94a3b8;
+}
+
+.coupon-input-group button {
+    background: #106876;
+    color: #ffffff;
+    border: none;
+    padding: 7px 15px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.coupon-input-group button:hover:not(:disabled) {
+    background: #0d535e;
+}
+
+.coupon-input-group button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: #cbd5e1;
+    color: #64748b;
+}
+
+.coupon-feedback {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.coupon-feedback.success {
+    color: #106876;
+}
+
+.coupon-feedback.error {
+    color: #dc2626;
+}
+
+/* --------------------------------------------------------------------------
+   Summary Calculations (Subtotal, Discount, Total)
+   -------------------------------------------------------------------------- */
+.summary-calculations {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding-top: 4px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.summary-line.discount {
+    color: #106876;
+    font-weight: 600;
+}
+
+.summary-line.total {
+    margin-top: 6px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+    align-items: flex-end;
+}
+
+.total-title {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.total-recurrence-note {
+    display: block;
+    font-size: 0.74rem;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.total-price {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+}
+
+/* --------------------------------------------------------------------------
+   Security & Guarantee Note
+   -------------------------------------------------------------------------- */
+.secure-checkout-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #e8f4f6;
+    border: 1px solid #bce3e8;
+    border-radius: 8px;
+    color: #106876;
+}
+
+.secure-checkout-note svg {
+    color: #106876;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.secure-note-title {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #106876;
+}
+
+.secure-note-desc {
+    display: block;
+    font-size: 0.74rem;
+    color: #0d535e;
+    margin-top: 1px;
+    line-height: 1.35;
+}
+
+/* --------------------------------------------------------------------------
+   PayPal Container & State
+   -------------------------------------------------------------------------- */
+.paypal-container {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid #e2e8f0;
+    animation: fadeIn 0.3s ease;
+}
+
+.paypal-container h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.back-link {
+    display: block;
+    margin: 18px auto 0;
+    background: none;
+    border: none;
+    color: #106876;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: #0d535e;
+}
+
+.checkout-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #64748b;
+    background: #f8fafc;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints - Unboxed, Seamless Mobile Responsive Design
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+    .checkout-container {
+        flex-direction: column-reverse;
+        gap: 28px;
+        margin: 20px auto 0;
+        padding: 0 24px;
+    }
+    
+    .checkout-sidebar {
+        width: 100%;
+        position: static;
+        top: auto;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Flat, unboxed canvas on mobile */
+    .checkout-page {
+        background-color: #ffffff;
+        padding-bottom: 40px;
+    }
+
+    .checkout-nav {
+        padding: 16px 20px;
+    }
+
+    .checkout-container {
+        padding: 0 20px;
+        gap: 24px;
+        margin-top: 12px;
+    }
+
+    /* Remove card boxes - seamless, natural mobile flow */
+    .checkout-main, 
+    .checkout-summary-card {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Elegant separator between Subscription Plan and Billing Form */
+    .checkout-sidebar {
+        padding-bottom: 28px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    /* Unbox plan detail card on mobile */
+    .plan-detail-card {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        margin-bottom: 18px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    /* Prevent auto-zoom on iOS Safari while providing comfortable touch height */
+    .form-group input, 
+    .form-group select,
+    .coupon-input-group input {
+        font-size: 16px;
+        height: 44px;
+    }
+
+    .checkout-actions {
+        margin-top: 24px;
+    }
+
+    .checkout-btn.proceed {
+        width: 100%;
+        justify-content: center;
+        padding: 14px 20px;
+        font-size: 1rem;
+        height: 48px;
+    }
+}
+
+@media (max-width: 540px) {
+    .checkout-nav {
+        padding: 14px 16px;
+    }
+
+    .checkout-nav .back-btn {
+        font-size: 0.88rem;
+        gap: 6px;
+    }
+
+    .checkout-nav .nav-logo img {
+        max-height: 24px;
+    }
+
+    /* On narrow screens, show shield icon to prevent horizontal wrapping */
+    .checkout-nav .secure-badge span {
+        display: none;
+    }
+
+    .checkout-nav .secure-badge {
+        font-size: 0.78rem;
+    }
+
+    .checkout-container {
+        padding: 0 16px;
+        gap: 20px;
+        margin-top: 8px;
+    }
+
+    .form-section {
+        margin-bottom: 22px;
+    }
+
+    .form-section h3 {
+        font-size: 0.98rem;
+        margin-bottom: 14px;
+    }
+
+    .plan-name {
+        font-size: 0.98rem;
+    }
+
+    .plan-price-amount {
+        font-size: 1.2rem;
+    }
+
+    .total-price {
+        font-size: 1.25rem;
+    }
+
+    .coupon-input-group button {
+        padding: 8px 14px;
+        font-size: 0.82rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .checkout-nav {
+        padding: 12px 12px;
+    }
+
+    .checkout-container {
+        padding: 0 12px;
+        gap: 16px;
+    }
+
+    .plan-detail-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .plan-price-wrap {
+        align-self: flex-start;
+    }
+
+    .summary-card-header h3 {
+        font-size: 1rem;
+    }
+
+    .subscription-badge {
+        font-size: 0.7rem;
+        padding: 3px 8px;
+    }
+}

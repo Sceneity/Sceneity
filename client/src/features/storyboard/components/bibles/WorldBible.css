@@ -1,0 +1,174 @@
+.world-bible-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.world-bible-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.world-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.world-subtitle {
+    font-size: 11px;
+    color: #64748b;
+    margin: 2px 0 0 0;
+}
+
+.btn-save-world {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.btn-save-world:hover {
+    background: #0369a1;
+}
+
+.world-grid-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.world-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.world-field-group.full-width {
+    grid-column: span 2;
+}
+
+.world-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.world-field-group input,
+.world-field-group textarea {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 11px;
+    background: #ffffff;
+    color: #0f172a;
+    outline: none;
+}
+
+.world-rules-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rules-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.rules-card-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.rules-desc {
+    font-size: 10.5px;
+    color: #64748b;
+    margin: 0;
+}
+
+.rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 4px;
+}
+
+.rule-item-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.rule-text {
+    font-size: 11px;
+    color: #1e293b;
+    flex: 1;
+}
+
+.rule-remove-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.rule-remove-btn:hover {
+    color: #ef4444;
+}
+
+.rule-add-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.rule-add-form input {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.btn-add-rule {
+    padding: 6px 14px;
+    background: #0f172a;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}

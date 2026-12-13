@@ -1,0 +1,261 @@
+/* ── Preview Section ───────────────────────────────────────── */
+.ve-preview-section {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 56px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #f5f5f7;
+}
+
+.ve-preview-wrapper {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 18px;
+  overflow: hidden;
+}
+
+.ve-preview-canvas-frame {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.ve-preview-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.ve-preview-media {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.ve-preview-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #9ca3af;
+}
+
+.ve-preview-text {
+  max-width: 80%;
+  color: #18181b;
+  font-size: 42px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ── Preview Controls ──────────────────────────────────────── */
+.ve-preview-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-top: 0;
+}
+
+.ve-preview-controls button {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #111827;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  transition: background 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ve-preview-controls button:hover {
+  background: #f8fafc;
+  border-color: #d1d5db;
+}
+
+.ve-preview-controls button:active {
+  transform: scale(0.93);
+}
+
+.ve-preview-controls span {
+  color: #6b7280;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.ve-preview-time {
+  min-width: 44px;
+}
+
+.ve-preview-time-current {
+  text-align: right;
+}
+
+.ve-preview-time-total {
+  text-align: left;
+}
+
+.ve-preview-wrapper-inner {
+  flex: 1;
+  margin: 18px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ve-zoom-controls {
+  position: absolute;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .ve-preview-section {
+    grid-template-rows: minmax(180px, 1fr) 48px;
+    background: #f5f5f7;
+  }
+
+  .ve-preview-wrapper-inner {
+    margin: 8px;
+  }
+
+  .ve-preview-canvas {
+    border-radius: 8px;
+  }
+
+  .ve-preview-empty {
+    padding: 18px;
+    text-align: center;
+  }
+
+  .ve-preview-empty strong {
+    font-size: 13px;
+  }
+
+  .ve-preview-empty span {
+    max-width: 220px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .ve-preview-text {
+    max-width: 92%;
+    font-size: clamp(20px, 7vw, 32px);
+    line-height: 1.12;
+    word-break: break-word;
+  }
+
+  .ve-preview-controls {
+    min-height: 48px;
+    gap: 8px;
+    padding: 0 8px;
+    border-top: 0;
+    background: transparent;
+  }
+
+  .ve-preview-controls button {
+    min-width: 38px;
+    min-height: 38px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .ve-preview-controls button svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .ve-preview-time {
+    min-width: 42px;
+    font-size: 11px !important;
+  }
+
+  .ve-zoom-controls {
+    display: flex !important;
+    right: 2px;
+    gap: 0px;
+  }
+
+  .ve-zoom-controls button {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: 32px !important;
+    height: 32px !important;
+    color: #52525b !important;
+  }
+
+  .ve-zoom-controls button svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .ve-preview-section {
+    grid-template-rows: minmax(150px, 1fr) 46px;
+  }
+
+  .ve-preview-wrapper-inner {
+    margin: 6px;
+  }
+
+  .ve-preview-controls {
+    min-height: 46px;
+    gap: 8px;
+  }
+
+  .ve-preview-controls span {
+    font-size: 11px;
+  }
+
+  .ve-preview-controls button {
+    min-width: 38px;
+    min-height: 38px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 640px) {
+  .ve-preview-section {
+    grid-template-rows: minmax(0, 1fr) 42px;
+  }
+
+  .ve-preview-wrapper-inner {
+    margin: 6px;
+  }
+
+  .ve-preview-controls {
+    min-height: 42px;
+  }
+
+  .ve-preview-controls button {
+    width: 32px;
+    height: 32px;
+  }
+}

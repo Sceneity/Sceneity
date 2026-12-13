@@ -1,0 +1,104 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sceneity Creative OS — Storyboard Studio
+   Component: ShotThumbnail.css
+   Thumbnail image/video renderer, generation spinner overlay, aspect ratio styling
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.storyboard-shot-thumbnail {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #020617;
+    overflow: hidden;
+}
+
+.storyboard-thumbnail-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.storyboard-thumbnail-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-thumb-badge {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.7);
+    font-size: 9px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.05em;
+    pointer-events: none;
+}
+
+.storyboard-generating-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #106876;
+    z-index: 10;
+}
+
+.generating-text {
+    font-size: 11px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.thumbnail-placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    gap: 4px;
+}
+
+.placeholder-text {
+    font-size: 10px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.placeholder-generate-btn {
+    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #0284c7;
+    color: #ffffff;
+    border: none;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 3px rgba(2, 132, 199, 0.25);
+}
+
+.placeholder-generate-btn:hover {
+    background: #0369a1;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+}

@@ -1,0 +1,347 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sceneity Creative OS — Flow Studio Interactive Canvas Styling
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.flow-canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #fafbfc;
+    cursor: default;
+    touch-action: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+}
+
+.flow-canvas-wrapper.is-panning {
+    cursor: grab;
+}
+
+.flow-canvas-wrapper.is-panning:active {
+    cursor: grabbing;
+}
+
+.flow-drag-wire-group {
+    pointer-events: none;
+}
+
+/* Transform Viewport Layer */
+.flow-canvas-viewport {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: 0 0;
+    will-change: transform;
+    z-index: 1;
+    transform: translate3d(var(--viewport-x, 0px), var(--viewport-y, 0px), 0) scale(var(--viewport-zoom, 1));
+}
+
+/* Infinite Crisp Dot Grid Pattern (Dual-Pitch Architect Dot Grid — 48px Spacing) */
+.flow-canvas-dot-grid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background-color: #fafbfc;
+    background-image:
+        radial-gradient(circle at center, rgba(16, 104, 118, 0.48) 1.75px, transparent 1.75px),
+        radial-gradient(circle at center, rgba(148, 163, 184, 0.45) 1.35px, transparent 1.35px);
+    background-position: var(--grid-pos-x, 0px) var(--grid-pos-y, 0px);
+    background-size: var(--grid-size-major, 240px) var(--grid-size-major, 240px), var(--grid-size-minor, 48px) var(--grid-size-minor, 48px);
+    opacity: var(--grid-opacity, 1);
+    transition: opacity 0.15s ease-out;
+}
+
+
+/* SVG Wires Layer */
+.flow-svg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 5;
+}
+
+.flow-wire-group {
+    pointer-events: stroke;
+    transition: opacity 0.15s ease;
+}
+
+.flow-wire-group:hover {
+    z-index: 10;
+}
+
+.flow-wire-hitbox {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 20px;
+    cursor: pointer;
+    pointer-events: stroke;
+}
+
+.flow-wire {
+    fill: none;
+    stroke-width: 2.5px;
+    transition: stroke 0.2s ease, stroke-width 0.2s ease, filter 0.2s ease;
+    cursor: pointer;
+}
+
+.flow-wire:hover,
+.flow-wire-group:hover .flow-wire {
+    stroke-width: 4px;
+    filter: drop-shadow(0 0 7px currentColor);
+}
+
+.flow-wire.active-run {
+    stroke-dasharray: 6 4;
+    animation: flowWirePulse 0.8s linear infinite;
+    stroke-width: 3.5px;
+    filter: drop-shadow(0 0 10px currentColor);
+}
+
+@keyframes flowWirePulse {
+    from { stroke-dashoffset: 20; }
+    to { stroke-dashoffset: 0; }
+}
+
+.flow-wire-terminal-cap {
+    pointer-events: none;
+    transition: transform 0.15s ease, filter 0.15s ease;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+}
+
+.flow-wire-group:hover .flow-wire-terminal-cap {
+    transform-origin: center;
+    filter: drop-shadow(0 0 4px currentColor);
+}
+
+.flow-wire-drag {
+    fill: none;
+    stroke-width: 2.5px;
+    stroke-dasharray: 5 4;
+    opacity: 0.95;
+    pointer-events: none;
+    filter: drop-shadow(0 0 6px currentColor);
+}
+
+/* Selected Wire Highlight */
+.flow-wire.selected-wire {
+    stroke-width: 4.5px;
+    stroke: #106876 !important;
+    filter: drop-shadow(0 0 10px rgba(16, 104, 118, 0.8));
+}
+
+/* Interactive Midpoint Delete Badge */
+.flow-wire-delete-badge {
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.flow-wire-delete-badge:hover {
+    transform: scale(1.25);
+}
+
+/* While dragging a wire, highlight and pulse compatible input sockets */
+.flow-canvas-wrapper.is-connecting .flow-port-badge-wrapper.input .flow-port-circular-badge {
+    animation: socketConnectingPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes socketConnectingPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 2px rgba(16, 104, 118, 0.4), 0 0 8px rgba(16, 104, 118, 0.2);
+    }
+    50% {
+        transform: scale(1.18);
+        box-shadow: 0 0 0 4px rgba(16, 104, 118, 0.7), 0 0 14px rgba(16, 104, 118, 0.4);
+    }
+}
+
+/* Rubber-band Marquee Selection Box */
+.flow-canvas-marquee-box {
+    position: fixed;
+    left: var(--marquee-left, 0px);
+    top: var(--marquee-top, 0px);
+    width: var(--marquee-width, 0px);
+    height: var(--marquee-height, 0px);
+    background: rgba(16, 104, 118, 0.08);
+    border: 1.5px dashed #106876;
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.flow-canvas-wrapper.tool-hand {
+    cursor: grab;
+}
+
+.flow-canvas-wrapper.tool-hand:active {
+    cursor: grabbing;
+}
+
+/* ─── Dynamic Empty Canvas Call to Action ─── */
+.flow-canvas-empty-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.flow-canvas-empty-card {
+    pointer-events: auto;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(16, 104, 118, 0.06);
+    border-radius: 20px;
+    padding: 32px 36px;
+    max-width: 440px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: flowEmptyFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes flowEmptyFadeIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.flow-canvas-empty-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: rgba(16, 104, 118, 0.08);
+    color: #106876;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.flow-canvas-empty-heading {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.02em;
+}
+
+.flow-canvas-empty-subtext {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.55;
+    margin: 0 0 22px 0;
+}
+
+.flow-canvas-empty-btn-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.flow-canvas-empty-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: none;
+}
+
+.flow-canvas-empty-btn.primary {
+    background: #106876;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(16, 104, 118, 0.25);
+}
+
+.flow-canvas-empty-btn.primary:hover {
+    background: #0d5460;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(16, 104, 118, 0.35);
+}
+
+.flow-canvas-empty-btn.secondary {
+    background: #f8fafc;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+}
+
+.flow-canvas-empty-btn.secondary:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+.flow-canvas-empty-shortcuts {
+    margin-top: 18px;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.flow-canvas-quick-chips {
+    margin-top: 18px;
+    width: 100%;
+    text-align: left;
+}
+
+.flow-canvas-quick-chips-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.flow-canvas-chips-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.flow-canvas-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+.flow-canvas-chip:hover {
+    background: #f8fafc;
+    border-color: #106876;
+    color: #106876;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(16, 104, 118, 0.12);
+}
+

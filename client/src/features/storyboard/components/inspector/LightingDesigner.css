@@ -1,0 +1,86 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sceneity Creative OS — Storyboard Studio
+   Component: LightingDesigner.css
+   Lighting controls for the storyboard inspector
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.lighting-controls-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 12px;
+}
+
+.lighting-fields-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lighting-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.lighting-fields-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.lighting-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0;
+}
+
+.lighting-select,
+.lighting-input {
+    width: 100%;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: #0f172a;
+    outline: none;
+    transition: all 0.15s ease;
+    box-sizing: border-box;
+}
+
+.lighting-select:focus,
+.lighting-input:focus {
+    border-color: #106876;
+    box-shadow: 0 0 0 2px rgba(16, 104, 118, 0.12);
+    background-color: #ffffff;
+}
+
+.lighting-checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lighting-checkbox {
+    accent-color: #106876;
+}
+
+.lighting-toggle-btn {
+    flex: 1;
+    padding: 6px;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+    background-color: #ffffff;
+    color: #0f172a;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.15s ease;
+}
+
+.lighting-toggle-btn.active {
+    background-color: #106876;
+    color: #ffffff;
+    border-color: #106876;
+}

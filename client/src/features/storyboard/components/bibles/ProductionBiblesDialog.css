@@ -1,0 +1,156 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sceneity Creative OS — Storyboard Studio
+   Component: ProductionBiblesDialog.css
+   Redesigned: Sleek, studio-grade modal with smooth tabs and elevated aesthetics
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.dialog-overlay,
+.bibles-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(6px);
+    padding: 1rem;
+    animation: biblesFadeIn 0.15s ease-out;
+}
+
+@keyframes biblesFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.bibles-dialog-modal {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+    width: 100%;
+    max-width: 62rem;
+    display: flex;
+    flex-direction: column;
+    max-height: 88vh;
+    overflow: hidden;
+    animation: fadeInScale 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    font-size: 12px;
+}
+
+.bibles-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #ffffff;
+}
+
+.bibles-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bibles-header-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #e0f2fe;
+    color: #0284c7;
+    border: 1px solid #bae6fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bibles-header-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+    margin: 0;
+}
+
+.bibles-header-desc {
+    font-size: 11.5px;
+    color: #64748b;
+    margin: 2px 0 0 0;
+}
+
+.bibles-close-btn {
+    padding: 7px;
+    color: #94a3b8;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bibles-close-btn:hover {
+    color: #0f172a;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+}
+
+
+
+/* Body */
+.bibles-dialog-body {
+    padding: 20px 22px;
+    overflow-y: auto;
+    flex: 1;
+    background: #ffffff;
+}
+
+.bibles-loading {
+    padding: 60px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #94a3b8;
+    font-size: 12px;
+    gap: 8px;
+}
+
+.bibles-dialog-footer {
+    padding: 12px 22px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: flex-end;
+    background: #f8fafc;
+}
+
+.bibles-done-btn {
+    padding: 8px 18px;
+    background: #0f172a;
+    color: #ffffff;
+    border: 1px solid #0f172a;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.bibles-done-btn:hover {
+    background: #1e293b;
+    border-color: #1e293b;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

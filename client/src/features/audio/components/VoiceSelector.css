@@ -1,0 +1,428 @@
+/* VoiceSelector.css - Modern Voice Picker with Profile Pictures */
+.speech-voice-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ─── Header ─── */
+.speech-voice-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px 14px 20px;
+  border-bottom: 1px solid var(--audio-border, #e5e7eb);
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.speech-voice-back-btn {
+  background: var(--audio-bg-card, #f5f5f5);
+  border: 1px solid var(--audio-border, #e5e5e5);
+  color: var(--audio-text, #000000);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+
+.speech-voice-back-btn:hover {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+  transform: translateX(-2px);
+}
+
+.speech-voice-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.speech-voice-header-text h2 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--audio-text, #000000);
+  line-height: 1.2;
+}
+
+.speech-voice-header-text p {
+  font-size: 12px;
+  color: var(--audio-text-muted, #777777);
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* ─── Controls: Search Bar & Category Chips ─── */
+.speech-voice-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 20px 8px 20px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.speech-voice-search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.speech-voice-search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--audio-text-muted, #999999);
+  pointer-events: none;
+}
+
+.speech-voice-search-input {
+  width: 100%;
+  padding: 9px 34px 9px 34px;
+  border: 1px solid var(--audio-border, #e5e5e5);
+  border-radius: 10px;
+  background: var(--audio-bg, #ffffff);
+  color: var(--audio-text, #000000);
+  font-size: 13px;
+  box-sizing: border-box;
+  transition: border-color 0.18s ease;
+  font-family: inherit;
+}
+
+.speech-voice-search-input:focus {
+  outline: none;
+  border-color: #000000;
+}
+
+.speech-voice-clear-btn {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: #999999;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.speech-voice-clear-btn:hover {
+  color: #000000;
+}
+
+/* ─── Category Chips ─── */
+.speech-voice-category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 100%;
+}
+
+.speech-voice-chip {
+  border: 1px solid var(--audio-border, #e5e5e5);
+  background: var(--audio-bg, #ffffff);
+  color: var(--audio-text-secondary, #555555);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.speech-voice-chip:hover {
+  border-color: #000000;
+  color: #000000;
+}
+
+.speech-voice-chip.active {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+/* ─── Scrollable Voice Cards Grid ─── */
+.speech-voice-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 4px 20px 20px 20px;
+  box-sizing: border-box;
+}
+
+/* ─── Voice Selection Card ─── */
+.voice-select-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--audio-bg, #ffffff);
+  border: 1px solid var(--audio-border, #e5e5e5);
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+  font-family: inherit;
+  position: relative;
+}
+
+.voice-select-card:hover:not(:disabled) {
+  border-color: #000000;
+  background: #fafafa;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.voice-select-card:active:not(:disabled) {
+  transform: scale(0.995);
+}
+
+.voice-select-card.active {
+  border-color: #000000;
+  border-width: 1.5px;
+  background: #f9f9f9;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.voice-select-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+/* ─── Profile Avatar Frame ─── */
+.voice-select-avatar-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.voice-avatar-frame {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.voice-avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.voice-avatar-fallback {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.voice-avatar-online-dot {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid #ffffff;
+}
+
+/* ─── Card Content & Badges ─── */
+.voice-select-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.voice-select-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.voice-select-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--audio-text, #000000);
+  line-height: 1.2;
+}
+
+.voice-select-tags-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.voice-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 5px;
+  line-height: 1.2;
+  letter-spacing: 0.1px;
+}
+
+.voice-badge-gender {
+  background: #f0f0f0;
+  color: #555555;
+}
+
+.voice-badge-provider {
+  background: #000000;
+  color: #ffffff;
+}
+
+.voice-select-desc {
+  font-size: 12px;
+  color: var(--audio-text-secondary, #666666);
+  line-height: 1.35;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* ─── Actions: Preview & Checkmark ─── */
+.voice-select-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.voice-preview-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--audio-border, #e5e5e5);
+  background: #ffffff;
+  color: #333333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+}
+
+.voice-preview-btn:hover {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+  transform: scale(1.05);
+}
+
+.voice-preview-btn.playing {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+  animation: pulse-ring 1.5s infinite;
+}
+
+.voice-select-check-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #000000;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ─── Footer Sub-tags ─── */
+.voice-select-footer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.06);
+}
+
+.voice-sub-tag {
+  font-size: 11px;
+  color: #888888;
+  font-weight: 500;
+}
+
+/* ─── Loading & Empty States ─── */
+.speech-voice-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 48px 20px;
+  color: var(--audio-text-muted, #888888);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.speech-voice-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.speech-voice-empty p {
+  font-size: 13px;
+  color: var(--audio-text-muted, #777777);
+  margin: 0;
+}
+
+.speech-voice-reset-btn {
+  padding: 6px 14px;
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.18s ease;
+}
+
+.speech-voice-reset-btn:hover {
+  opacity: 0.85;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.3); }
+  70% { box-shadow: 0 0 0 6px rgba(0, 0, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+}

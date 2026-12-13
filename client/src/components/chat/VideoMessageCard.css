@@ -1,0 +1,207 @@
+/* ── VideoMessageCard.css ── */
+.video-message-card {
+    position: relative;
+    margin: 16px 0;
+    padding: 18px 20px;
+    background: #ffffff;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 10px 32px rgba(59, 130, 246, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.25s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.video-message-card:hover {
+    border-color: rgba(59, 130, 246, 0.38);
+    box-shadow: 0 14px 40px rgba(59, 130, 246, 0.12), 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.video-message-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.video-message-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
+
+.video-message-icon-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(37, 99, 235, 0.1));
+    color: #3b82f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.2);
+}
+
+.video-message-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+.video-message-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.01em;
+}
+
+.video-message-subtitle {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+    margin-top: 3px;
+}
+
+.video-message-download-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(59, 130, 246, 0.08);
+    color: #3b82f6;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.video-message-download-btn:hover {
+    background: #3b82f6;
+    color: #ffffff;
+    border-color: #3b82f6;
+    transform: translateY(-1.5px);
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.28);
+}
+
+.video-message-download-btn.downloaded {
+    background: #3b82f6;
+    color: #ffffff;
+    border-color: #3b82f6;
+}
+
+.video-message-download-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+    box-shadow: none;
+}
+
+.video-message-preview-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #f1f5f9;
+    background: #090d16;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-message-preview {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 500px;
+    background: #090d16;
+}
+
+.video-message-error,
+.video-message-processing {
+    min-height: 220px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 24px;
+    color: #94a3b8;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.video-message-error strong,
+.video-message-processing strong {
+    color: #e2e8f0;
+    font-size: 14px;
+}
+
+.video-message-error span,
+.video-message-processing span {
+    font-size: 12px;
+}
+
+.video-message-processing {
+    color: #60a5fa;
+}
+
+.video-message-processing strong {
+    color: #dbeafe;
+}
+
+@media (max-width: 640px) {
+    .video-message-card {
+        margin: 12px 0;
+        padding: 14px 16px;
+        border-radius: 16px;
+    }
+
+    .video-message-header {
+        margin-bottom: 12px;
+        gap: 10px;
+    }
+
+    .video-message-icon-badge {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+    }
+
+    .video-message-title {
+        font-size: 14px;
+    }
+
+    .video-message-subtitle {
+        font-size: 11px;
+    }
+
+    .video-message-preview {
+        max-height: 380px;
+    }
+}
+
+@media (max-width: 480px) {
+    .video-message-card {
+        padding: 12px 14px;
+        border-radius: 14px;
+    }
+
+    .video-message-download-text {
+        display: none;
+    }
+
+    .video-message-download-btn {
+        padding: 7px 10px;
+    }
+
+    .video-message-preview {
+        max-height: 300px;
+    }
+}

@@ -1,0 +1,313 @@
+/* VisualBibleDialog.css */
+
+.vb-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(6px);
+    padding: 1rem;
+}
+
+.vb-dialog-modal {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+    border: 1px solid #e2e8f0;
+    width: 100%;
+    max-width: 56rem;
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+    overflow: hidden;
+    animation: fadeInScale 0.15s ease-out;
+    font-size: 12px;
+}
+
+.vb-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.vb-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vb-header-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #f0fdfa;
+    color: #106876;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.vb-header-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.vb-header-desc {
+    font-size: 12px;
+    color: #64748b;
+    margin: 2px 0 0 0;
+}
+
+.vb-close-btn {
+    padding: 6px;
+    color: #94a3b8;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vb-close-btn:hover {
+    color: #334155;
+    background: #f1f5f9;
+}
+
+.vb-dialog-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+    background: #f8fafc;
+}
+
+.vb-dialog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .vb-dialog-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.vb-dialog-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.vb-section {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.vb-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.vb-presets-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.vb-preset-btn {
+    font-size: 11px;
+    padding: 4px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.vb-preset-btn:hover {
+    background: #106876;
+    color: #ffffff;
+    border-color: #106876;
+}
+
+.vb-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.vb-field-group:last-child {
+    margin-bottom: 0;
+}
+
+.vb-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+    display: flex;
+    justify-content: space-between;
+}
+
+.vb-color-row {
+    display: flex;
+    gap: 16px;
+}
+
+.vb-color-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.vb-color-hex {
+    font-size: 10px;
+    color: #64748b;
+    text-transform: uppercase;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.vb-color-input {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 2px solid #e2e8f0;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    background: none;
+    -webkit-appearance: none;
+}
+
+.vb-color-input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.vb-color-input::-webkit-color-swatch {
+    border: none;
+    border-radius: 50%;
+}
+
+.vb-grid-dual {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.vb-range {
+    width: 100%;
+    accent-color: #106876;
+    cursor: pointer;
+}
+
+.vb-select {
+    width: 100%;
+    padding: 6px 10px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #0f172a;
+    outline: none;
+    transition: all 0.15s ease;
+    box-sizing: border-box;
+}
+
+.vb-select:focus {
+    border-color: #106876;
+    background-color: #ffffff;
+}
+
+.vb-textarea {
+    width: 100%;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #0f172a;
+    outline: none;
+    resize: none;
+    transition: all 0.15s ease;
+    box-sizing: border-box;
+}
+
+.vb-textarea:focus {
+    border-color: #106876;
+    background-color: #ffffff;
+}
+
+.vb-dialog-footer {
+    padding: 12px 20px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    background: #f8fafc;
+}
+
+.vb-cancel-btn {
+    padding: 8px 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.vb-cancel-btn:hover {
+    background: #f1f5f9;
+}
+
+.vb-save-btn {
+    padding: 8px 16px;
+    background: #106876;
+    border: none;
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.vb-save-btn:hover {
+    background: #0d5662;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

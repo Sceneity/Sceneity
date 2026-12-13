@@ -1,0 +1,165 @@
+/* =========================================================
+   Clean White / Light Gray Media Skeleton Card
+   (No text, pure white/gray skeleton loading card aesthetic)
+   ========================================================= */
+
+.skeleton-card-clean {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    background: #ffffff; /* Crisp white media card background */
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    animation: fadeInSkeletonClean 0.25s ease-out;
+}
+
+/* Inner skeleton box styling with light neutral silver-gray base */
+.skeleton-card-clean::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    background: #f1f5f9; /* Light silver-gray placeholder block */
+    border-radius: 12px;
+    z-index: 0;
+}
+
+@keyframes fadeInSkeletonClean {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Aspect Ratios & Full Media Sizes */
+.skeleton-image-full {
+    aspect-ratio: 1 / 1;
+    max-height: 340px;
+}
+
+.skeleton-video-full {
+    aspect-ratio: 16 / 9;
+}
+
+.skeleton-music-full {
+    height: 84px;
+    padding: 0 24px;
+    justify-content: flex-start;
+}
+
+/* Smooth Bright White Shimmer Wave across Light Gray Box */
+.skeleton-shimmer-gray {
+    position: absolute;
+    inset: 12px;
+    border-radius: 12px;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.8) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: cleanShimmerSweep 1.4s infinite linear;
+    z-index: 1;
+}
+
+@keyframes cleanShimmerSweep {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* Subtle Centered Neutral Icon */
+.skeleton-icon-center {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    color: #94a3b8;
+    font-size: 24px;
+}
+
+/* Music Skeleton Bars */
+.skeleton-music-center {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.skeleton-music-icon {
+    font-size: 22px;
+    color: #94a3b8;
+}
+
+.skeleton-gray-bars {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 32px;
+    flex: 1;
+}
+
+.skeleton-bar-item {
+    width: 4px;
+    background: #cbd5e1;
+    border-radius: 4px;
+    animation: cleanWavePulse 1.2s infinite ease-in-out alternate;
+}
+
+@keyframes cleanWavePulse {
+    0% { transform: scaleY(0.35); opacity: 0.45; }
+    100% { transform: scaleY(1); opacity: 1; }
+}
+
+/* Quiet circular text-chat thinking state */
+.chat-thinking-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    animation: thinkingFadeIn 0.2s ease-out;
+}
+
+.thinking-circle {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #cbd5e1;
+    border-top-color: #475569;
+    border-radius: 50%;
+    animation: thinkingSpin 0.8s linear infinite;
+}
+
+@keyframes thinkingSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes thinkingFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chat-thinking-indicator,
+    .thinking-circle {
+        animation: none;
+    }
+}

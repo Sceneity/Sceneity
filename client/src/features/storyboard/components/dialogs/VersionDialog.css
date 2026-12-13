@@ -1,0 +1,337 @@
+/* VersionDialog.css */
+
+.version-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(6px);
+    padding: 1rem;
+}
+
+.version-dialog-modal {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid #e2e8f0;
+    width: 100%;
+    max-width: 36rem;
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+    overflow: hidden;
+    animation: fadeInScale 0.15s ease-out;
+    font-size: 12px;
+}
+
+.version-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.version-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.version-header-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #f0fdfa;
+    color: #106876;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.version-header-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.version-header-desc {
+    font-size: 12px;
+    color: #64748b;
+    margin: 2px 0 0 0;
+}
+
+.version-close-btn {
+    padding: 6px;
+    color: #94a3b8;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.version-close-btn:hover {
+    color: #334155;
+    background: #f1f5f9;
+}
+
+.version-create-form-box {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #f8fafc;
+}
+
+.version-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.version-form-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 8px;
+}
+
+.version-input {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #0f172a;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.version-input:focus {
+    border-color: #106876;
+}
+
+.version-save-btn {
+    background: #106876;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+}
+
+.version-save-btn:hover:not(:disabled) {
+    background: #0d5662;
+}
+
+.version-save-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.version-list-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.version-empty-state {
+    padding: 40px 16px;
+    border: 1px dashed #e2e8f0;
+    border-radius: 12px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+.version-card {
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.15s ease;
+}
+
+.version-card:hover {
+    background: #f8fafc;
+}
+
+.version-card-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.version-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #f0fdfa;
+    color: #106876;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+.version-meta-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.version-meta-desc {
+    font-size: 11px;
+    color: #64748b;
+    margin: 2px 0 0 0;
+}
+
+.version-date {
+    font-size: 11px;
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.version-dialog-footer {
+    padding: 12px 20px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: flex-end;
+    background: #f8fafc;
+}
+
+.version-done-btn {
+    padding: 8px 16px;
+    background: #1e293b;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.version-done-btn:hover {
+    background: #0f172a;
+}
+
+/* ─── Visual Diff & Restore Styles ─── */
+.version-diff-card {
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 8px;
+    margin: 12px 20px 0;
+    padding: 12px 16px;
+    border: 1px solid #334155;
+    animation: fadeInScale 0.15s ease-out;
+}
+
+.diff-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #1e293b;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.diff-close-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 2px;
+}
+.diff-close-btn:hover { color: #ffffff; }
+
+.diff-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    font-size: 11px;
+}
+
+.diff-stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.diff-label {
+    color: #94a3b8;
+    font-size: 10px;
+    margin-bottom: 2px;
+}
+
+.diff-stat-item strong.pos { color: #34d399; }
+.diff-stat-item strong.neg { color: #f43f5e; }
+
+.version-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ver-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+}
+
+.ver-action-btn.diff {
+    background: #f1f5f9;
+    color: #475569;
+    border-color: #cbd5e1;
+}
+.ver-action-btn.diff:hover { background: #e2e8f0; color: #0f172a; }
+
+.ver-action-btn.restore {
+    background: #eff6ff;
+    color: #2563eb;
+    border-color: #bfdbfe;
+}
+.ver-action-btn.restore:hover:not(:disabled) {
+    background: #2563eb;
+    color: #ffffff;
+}
+.ver-action-btn.restore:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

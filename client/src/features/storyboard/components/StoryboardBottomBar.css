@@ -1,0 +1,166 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sceneity Creative OS — Storyboard Studio
+   Component: StoryboardBottomBar.css
+   Bottom scene and active shot information bar
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.storyboard-bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 38px;
+    min-height: 38px;
+    background-color: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    padding: 0 16px;
+    font-size: 11px;
+    color: #475569;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    user-select: none;
+    z-index: 10;
+}
+
+.storyboard-metrics-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.storyboard-metrics-group::-webkit-scrollbar {
+    display: none;
+}
+
+.storyboard-metric-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.storyboard-metric-pill.scene-tag {
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 5px;
+    border: 1px solid #e2e8f0;
+}
+
+.storyboard-metric-pill.runtime {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #106876;
+    font-weight: 600;
+}
+
+.storyboard-metric-pill.approved {
+    color: #166534;
+}
+
+.storyboard-metric-pill.draft {
+    color: #64748b;
+}
+
+.storyboard-metric-divider {
+    color: #cbd5e1;
+    font-weight: 600;
+    user-select: none;
+}
+
+.storyboard-metric-divider.sep-strong {
+    color: #94a3b8;
+    margin: 0 4px;
+}
+
+/* Active Shot Details in Bottom Bar */
+.storyboard-active-shot-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(16, 104, 118, 0.06);
+    padding: 2px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(16, 104, 118, 0.15);
+    white-space: nowrap;
+}
+
+.active-shot-id {
+    font-weight: 700;
+    color: #106876;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.active-shot-meta {
+    font-size: 10.5px;
+    color: #334155;
+    font-weight: 500;
+}
+
+/* Right Side */
+.storyboard-bottom-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.storyboard-job-pulse {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #d97706;
+    font-weight: 600;
+    font-size: 10.5px;
+}
+
+.storyboard-batch-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    color: #106876;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.storyboard-batch-link:hover {
+    color: #0d5662;
+    text-decoration: underline;
+}
+
+.bottom-bar-sep {
+    width: 1px;
+    height: 16px;
+    background-color: #e2e8f0;
+}
+
+.inspector-toggle-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.inspector-toggle-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.inspector-toggle-btn.active {
+    background: rgba(16, 104, 118, 0.1);
+    color: #106876;
+    border-color: rgba(16, 104, 118, 0.2);
+}

@@ -1,0 +1,158 @@
+/* EmptyState.css - Modern Minimalist Audio Empty States */
+
+.audio-empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 44px 20px;
+  min-height: 260px;
+  width: 100%;
+  box-sizing: border-box;
+  animation: audioEmptyFadeIn 0.22s ease-out;
+}
+
+@keyframes audioEmptyFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Icon Wrapper with Soft Glow ─── */
+.audio-empty-icon-wrap {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: var(--bg-card, #f9fafb);
+  border: 1px solid var(--border-color, #e5e7eb);
+  color: #6366f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+.audio-empty-icon-wrap.is-loading {
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.06);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+.audio-empty-icon-wrap.is-favorites {
+  color: #ec4899;
+  background: rgba(236, 72, 153, 0.06);
+  border-color: rgba(236, 72, 153, 0.2);
+}
+
+.audio-empty-icon-wrap.is-search {
+  color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.06);
+  border-color: rgba(139, 92, 246, 0.2);
+}
+
+.audio-empty-icon-wrap.is-playlists {
+  color: #06b6d4;
+  background: rgba(6, 182, 212, 0.06);
+  border-color: rgba(6, 182, 212, 0.2);
+}
+
+/* ─── Typography ─── */
+.audio-empty-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary, #111827);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.01em;
+}
+
+.audio-empty-desc {
+  font-size: 13px;
+  color: var(--text-secondary, #6b7280);
+  max-width: 320px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ─── Actions Button Group ─── */
+.audio-empty-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.audio-empty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.audio-empty-btn-primary {
+  background: #111827;
+  color: #ffffff;
+  border: 1px solid #111827;
+}
+
+.audio-empty-btn-primary:hover {
+  background: #1f2937;
+  border-color: #1f2937;
+}
+
+.audio-empty-btn-secondary {
+  background: var(--bg-card, #ffffff);
+  color: var(--text-primary, #374151);
+  border: 1px solid var(--border-color, #e5e7eb);
+}
+
+.audio-empty-btn-secondary:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: #111827;
+}
+
+/* ─── Responsive (Mobile & Small screens) ─── */
+@media (max-width: 640px) {
+  .audio-empty-container {
+    padding: 32px 14px;
+    min-height: 200px;
+  }
+
+  .audio-empty-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+
+  .audio-empty-title {
+    font-size: 14px;
+  }
+
+  .audio-empty-desc {
+    font-size: 12px;
+    max-width: 260px;
+  }
+
+  .audio-empty-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}

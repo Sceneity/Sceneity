@@ -1,0 +1,242 @@
+.vehicle-bible-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 4px;
+}
+
+.vehicle-bible-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.vehicle-bible-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 2px 0;
+}
+
+.vehicle-bible-subtitle {
+    font-size: 11px;
+    color: #64748b;
+    margin: 0;
+}
+
+.btn-create-vehicle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: #106876;
+    color: #ffffff;
+    border: none;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-create-vehicle:hover {
+    background: #0d5662;
+}
+
+.vehicle-create-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.vehicle-card-form-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 12px 0;
+}
+
+.vehicle-form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.v-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.v-field-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.v-field-group input,
+.v-field-group select,
+.v-field-group textarea {
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 12px;
+    color: #0f172a;
+    outline: none;
+    font-family: inherit;
+}
+
+.v-field-group input:focus,
+.v-field-group select:focus,
+.v-field-group textarea:focus {
+    border-color: #106876;
+    box-shadow: 0 0 0 2px rgba(16, 104, 118, 0.12);
+}
+
+.btn-cancel-v {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 7px;
+    background: transparent;
+    border: 1px solid #cbd5e1;
+    color: #64748b;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-save-v {
+    height: 30px;
+    padding: 0 14px;
+    border-radius: 7px;
+    background: #106876;
+    color: #ffffff;
+    border: none;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vehicles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+}
+
+.vehicle-item-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.15s ease;
+}
+
+.vehicle-item-card:hover {
+    border-color: #94a3b8;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.vehicle-item-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.vehicle-icon-wrap {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: #e6f6f7;
+    color: #106876;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.v-item-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.v-item-type {
+    font-size: 10.5px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.v-item-del-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.v-item-del-btn:hover {
+    color: #ef4444;
+}
+
+.v-item-desc {
+    font-size: 11.5px;
+    color: #475569;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.v-item-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.v-meta-tag {
+    font-size: 10.5px;
+    background: #f1f5f9;
+    color: #334155;
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.v-mods-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: #b45309;
+    background: #fffbeb;
+    border: 1px solid #fef3c7;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.vehicle-empty-card {
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 36px 20px;
+    text-align: center;
+    color: #94a3b8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.vehicle-empty-card p {
+    font-size: 12px;
+    color: #64748b;
+    margin: 0;
+    max-width: 360px;
+}

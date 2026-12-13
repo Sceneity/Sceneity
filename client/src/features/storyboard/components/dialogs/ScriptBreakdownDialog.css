@@ -1,0 +1,334 @@
+/* ScriptBreakdownDialog.css */
+
+.breakdown-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(6px);
+    padding: 1rem;
+}
+
+.breakdown-dialog-modal {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+    border: 1px solid #e2e8f0;
+    width: 100%;
+    max-width: 768px;
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+    overflow: hidden;
+    animation: fadeInScale 0.15s ease-out;
+    font-size: 12px;
+}
+
+.breakdown-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.breakdown-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.breakdown-header-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #f0fdfa;
+    color: #106876;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.breakdown-header-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.breakdown-header-desc {
+    font-size: 12px;
+    color: #64748b;
+    margin: 2px 0 0 0;
+}
+
+.breakdown-close-btn {
+    padding: 6px;
+    color: #94a3b8;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.breakdown-close-btn:hover {
+    color: #334155;
+    background: #f1f5f9;
+}
+
+.breakdown-tabs {
+    display: flex;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0 20px;
+    gap: 20px;
+    background: #f8fafc;
+}
+
+.breakdown-tab-btn {
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.breakdown-tab-btn:hover {
+    color: #0f172a;
+}
+
+.breakdown-tab-btn.active {
+    color: #106876;
+    border-bottom-color: #106876;
+}
+
+.breakdown-dialog-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.breakdown-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.breakdown-textarea {
+    width: 100%;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    outline: none;
+    transition: all 0.15s ease;
+    resize: none;
+    box-sizing: border-box;
+}
+
+.breakdown-textarea:focus {
+    border-color: #106876;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(16, 104, 118, 0.12);
+}
+
+.breakdown-helper-text {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 6px;
+    line-height: 1.45;
+}
+
+.breakdown-grid-dual {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.breakdown-select {
+    width: 100%;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #0f172a;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.breakdown-select:focus {
+    border-color: #106876;
+}
+
+.breakdown-story-card {
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.breakdown-story-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.breakdown-story-title {
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 13px;
+}
+
+.breakdown-story-badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    background: #ccfbf1;
+    color: #115e59;
+    font-weight: 600;
+}
+
+.breakdown-story-synopsis {
+    color: #475569;
+    line-height: 1.5;
+    font-size: 12px;
+    margin: 0;
+}
+
+.breakdown-beats-title {
+    font-weight: 600;
+    color: #334155;
+    font-size: 12px;
+    margin: 0 0 6px 0;
+}
+
+.breakdown-beats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.breakdown-beat-card {
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.breakdown-beat-title {
+    font-weight: 700;
+    color: #1e293b;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.breakdown-beat-desc {
+    font-size: 11px;
+    color: #64748b;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.breakdown-edit-premise-btn {
+    font-size: 11px;
+    color: #64748b;
+    background: transparent;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+    align-self: flex-start;
+    padding: 0;
+}
+
+.breakdown-edit-premise-btn:hover {
+    color: #0f172a;
+}
+
+.breakdown-dialog-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #f1f5f9;
+}
+
+.breakdown-cancel-btn {
+    padding: 8px 16px;
+    color: #475569;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+.breakdown-cancel-btn:hover:not(:disabled) {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.breakdown-submit-btn {
+    padding: 8px 18px;
+    background: #106876;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(16, 104, 118, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s ease;
+}
+
+.breakdown-submit-btn:hover:not(:disabled) {
+    background: #0d5662;
+    box-shadow: 0 2px 6px rgba(16, 104, 118, 0.25);
+}
+
+.breakdown-submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

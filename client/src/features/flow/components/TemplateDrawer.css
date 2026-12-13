@@ -1,0 +1,127 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   TemplateDrawer Component Styles (Plain CSS)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.flow-template-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.flow-template-loading {
+    padding: 32px;
+    text-align: center;
+    color: #71717a;
+}
+
+.flow-template-spinner {
+    margin: 0 auto 8px;
+}
+
+/* Template Cards */
+.flow-template-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    margin-bottom: 4px;
+}
+
+.flow-template-card:hover {
+    border-color: #106876;
+    box-shadow: 0 6px 18px rgba(16, 104, 118, 0.08);
+    transform: translateY(-2px);
+}
+
+.flow-template-thumb {
+    position: relative;
+    width: 100%;
+    height: 110px;
+    background: #f1f5f9;
+    overflow: hidden;
+}
+
+.flow-template-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.flow-template-difficulty {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(4px);
+    color: #ffffff;
+    letter-spacing: 0.03em;
+}
+
+.flow-template-info {
+    padding: 12px;
+}
+
+.flow-template-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.flow-template-title,
+.flow-template-card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 0;
+}
+
+.flow-template-cost {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #106876;
+    background: rgba(16, 104, 118, 0.08);
+    padding: 1px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.flow-template-desc,
+.flow-template-card p {
+    font-size: 11.5px;
+    color: #64748b;
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+}
+
+.flow-template-use-btn {
+    width: 100%;
+    padding: 7px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.flow-template-use-btn:hover {
+    background: #106876;
+    border-color: #106876;
+    color: #ffffff;
+}

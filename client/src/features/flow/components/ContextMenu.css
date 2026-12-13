@@ -1,0 +1,112 @@
+.flow-context-menu {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 210px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    padding: 6px;
+    z-index: 100;
+    animation: flowScaleIn 0.12s ease-out forwards;
+    user-select: none;
+}
+
+@keyframes flowScaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.flow-context-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #334155;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.1s ease;
+}
+
+.flow-context-item:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.flow-context-item.highlight {
+    color: #106876;
+    font-weight: 600;
+}
+
+.flow-context-item.highlight:hover {
+    background: #eef8f8;
+}
+
+.flow-context-item.danger {
+    color: #ef4444;
+}
+
+.flow-context-item.danger:hover {
+    background: #fef2f2;
+}
+
+.flow-context-item:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: none;
+}
+
+.flow-context-shortcut {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+.flow-context-divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 5px 0;
+}
+
+.flow-context-submenu-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #94a3b8;
+    padding: 4px 8px;
+}
+
+.flow-context-button-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 2px 4px 6px 4px;
+}
+
+.flow-context-button-grid button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.flow-context-button-grid button:hover {
+    background: #eef8f8;
+    color: #106876;
+    border-color: #106876;
+}

@@ -1,0 +1,95 @@
+/**
+ * Card Styles
+ */
+
+.card {
+    background: rgba(30, 30, 40, 0.6);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Variants */
+.card-default {
+    background: rgba(30, 30, 40, 0.6);
+}
+
+.card-elevated {
+    background: rgba(35, 35, 48, 0.8);
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.card-bordered {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Padding */
+.card-p-none {
+    padding: 0;
+}
+
+.card-p-sm {
+    padding: 12px;
+}
+
+.card-p-md {
+    padding: 20px;
+}
+
+.card-p-lg {
+    padding: 28px;
+}
+
+/* Hover */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Clickable */
+.card-clickable {
+    cursor: pointer;
+}
+
+/* Header, Body, Footer */
+.card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-footer {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Reset padding for cards with header/body/footer */
+.card:has(.card-header),
+.card:has(.card-body),
+.card:has(.card-footer) {
+    padding: 0;
+}

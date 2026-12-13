@@ -1,0 +1,36 @@
+/* AudioHeader.css - B&W Header */
+.audio-page .app-header {
+  min-height: 56px;
+  padding: 0 20px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--audio-border, #e5e5e5);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.audio-page .app-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.audio-page .app-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+@media (max-width: 768px) {
+  .audio-page .app-header {
+    min-height: 52px;
+    padding: 0 14px;
+    gap: 8px;
+  }
+}

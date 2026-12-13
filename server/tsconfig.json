@@ -1,0 +1,38 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": ".",
+    "outDir": "./dist",
+    "noEmit": false,
+    "types": ["node"],
+    "paths": {
+      "@ai-studio/shared": ["../shared/dist/index.js"],
+      "@ai-studio/shared/*": ["../shared/dist/*"]
+    }
+  },
+  "include": [
+    "*.ts",
+    "config/**/*.ts",
+    "controllers/**/*.ts",
+    "features/**/*.ts",
+    "middleware/**/*.ts",
+    "middlewares/**/*.ts",
+    "migrations/**/*.ts",
+    "models/**/*.ts",
+    "providers/**/*.ts",
+    "queues/**/*.ts",
+    "routes/**/*.ts",
+    "scripts/**/*.ts",
+    "services/**/*.ts",
+    "socket/**/*.ts",
+    "tests/**/*.ts",
+    "types/**/*.ts",
+    "utils/**/*.ts",
+    "workers/**/*.ts"
+  ],
+  "exclude": ["node_modules", "dist", "uploads", "outputs", "temp", "logs", "storage", "public", ".runtime"]
+}

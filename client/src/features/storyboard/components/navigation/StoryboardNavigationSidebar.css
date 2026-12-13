@@ -1,0 +1,384 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sceneity Creative OS — Storyboard Studio
+   Component: StoryboardNavigationSidebar.css
+   Professional 3-Column film production navigation (Project & Sequences / Scenes)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.storyboard-nav-sidebar {
+    width: 250px;
+    min-width: 230px;
+    max-width: 270px;
+    height: 100%;
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    user-select: none;
+    z-index: 5;
+}
+
+.storyboard-nav-sidebar.in-dropdown {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(85vh - 20px);
+    border-right: none;
+    border-radius: 12px;
+}
+
+.storyboard-nav-sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.storyboard-nav-sidebar::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 2px;
+}
+
+/* ─── Top Sidebar Header Bar ─── */
+.nav-sidebar-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #fafafa;
+    flex-shrink: 0;
+}
+
+.nav-sidebar-header-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.nav-sidebar-header-icon {
+    color: #0ea5e9;
+}
+
+.nav-sidebar-collapse-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    padding: 0;
+}
+
+.nav-sidebar-collapse-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+/* ─── Sidebar Sections ─── */
+.nav-sidebar-section {
+    padding: 14px 12px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-sidebar-section.story-section {
+    flex: 1;
+    min-height: 0;
+    border-bottom: none;
+}
+
+.nav-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 0 4px;
+}
+
+.nav-section-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: #94a3b8;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.nav-scenes-counter {
+    font-size: 9.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #64748b;
+    padding: 1px 5px;
+    border-radius: 10px;
+}
+
+.nav-add-scene-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: transparent;
+    border: 1px solid #e2e8f0;
+    color: #0284c7;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.nav-add-scene-btn:hover {
+    background: #f0f9ff;
+    border-color: #0ea5e9;
+}
+
+/* ─── Links in Project Section ─── */
+.nav-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nav-link-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 9px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.nav-link-item:hover {
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+.nav-link-item.active {
+    background-color: #f0f9ff;
+    color: #0284c7;
+    font-weight: 600;
+}
+
+.nav-link-icon {
+    color: #94a3b8;
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+}
+
+.nav-link-item:hover .nav-link-icon,
+.nav-link-item.active .nav-link-icon {
+    color: #0284c7;
+}
+
+/* ─── All Scenes Button ─── */
+.nav-all-scenes-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 9px;
+    border-radius: 7px;
+    border: 1px dashed #e2e8f0;
+    background: transparent;
+    color: #64748b;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: all 0.15s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.nav-all-scenes-btn:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+.nav-all-scenes-btn.active {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+    color: #0284c7;
+}
+
+.nav-total-shots-pill {
+    font-size: 9.5px;
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ─── Sequences & Scenes Tree ─── */
+.nav-sequences-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.nav-sequence-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.nav-sequence-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    transition: background 0.15s ease;
+}
+
+.nav-sequence-header:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.nav-seq-title-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-seq-title {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.nav-seq-meta {
+    font-size: 9.5px;
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.nav-scenes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding-left: 8px;
+    margin-top: 2px;
+}
+
+.nav-scene-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 11.5px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.nav-scene-item:hover {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.nav-scene-item.active {
+    background: rgba(16, 104, 118, 0.08);
+    color: #106876;
+    font-weight: 600;
+}
+
+.nav-scene-item-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.nav-scene-indicator {
+    font-size: 8px;
+    color: #cbd5e1;
+    line-height: 1;
+}
+
+.nav-scene-item.active .nav-scene-indicator {
+    color: #106876;
+}
+
+.nav-scene-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nav-scene-intext-mini {
+    font-size: 8.5px;
+    font-weight: 700;
+    color: #94a3b8;
+    background: #f1f5f9;
+    padding: 1px 3px;
+    border-radius: 3px;
+}
+
+.nav-scene-item.active .nav-scene-intext-mini {
+    background: rgba(16, 104, 118, 0.12);
+    color: #106876;
+}
+
+.nav-scene-item-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.nav-scene-shots-count {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #94a3b8;
+    background: #f1f5f9;
+    padding: 1px 5px;
+    border-radius: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.nav-scene-item.active .nav-scene-shots-count {
+    background: #106876;
+    color: #ffffff;
+}

@@ -1,0 +1,80 @@
+.shot-coverage-container h3 {
+    color: #0f172a;
+    margin: 0 0 12px 0;
+}
+
+.coverage-scenes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.coverage-card {
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    background: #ffffff;
+}
+
+.coverage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    color: #0f172a;
+}
+
+.coverage-bar-container {
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 2px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.coverage-bar {
+    height: 100%;
+    background: #106876;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.coverage-items-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.coverage-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.coverage-item.exists {
+    color: #334155;
+}
+
+.coverage-item.missing {
+    color: #94a3b8;
+}
+
+.check-icon { color: #10b981; }
+.x-icon { color: #ef4444; }
+
+.complete-coverage-btn {
+    width: 100%;
+    padding: 8px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    color: #106876;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.complete-coverage-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}

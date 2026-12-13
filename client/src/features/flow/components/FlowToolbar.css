@@ -1,0 +1,661 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   FlowToolbar Component Styles (Plain CSS)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.flow-hidden-file-input {
+    display: none;
+}
+
+/* Top Toolbar */
+.flow-toolbar {
+    height: 52px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 100;
+}
+
+.flow-toolbar-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.flow-center-controls {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.flow-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.flow-name-text {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0f172a;
+    max-width: 220px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.15s ease;
+}
+
+.flow-name-text:hover {
+    color: #106876;
+}
+
+.flow-title-input {
+    background: #ffffff;
+    border: 1px solid #106876;
+    color: #0f172a;
+    font-size: 13px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(16, 104, 118, 0.2);
+}
+
+.flow-version-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    color: #64748b;
+    letter-spacing: 0.5px;
+}
+
+.flow-save-indicator {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.flow-save-indicator .saved {
+    color: #10b981;
+}
+
+.flow-save-indicator .unsaved {
+    color: #f59e0b;
+}
+
+.flow-save-indicator .saving {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #106876;
+}
+
+/* Toolbar Buttons & Groups */
+.flow-btn-group {
+    display: flex;
+    align-items: center;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+}
+
+.flow-toolbar-btn {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.flow-toolbar-btn:hover:not(:disabled) {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.flow-toolbar-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.flow-zoom-display {
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+    padding: 0 6px;
+    min-width: 38px;
+    text-align: center;
+}
+
+.flow-btn-primary {
+    background: #106876;
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(16, 104, 118, 0.25);
+    transition: all 0.15s ease;
+}
+
+.flow-btn-primary:hover {
+    background: #0d5662;
+    box-shadow: 0 4px 14px rgba(16, 104, 118, 0.35);
+    transform: translateY(-1px);
+}
+
+.flow-btn-run {
+    height: 36px;
+    background: linear-gradient(135deg, #106876 0%, #157989 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 0 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(16, 104, 118, 0.2), 0 4px 12px rgba(16, 104, 118, 0.25);
+    transition: all 0.15s ease;
+}
+
+.flow-btn-run:hover:not(:disabled) {
+    background: linear-gradient(135deg, #0d5662 0%, #106876 100%);
+    box-shadow: 0 4px 16px rgba(16, 104, 118, 0.45);
+    transform: translateY(-1px);
+}
+
+.flow-btn-run:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.flow-run-cost-badge,
+.flow-credit-pill {
+    font-size: 10px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 1px 6px;
+    border-radius: 999px;
+    color: #ffffff;
+}
+
+.flow-btn-pause {
+    background: #f59e0b;
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.flow-btn-cancel {
+    background: #ef4444;
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Flow Studio Floating Island Header (Simple & Clean Design)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.flow-ref-header {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    right: 16px;
+    height: auto;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    z-index: 200;
+    pointer-events: none;
+}
+
+.flow-header-island-left,
+.flow-header-island-right {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.flow-header-island-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 205;
+}
+
+/* Flows Dropdown Button */
+.flow-ref-flows-btn {
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    padding: 0 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.02);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.flow-ref-flows-btn:hover {
+    background: rgba(248, 250, 252, 0.95);
+    border-color: #cbd5e1;
+}
+
+/* Project Name Pill */
+.flow-ref-project-pill {
+    height: 36px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    padding: 0 14px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    max-width: 260px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.02);
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+
+.flow-ref-project-pill:hover {
+    border-color: #cbd5e1;
+}
+
+.flow-ref-title-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+}
+
+.flow-ref-title-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+    width: 100%;
+}
+
+/* Create Template Standalone Button */
+.flow-ref-template-btn {
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    padding: 0 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #0f172a;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.02);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.flow-ref-template-btn:hover {
+    background: rgba(248, 250, 252, 0.95);
+    border-color: #cbd5e1;
+}
+
+/* Unified Floating Actions Group (Reference Image Style) */
+.flow-ref-actions-group {
+    height: 36px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.02);
+    display: inline-flex;
+    align-items: center;
+    padding: 0 4px;
+    gap: 1px;
+}
+
+.flow-ref-zoom-btn {
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    padding: 0 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.flow-ref-zoom-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.flow-ref-icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: transparent;
+    border: none;
+    color: #64748b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.flow-ref-icon-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    transform: scale(1.08);
+}
+
+.flow-ref-icon-btn.active {
+    background: rgba(16, 104, 118, 0.09);
+    color: #106876;
+}
+
+.flow-ref-icon-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.flow-ref-divider {
+    width: 1px;
+    height: 18px;
+    background: #e2e8f0;
+    margin: 0 3px;
+    flex-shrink: 0;
+}
+
+.flow-ref-share-btn {
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    padding: 0 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #0f172a;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.02);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.flow-ref-share-btn:hover {
+    background: rgba(248, 250, 252, 0.95);
+    border-color: #cbd5e1;
+}
+
+/* Dropdown Menus */
+.flow-ref-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 240px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    padding: 6px;
+    z-index: 220;
+    animation: dropdownFade 0.15s ease-out;
+}
+
+.flow-ref-dropdown-row {
+    padding-right: 4px;
+}
+
+.flow-ref-zoom-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    min-width: 185px;
+    width: max-content;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    padding: 6px;
+    z-index: 220;
+    animation: dropdownFade 0.15s ease-out;
+}
+
+.flow-ref-more-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 236px;
+    max-width: 260px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 14px;
+    box-shadow: 0 16px 36px -6px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+    padding: 6px;
+    z-index: 300;
+    animation: flowMoreDropdownFade 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: top right;
+}
+
+@keyframes flowMoreDropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.flow-ref-more-section-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    padding: 6px 10px 4px 10px;
+    user-select: none;
+}
+
+.flow-ref-more-divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 5px 4px;
+}
+
+.flow-ref-more-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7.5px 10px;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    user-select: none;
+}
+
+.flow-ref-more-item:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.flow-ref-more-item.is-active {
+    background: #e6f4f6;
+    color: #106876;
+    font-weight: 600;
+}
+
+.flow-ref-more-icon {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    flex-shrink: 0;
+    transition: color 0.14s ease;
+}
+
+.flow-ref-more-item:hover .flow-ref-more-icon {
+    color: #0f172a;
+}
+
+.flow-ref-more-item.is-active .flow-ref-more-icon {
+    color: #106876;
+}
+
+.flow-ref-more-label {
+    flex: 1;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.flow-ref-more-shortcut {
+    margin-left: auto;
+    font-size: 10.5px;
+    font-weight: 600;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: #94a3b8;
+    background: rgba(241, 245, 249, 0.85);
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+.flow-ref-more-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #e6f4f6;
+    color: #106876;
+}
+
+.flow-ref-dropdown-divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 4px 2px;
+}
+
+.flow-ref-dropdown-item {
+    width: 100%;
+    text-align: left;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: transparent;
+    border: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.flow-ref-dropdown-item:hover {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.flow-ref-dropdown-item.active {
+    background: #f0fdfa;
+    color: #106876;
+}
+
+.flow-ref-dropdown-item .flow-ref-dropdown-icon {
+    color: #64748b;
+    flex-shrink: 0;
+    transition: color 0.12s ease;
+}
+
+.flow-ref-dropdown-item:hover .flow-ref-dropdown-icon {
+    color: #0f172a;
+}
+
+.flow-ref-dropdown-item.active .flow-ref-dropdown-icon {
+    color: #106876;
+}
+
+.flow-ref-dropdown-item .shortcut-tag {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 400;
+    color: #94a3b8;
+}

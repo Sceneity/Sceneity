@@ -1,0 +1,476 @@
+/* AudioPage.css - Black & White Monochrome Layout */
+:root {
+  --audio-font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --audio-bg: #ffffff;
+  --audio-surface: #ffffff;
+  --audio-surface-alt: #f5f5f5;
+  --audio-border: #e5e5e5;
+  --audio-text: #000000;
+  --audio-text-secondary: #555555;
+  --audio-text-muted: #888888;
+  --audio-primary: #000000;
+  --audio-primary-hover: #222222;
+  --audio-accent-bg: #f0f0f0;
+  --audio-radius: 12px;
+}
+
+/* ─── Global Audio Typography ─── */
+.audio-layout,
+.audio-page,
+.audio-workspace,
+.audio-creator-panel,
+.audio-panel-shell,
+.audio-modal-content,
+.audio-empty-container,
+.audio-dropdown-field,
+.audio-dropdown-container,
+.audio-list-section,
+.audio-library-panel {
+  font-family: var(--audio-font);
+}
+
+.audio-page h1,
+.audio-page h2,
+.audio-page h3,
+.audio-page h4,
+.audio-page h5,
+.audio-page h6,
+.audio-panel-title h2,
+.audio-modal-header h3,
+.audio-empty-title,
+.audio-list-header h3,
+.music-settings-title {
+  font-family: var(--audio-font);
+  letter-spacing: -0.01em;
+}
+
+.audio-page label,
+.audio-field-label,
+.audio-dropdown-label,
+.audio-modal-body label,
+.form-group label {
+  font-family: var(--audio-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--audio-text, #111827);
+  display: block;
+  line-height: 1.2;
+}
+
+.audio-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.audio-page input,
+.audio-page textarea,
+.audio-page select,
+.audio-page button,
+.audio-panel-input,
+.audio-clean-textarea,
+.audio-dropdown-btn,
+.audio-dropdown-option,
+.audio-panel-btn {
+  font-family: var(--audio-font);
+}
+
+/* ─── Global: Kill horizontal scroll everywhere ─── */
+.audio-layout,
+.audio-page,
+.audio-workspace,
+.audio-creator-panel,
+.audio-panel-shell,
+.audio-tab-form-body,
+.audio-content-grid,
+.audio-list-section,
+.audio-library-panel,
+.audio-list {
+  overflow-x: hidden;
+}
+
+/* ─── Thin scrollbar styling ─── */
+.audio-tab-form-body,
+.audio-list,
+.audio-mobile-sheet {
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d4 transparent;
+}
+
+.audio-tab-form-body::-webkit-scrollbar,
+.audio-list::-webkit-scrollbar,
+.audio-mobile-sheet::-webkit-scrollbar {
+  width: 4px;
+}
+
+.audio-tab-form-body::-webkit-scrollbar-track,
+.audio-list::-webkit-scrollbar-track,
+.audio-mobile-sheet::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.audio-tab-form-body::-webkit-scrollbar-thumb,
+.audio-list::-webkit-scrollbar-thumb,
+.audio-mobile-sheet::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 10px;
+}
+
+.audio-tab-form-body::-webkit-scrollbar-thumb:hover,
+.audio-list::-webkit-scrollbar-thumb:hover,
+.audio-mobile-sheet::-webkit-scrollbar-thumb:hover {
+  background: #aaaaaa;
+}
+
+.audio-layout {
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  display: flex;
+  background-color: var(--audio-bg);
+  color: var(--audio-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  overflow: hidden;
+}
+
+.audio-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ─── Desktop: Two-Column Grid ─── */
+.audio-workspace {
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.audio-page.has-active-player .audio-workspace {
+  padding-bottom: 76px;
+}
+
+/* ─── Left Creator Panel ─── */
+.audio-creator-panel {
+  background: var(--audio-bg);
+  border-right: 1px solid var(--audio-border);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.audio-panel-shell {
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Left panel header — visible on desktop only */
+.audio-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 14px 20px;
+  border-bottom: 1px solid var(--audio-border);
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Mobile sheet header — hidden on desktop */
+.audio-mobile-sheet-header {
+  display: none;
+}
+
+.audio-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.audio-panel-title h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--audio-text);
+}
+
+.creator-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--audio-accent-bg);
+  color: var(--audio-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.audio-tab-form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  padding: 0 20px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* ─── Clean Inputs ─── */
+.audio-panel-input,
+.audio-clean-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--audio-border);
+  border-radius: 10px;
+  background: var(--audio-bg);
+  color: var(--audio-text);
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.18s ease;
+}
+
+.audio-panel-input:focus,
+.audio-clean-textarea:focus {
+  outline: none;
+  border-color: var(--audio-text);
+  box-shadow: none;
+}
+
+.audio-clean-textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.audio-panel-action-row {
+  margin-top: auto;
+  padding: 4px 20px 0 20px;
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ─── Primary Generate Button ─── */
+.audio-panel-btn {
+  width: 100%;
+  padding: 13px 20px;
+  min-height: 48px;
+  background: var(--audio-primary, #000000);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  font-family: var(--audio-font);
+}
+
+.audio-panel-btn:hover:not(:disabled) {
+  background: var(--audio-primary-hover, #222222);
+}
+
+.audio-panel-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.audio-error-msg {
+  color: #000000;
+  background: #f5f5f5;
+  border: 1px solid var(--audio-border);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.spin-loader {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Medium Screens (769px – 1024px) ─── */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .audio-workspace {
+    grid-template-columns: 340px minmax(0, 1fr);
+  }
+}
+
+/* ─── Large / Ultra-wide (1600px+) ─── */
+@media (min-width: 1600px) {
+  .audio-workspace {
+    grid-template-columns: 460px minmax(0, 1fr);
+  }
+}
+
+/* ─── Mobile (≤ 768px) ─── */
+@media (max-width: 768px) {
+  .audio-layout {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .audio-page {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .audio-workspace {
+    grid-template-columns: 1fr;
+    padding: 0;
+    height: auto;
+    overflow: visible;
+  }
+
+  .audio-page.has-active-player .audio-workspace {
+    padding-bottom: 80px;
+  }
+
+  .audio-creator-panel {
+    border-right: none;
+  }
+
+  /* Hide left panel header on mobile — sheet header is used instead */
+  .audio-panel-header {
+    display: none;
+  }
+
+  /* ─── Mobile Generator FAB ─── */
+  .audio-mobile-generator-fab {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid var(--audio-border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 90;
+    transition: all 0.2s ease;
+  }
+
+  .audio-mobile-generator-fab:hover,
+  .audio-mobile-generator-fab:active {
+    background: #f5f5f5;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  }
+
+  .audio-page.has-active-player .audio-mobile-generator-fab {
+    bottom: 96px;
+  }
+
+  /* ─── Mobile Bottom Sheet ─── */
+  .audio-mobile-sheet {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-top: 1px solid var(--audio-border);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.12);
+    z-index: 900;
+    transform: translateY(100%);
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    max-height: 85vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .audio-mobile-sheet.audio-mobile-sheet-open {
+    transform: translateY(0);
+  }
+
+  .audio-mobile-sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--audio-border);
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    z-index: 10;
+  }
+
+  .audio-mobile-sheet-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--audio-text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .audio-mobile-sheet-close {
+    background: transparent;
+    border: none;
+    color: var(--audio-text-muted);
+    cursor: pointer;
+    padding: 6px;
+  }
+
+  .audio-mobile-generator-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 890;
+  }
+}

@@ -1,0 +1,115 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sceneity Creative OS — Storyboard Studio
+   Component: VisualControls.css
+   Style presets selector, visual prompt textarea, and duration slider
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.visual-controls-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 12px;
+}
+
+.visual-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.visual-field-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.visual-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.visual-auto-compose-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: 10px;
+    font-weight: 600;
+    color: #106876;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.visual-auto-compose-btn:hover {
+    color: #0d5460;
+    text-decoration: underline;
+}
+
+.visual-select {
+    width: 100%;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #0f172a;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.visual-select:focus {
+    border-color: #106876;
+    box-shadow: 0 0 0 2px rgba(16, 104, 118, 0.12);
+    background-color: #ffffff;
+}
+
+.visual-prompt-textarea {
+    width: 100%;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #0f172a;
+    line-height: 1.5;
+    outline: none;
+    resize: vertical;
+    min-height: 80px;
+    transition: all 0.15s ease;
+}
+
+.visual-prompt-textarea:focus {
+    border-color: #106876;
+    box-shadow: 0 0 0 2px rgba(16, 104, 118, 0.12);
+    background-color: #ffffff;
+}
+
+.visual-input {
+    width: 100%;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: #0f172a;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.visual-input:focus {
+    border-color: #106876;
+    box-shadow: 0 0 0 2px rgba(16, 104, 118, 0.12);
+    background-color: #ffffff;
+}
+
+.visual-duration-input {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}

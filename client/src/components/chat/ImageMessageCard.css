@@ -1,0 +1,362 @@
+/* ── ImageMessageCard.css (Pure Image + Floating Buttons Overlay) ── */
+
+.image-message-card {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    margin: 10px 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    display: inline-block;
+    width: 100%;
+    max-width: 560px;
+    box-sizing: border-box;
+}
+
+/* ── Clean Image Preview Container (Respective Aspect Ratio) ── */
+.image-message-preview-wrap {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: zoom-in;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 120px;
+    max-height: 520px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
+    transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.image-message-preview-wrap.loading {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+}
+
+.image-message-preview-wrap:hover {
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.13);
+    border-color: rgba(0, 0, 0, 0.14);
+}
+
+.image-message-preview-wrap:focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 2px;
+}
+
+.image-message-preview {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+.image-message-preview.loading {
+    opacity: 0;
+}
+
+.image-message-preview.loaded {
+    opacity: 1;
+}
+
+.image-message-preview-wrap:hover .image-message-preview {
+    transform: scale(1.015);
+}
+
+/* ── Floating Buttons ON Image ── */
+.image-message-overlay-actions {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 1;
+    opacity: 0.82;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.image-message-preview-wrap:hover .image-message-overlay-actions {
+    opacity: 1;
+}
+
+.image-overlay-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.image-overlay-btn:hover {
+    background: rgba(15, 23, 42, 0.92);
+    border-color: rgba(255, 255, 255, 0.35);
+    transform: scale(1.06);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.image-overlay-btn.download-btn.downloaded {
+    background: #10b981;
+    border-color: #10b981;
+}
+
+/* Skeleton Loading State */
+.image-message-skeleton {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%);
+    background-size: 200% 100%;
+    animation: imageShimmer 1.8s infinite linear;
+}
+
+@keyframes imageShimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.skeleton-icon {
+    color: #94a3b8;
+}
+
+/* Error State */
+.image-message-error {
+    min-height: 160px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 24px;
+    color: #64748b;
+    text-align: center;
+    box-sizing: border-box;
+    cursor: default;
+}
+
+.image-message-error strong {
+    color: #334155;
+    font-size: 13.5px;
+}
+
+/* ── Lightbox Fullscreen Modal (Simple & Clean White Theme) ── */
+.image-lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: lightboxFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes lightboxFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.image-lightbox-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 28px;
+    background: transparent;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    flex-shrink: 0;
+}
+
+.image-lightbox-header-info {
+    display: flex;
+    align-items: center;
+    max-width: 65%;
+    overflow: hidden;
+}
+
+.image-lightbox-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.01em;
+}
+
+.image-lightbox-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.image-lightbox-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.image-lightbox-btn:hover {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+/* Primary Download Button for White Theme Contrast */
+.image-lightbox-btn.primary-download {
+    background: #0f172a;
+    color: #ffffff;
+    border: 1px solid #0f172a;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+}
+
+.image-lightbox-btn.primary-download:hover {
+    background: #1e293b;
+    border-color: #1e293b;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+    transform: translateY(-1px);
+}
+
+.image-lightbox-btn.primary-download.downloaded {
+    background: #10b981;
+    color: #ffffff;
+    border-color: #10b981;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+
+.image-lightbox-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.image-lightbox-close:hover {
+    background: #fee2e2;
+    color: #ef4444;
+    border-color: #fecaca;
+}
+
+.image-lightbox-content {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.image-lightbox-image {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    background: #ffffff;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.03);
+    animation: lightboxImageZoom 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+}
+
+@keyframes lightboxImageZoom {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Spinner Icon */
+.spin-icon {
+    animation: iconSpin 1s infinite linear;
+}
+
+@keyframes iconSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ── Responsive Adjustments ── */
+@media (max-width: 640px) {
+    .image-message-card {
+        max-width: 100%;
+    }
+
+    .image-message-preview {
+        max-height: 420px;
+    }
+
+    .image-overlay-btn {
+        width: 34px;
+        height: 34px;
+    }
+
+    .image-lightbox-topbar {
+        padding: 12px 16px;
+    }
+
+    .image-lightbox-header-info {
+        max-width: 42%;
+    }
+
+    .image-lightbox-btn {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .image-lightbox-btn span {
+        display: none;
+    }
+
+    .image-lightbox-content {
+        padding: 16px;
+    }
+}

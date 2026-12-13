@@ -1,0 +1,313 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sceneity Creative OS — Storyboard Studio
+   Component: ContinuityIssues.css
+   Continuity violations list, 1-click auto-repair buttons, and score indicator
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.continuity-panel-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.continuity-score-card {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.continuity-status-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.continuity-status-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.continuity-status-icon.has-issues {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.continuity-status-icon.clean {
+    background-color: #d1fae5;
+    color: #047857;
+}
+
+.continuity-status-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+}
+
+.continuity-status-score {
+    font-size: 10px;
+    color: #64748b;
+    margin: 2px 0 0 0;
+}
+
+.continuity-refresh-btn {
+    padding: 6px;
+    border-radius: 6px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.continuity-refresh-btn:hover:not(:disabled) {
+    color: #106876;
+    border-color: #cbd5e1;
+}
+
+.continuity-refresh-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-auto-fix-all {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background-color: rgba(16, 104, 118, 0.08);
+    color: #106876;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid rgba(16, 104, 118, 0.2);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-auto-fix-all:hover:not(:disabled) {
+    background-color: rgba(16, 104, 118, 0.15);
+}
+
+.btn-auto-fix-all:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Checklist Box */
+.continuity-checklist-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.checklist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.checklist-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.checklist-tag {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border: 1px solid #f1f5f9;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 10px;
+}
+
+.check-label {
+    color: #475569;
+    font-weight: 500;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.check-status {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+.check-status.ok {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.check-status.warn {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+/* Quick Fix Row */
+.continuity-quick-fix-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.quick-fix-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.quick-fix-pill-btn:hover {
+    border-color: #106876;
+    color: #106876;
+    background: rgba(16, 104, 118, 0.04);
+}
+
+.issue-suggestion-text {
+    font-size: 10.5px;
+    color: #475569;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 4px 6px;
+    border-radius: 4px;
+    margin: 2px 0 0 0;
+}
+
+.continuity-issues-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.continuity-empty-box {
+    padding: 16px;
+    text-align: center;
+    background-color: #f8fafc;
+    border-radius: 10px;
+    border: 1px dashed #cbd5e1;
+    color: #64748b;
+}
+
+.continuity-empty-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    margin: 6px 0 2px 0;
+}
+
+.continuity-empty-desc {
+    font-size: 10px;
+    color: #94a3b8;
+    margin: 0;
+}
+
+.continuity-issue-card {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background-color: #fffbeb;
+    border: 1px solid #fef3c7;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.issue-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.issue-type-badge {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: #fde68a;
+    color: #78350f;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.issue-severity-text {
+    font-size: 10px;
+    font-weight: 600;
+    color: #b45309;
+    text-transform: capitalize;
+}
+
+.issue-message-text {
+    font-size: 11px;
+    color: #334155;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.issue-repair-btn {
+    align-self: flex-end;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background-color: #d97706;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.issue-repair-btn:hover:not(:disabled) {
+    background-color: #b45309;
+}
+
+.issue-repair-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

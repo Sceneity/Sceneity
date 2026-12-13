@@ -1,0 +1,254 @@
+/* ProductionBreakdownDialog.css */
+
+.pb-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(6px);
+    padding: 1rem;
+}
+
+.pb-dialog-modal {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+    border: 1px solid #e2e8f0;
+    width: 100%;
+    max-width: 64rem;
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+    overflow: hidden;
+    animation: fadeInScale 0.15s ease-out;
+    font-size: 12px;
+}
+
+.pb-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.pb-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pb-header-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #f0fdfa;
+    color: #106876;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.pb-header-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.pb-header-desc {
+    font-size: 12px;
+    color: #64748b;
+    margin: 2px 0 0 0;
+}
+
+.pb-close-btn {
+    padding: 6px;
+    color: #94a3b8;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pb-close-btn:hover {
+    color: #334155;
+    background: #f1f5f9;
+}
+
+.pb-tabs {
+    display: flex;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0 20px;
+    gap: 20px;
+    background: #f8fafc;
+}
+
+.pb-tab-btn {
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.pb-tab-btn:hover {
+    color: #0f172a;
+}
+
+.pb-tab-btn.active {
+    color: #106876;
+    border-bottom-color: #106876;
+}
+
+.pb-dialog-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+    background: #ffffff;
+}
+
+.pb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.pb-table th, .pb-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.pb-table th {
+    font-weight: 600;
+    color: #475569;
+    background: #f8fafc;
+    position: sticky;
+    top: 0;
+}
+
+.pb-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.pb-table tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.pb-list-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.pb-list-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.pb-list-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.pb-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 12px;
+    color: #334155;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.pb-list li {
+    padding: 6px 0;
+    border-bottom: 1px solid #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pb-list li:last-child {
+    border-bottom: none;
+}
+
+.pb-badge {
+    background: #e2e8f0;
+    color: #475569;
+    padding: 2px 6px;
+    border-radius: 12px;
+    font-size: 10px;
+}
+
+.pb-schedule-group {
+    margin-bottom: 24px;
+}
+
+.pb-schedule-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    background: #e2e8f0;
+    padding: 8px 12px;
+    border-radius: 8px 8px 0 0;
+    margin: 0;
+}
+
+.pb-dialog-footer {
+    padding: 12px 20px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: flex-end;
+    background: #f8fafc;
+}
+
+.pb-done-btn {
+    padding: 8px 16px;
+    background: #1e293b;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.pb-done-btn:hover {
+    background: #0f172a;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

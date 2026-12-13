@@ -1,0 +1,101 @@
+.flow-minimap-card {
+    position: fixed;
+    bottom: 84px;
+    right: 24px;
+    width: 220px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    z-index: 45;
+    overflow: hidden;
+    user-select: none;
+}
+
+.flow-minimap-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #f8fafc;
+}
+
+.flow-minimap-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #475569;
+    display: flex;
+    align-items: center;
+}
+
+.flow-minimap-close {
+    background: none;
+    border: none;
+    padding: 2px;
+    border-radius: 4px;
+    color: #94a3b8;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flow-minimap-close:hover {
+    color: #0f172a;
+    background: #e2e8f0;
+}
+
+.flow-minimap-canvas-area {
+    width: 220px;
+    height: 140px;
+    background: #ffffff;
+    cursor: crosshair;
+    position: relative;
+}
+
+.flow-minimap-toggle-btn {
+    position: fixed;
+    bottom: 84px;
+    right: 24px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 45;
+    transition: all 0.15s ease;
+}
+
+.flow-minimap-toggle-btn:hover {
+    color: #106876;
+    border-color: #106876;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .flow-minimap-card {
+        bottom: 64px;
+        right: 12px;
+        width: 170px;
+        z-index: 120;
+    }
+    .flow-minimap-canvas-area {
+        width: 170px;
+        height: 100px;
+    }
+    .flow-minimap-toggle-btn {
+        bottom: 64px;
+        right: 12px;
+        width: 32px;
+        height: 32px;
+        z-index: 120;
+    }
+}

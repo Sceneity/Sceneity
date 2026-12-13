@@ -1,0 +1,1258 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cinzel+Decorative:wght@700&display=swap');
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: #ffffff;
+  color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+/* Header */
+.sidebar-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding: 0 8px;
+}
+
+.app-logo {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-logo:hover {
+  opacity: 0.9;
+  transform: none;
+}
+
+.logo-text {
+  font-family: 'Cinzel Decorative', 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #096872 0%, #0e7d8a 35%, #149c97 70%, #00b4d8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.2;
+  display: inline-block;
+  filter: drop-shadow(0 2px 8px rgba(9, 104, 114, 0.15));
+}
+
+.logo-scene,
+.logo-intell,
+.logo-ity,
+.logo-studio {
+  font-family: 'Cinzel Decorative', 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #096872 0%, #0e7d8a 35%, #149c97 70%, #00b4d8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Navigation Area */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.nav-item {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.nav-item:hover {
+  background: #f0f7f8;
+  color: #106876;
+}
+
+.nav-item.active {
+  background: #e8f4f6;
+  color: #106876;
+  font-weight: 600;
+}
+
+.nav-item.active svg {
+  color: #106876;
+}
+
+.new-chat-btn {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 12px;
+  color: #106876;
+  font-weight: 600;
+}
+
+.new-chat-btn:hover {
+  background: #ffffff;
+  border-color: #106876;
+  box-shadow: 0 4px 12px rgba(16, 104, 118, 0.1);
+}
+
+.create-btn {
+  background: transparent;
+  border: none;
+  color: #4b5563;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.create-btn:hover {
+  background: #f0f7f8;
+  color: #106876;
+}
+
+.create-btn.active {
+  background: #e8f4f6;
+  color: #106876;
+  font-weight: 600;
+}
+
+.create-btn.active svg {
+  color: #106876;
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Central History Section of Sidebar */
+.sidebar-central-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sidebar.collapsed .sidebar-central-section {
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* History Section & Main Scrollable Content */
+.sidebar-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-right: -8px;
+  padding-right: 8px;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+
+.sidebar-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+}
+
+.sidebar-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Deprecated history styles moved to SidebarHistory.css */
+
+
+
+
+/* Projects Section */
+.projects-section {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  padding: 0 0 0 12px;
+}
+
+.section-header h4 {
+  margin: 0;
+  color: var(--text-muted, #9ca3af);
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.icon-btn-small {
+  background: none;
+  border: none;
+  color: var(--text-muted, #9ca3af);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.icon-btn-small:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary, #374151);
+}
+
+/* Footer & Settings - Minimal */
+.sidebar-footer {
+  /* margin-top: auto; - Removed to sit directly below bottom nav group */
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0 0 0;
+  border-top: 1px solid var(--border-light, #e5e7eb);
+}
+
+.footer-icon-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary, #6b7280);
+  transition: all 0.15s ease;
+}
+
+
+.settings-btn {
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1a1a;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.15s ease;
+}
+
+.settings-btn:hover {
+  color: var(--text-primary, #1f2937);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+/* Mobile Responsive */
+.mobile-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary, #6b7280);
+  padding: 4px;
+  display: none;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.mobile-close-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 9999;
+    transform: translateX(-100%);
+    background: #ffffff;
+    width: 280px;
+    max-width: calc(100vw - 64px);
+    box-shadow: 8px 0 40px rgba(0, 0, 0, 0.08);
+    border-right: 1px solid rgba(0,0,0,0.04);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .mobile-close-btn {
+    display: flex;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    margin-right: 0;
+    transition: all 0.2s ease;
+  }
+
+  .mobile-close-btn:hover {
+    background: #f9fafb;
+    color: #111;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .sidebar-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .sidebar-header-row {
+    margin-bottom: 24px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .app-logo {
+    font-size: 22px;
+  }
+
+  .nav-item {
+    padding: 14px 16px;
+    font-size: 16px;
+    border-radius: 14px;
+    margin-bottom: 4px;
+  }
+
+  .history-chat {
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+
+  .sidebar-footer {
+    padding: 20px 8px;
+    margin-top: auto;
+  }
+
+  .footer-icon-btn {
+    width: 44px;
+    height: 44px;
+    background: #f9fafb;
+  }
+}
+
+/* Desktop Sidebar Toggle */
+.desktop-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary, #6b7280);
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  transition: all 0.2s;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+}
+
+@media (min-width: 769px) {
+  .desktop-close-btn {
+    display: flex;
+  }
+}
+
+.desktop-close-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #111;
+}
+
+/* Collapsed Sidebar (Desktop Only) */
+@media (min-width: 769px) {
+  .sidebar.collapsed {
+    width: 64px;
+    padding: 24px 12px;
+  }
+
+  .sidebar.collapsed .sidebar-footer {
+    flex-direction: column-reverse;
+    padding: 16px 0;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .sidebar.collapsed .app-logo {
+    display: none;
+  }
+
+  .sidebar.collapsed .sidebar-header-row {
+    justify-content: center;
+    margin-bottom: 24px;
+    padding: 0;
+  }
+
+  .sidebar.collapsed .desktop-close-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    flex-basis: 40px;
+  }
+
+  .sidebar.collapsed .nav-item span,
+  .sidebar.collapsed .settings-btn span,
+  .sidebar.collapsed .collapsed-hidden {
+    display: none;
+  }
+
+  .sidebar.collapsed .nav-item,
+  .sidebar.collapsed .settings-btn {
+    justify-content: center;
+    padding: 10px 0;
+  }
+
+  .sidebar.collapsed .project-name,
+  .sidebar.collapsed .project-icon-wrapper,
+  .sidebar.collapsed .section-header h4,
+  .sidebar.collapsed .add-project-btn,
+  .sidebar.collapsed .project-chats {
+    display: none;
+  }
+
+  .sidebar.collapsed .project-item {
+    justify-content: center;
+    padding: 10px 0;
+  }
+}
+
+/* Project Creation Modal */
+.project-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.2s ease-out;
+}
+
+.project-modal {
+  background: rgba(255, 255, 255, 0.95);
+  width: 90%;
+  max-width: 480px;
+  padding: 32px;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.02em;
+}
+
+.close-btn {
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: #111827;
+  transform: rotate(90deg);
+}
+
+.modal-icon-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.folder-icon-bg {
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  color: #374151;
+  padding: 20px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.modal-field label .optional {
+  font-weight: 400;
+  color: #9ca3af;
+  margin-left: 4px;
+  text-transform: none;
+}
+
+.project-modal input,
+.project-modal textarea,
+.modal-field input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  font-size: 15px;
+  background: #ffffff;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+  font-family: inherit;
+  color: #111827;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.project-modal textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.project-modal input:focus,
+.project-modal textarea:focus,
+.modal-field input:focus {
+  outline: none;
+  border-color: #6366f1;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.project-modal input::placeholder,
+.modal-field input::placeholder {
+  color: #9ca3af;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.modal-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.modal-btn.cancel {
+  background: transparent;
+  color: var(--text-primary, #374151);
+  border: 1px solid var(--border-light, #e5e7eb);
+}
+
+.modal-btn.cancel:hover {
+  background: var(--bg-secondary, #f9fafb);
+}
+
+.modal-btn.confirm {
+  background: #106876;
+  color: white;
+}
+
+.modal-btn.confirm:hover {
+  background: #0d535e;
+}
+
+.modal-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Project Item styling */
+.project-item-container {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 4px !important;
+}
+
+.project-item-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-actions {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+
+.project-item-container:hover .project-actions,
+.project-actions:has(.item-menu-btn.active) {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* History Actions */
+.history-actions {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  z-index: 10;
+}
+
+.history-chat-container:hover .history-actions,
+.history-actions:has(.item-menu-btn.active),
+.history-actions:hover {
+  opacity: 1;
+  visibility: visible;
+}
+
+.project-chats .history-actions {
+  transform: translateY(-50%) scale(0.8);
+}
+
+
+/* Item Menu styles are now imported from ItemMenu.css via the component */
+
+
+/* Project Error */
+.project-error {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #ef4444;
+  background: #fee2e2;
+  border-radius: 6px;
+  margin: 4px 0;
+}
+
+/* Spinner animation */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Button flex alignment for spinner */
+.modal-btn.confirm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Active Project State */
+.project-item-container.active {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.project-item-container.active:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* Project Folder Structure */
+.project-folder {
+  margin-bottom: 2px;
+}
+
+/* Expand/Collapse Button */
+.project-icon-wrapper {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-icon-wrapper .folder-icon {
+  transition: opacity 0.15s ease;
+  color: #106876;
+}
+
+.project-icon-wrapper .expand-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+/* On hover: hide folder, show chevron */
+.project-item-container:hover .folder-icon {
+  opacity: 0;
+}
+
+.project-item-container:hover .expand-btn {
+  opacity: 1;
+}
+
+.expand-btn {
+  background: transparent;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary, #666);
+  transition: all 0.15s ease;
+  border-radius: 4px;
+}
+
+.expand-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--text-primary, #1a1a1a);
+}
+
+.project-chats {
+  margin-left: 18px;
+  margin-top: 2px;
+  margin-bottom: 8px;
+}
+
+.project-chat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--text-secondary, #666);
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.project-chat-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--text-primary, #1a1a1a);
+}
+
+.project-chat-item.active {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-primary, #1a1a1a);
+}
+
+.project-chat-item.active svg {
+  opacity: 1;
+}
+
+.project-chat-item.empty {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.project-chat-item.empty:hover {
+  background: transparent;
+}
+
+.project-chat-item svg {
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.project-chat-item span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+/* Project Chat Actions (Three-dot menu) */
+.project-chat-actions {
+  position: relative;
+  margin-left: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  color: #106876;
+}
+
+.project-chat-item:hover .project-chat-actions {
+  opacity: 1;
+  visibility: visible;
+}
+
+.project-chat-item .project-chat-actions .item-menu-btn {
+  padding: 4px;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--text-secondary, #666);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.project-chat-item .project-chat-actions .item-menu-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--text-primary, #1a1a1a);
+}
+
+.project-chat-item .project-chat-actions .item-menu-btn.active {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* Keep menu visible when it's open */
+.project-chat-item .project-chat-actions:has(.item-menu-btn.active) {
+  opacity: 1;
+  visibility: visible;
+}
+
+.project-new-chat-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--text-secondary, #666);
+  background: transparent;
+  border: 1px dashed rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.project-new-chat-btn:hover {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.25);
+  color: var(--text-primary, #1a1a1a);
+}
+
+
+/* ========================================
+   Delete Dialog - Clean & Modern Design
+   ======================================== */
+
+.delete-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.delete-dialog {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 32px;
+  width: 360px;
+  max-width: 90%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: modalScaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.delete-dialog-icon {
+  width: 56px;
+  height: 56px;
+  background: #fee2e2;
+  color: #ef4444;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transform: rotate(-5deg);
+  transition: transform 0.3s ease;
+}
+
+.delete-dialog:hover .delete-dialog-icon {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.delete-dialog-title {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.02em;
+}
+
+.delete-dialog-message {
+  margin: 0 0 28px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+.delete-dialog-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.delete-dialog-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.delete-dialog-btn.cancel {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.delete-dialog-btn.cancel:hover {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.delete-dialog-btn.confirm {
+  background: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.delete-dialog-btn.confirm:hover {
+  background: #dc2626;
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.3);
+  transform: translateY(-1px);
+}
+
+.delete-dialog-btn.confirm:active {
+  transform: translateY(0);
+}
+
+.delete-dialog-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Projects specific styles */
+.add-project-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted, #9ca3af);
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.add-project-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary, #374151);
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.project-item {
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary, #374151);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: #111827;
+}
+
+.project-icon {
+  color: #1e1e1e;
+  flex-shrink: 0;
+}
+
+.project-name {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.no-projects {
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--text-muted, #9ca3af);
+  font-style: italic;
+}
+
+.delete-modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 0;
+}
+
+.delete-warning {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+.delete-warning strong {
+  color: #111827;
+  font-weight: 700;
+}
+
+.modal-btn.delete {
+  background: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.modal-btn.delete:hover {
+  background: #dc2626;
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.3);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: min(88vw, 320px);
+    max-width: 88vw;
+    padding: 18px 12px calc(18px + env(safe-area-inset-bottom));
+  }
+
+  .sidebar-content {
+    margin-right: -12px;
+    padding-right: 12px;
+  }
+
+  .nav-item,
+  .history-chat {
+    min-height: 46px;
+  }
+
+  .project-modal-overlay,
+  .delete-dialog-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .project-modal,
+  .delete-dialog {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    overflow-y: auto;
+    border-radius: 22px 22px 0 0;
+    padding: 22px 18px calc(22px + env(safe-area-inset-bottom));
+  }
+
+  .modal-actions,
+  .delete-dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-btn,
+  .delete-dialog-btn {
+    width: 100%;
+    min-height: 46px;
+  }
+}
+

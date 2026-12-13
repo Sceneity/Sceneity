@@ -1,0 +1,275 @@
+.image-editor-bottom-toolbar {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  z-index: 5;
+  transform: translateX(-50%);
+  height: 48px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+  padding: 5px 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.image-editor-bottom-toolbar .tool-label {
+  display: none;
+}
+
+.image-editor-bottom-toolbar button {
+  border: 0;
+  background: transparent;
+  color: #000000;
+  display: inline-flex;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.image-editor-bottom-toolbar .tool-icon-wrapper {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.image-editor-bottom-toolbar button.active .tool-icon-wrapper {
+  background: #0ea5e9;
+  color: #ffffff;
+}
+
+.image-editor-bottom-toolbar button:hover:not(.active) .tool-icon-wrapper {
+  background: #f1f5f9;
+}
+
+.image-editor-zoom-status {
+  position: absolute;
+  right: 34px;
+  bottom: 16px;
+  z-index: 5;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+}
+
+.image-editor-zoom-status button {
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none;
+  transition: all 0.2s ease;
+}
+
+.image-editor-zoom-status button:hover {
+  background: #f1f5f9;
+}
+
+.image-editor-zoom-status .zoom-icon-btn {
+  width: 28px;
+  padding: 0;
+}
+
+.image-editor-zoom-status .zoom-percent-btn {
+  min-width: 44px;
+}
+
+.image-editor-zoom-status .zoom-chip {
+  font-size: 11px;
+  color: #4b5565;
+  padding: 0 6px;
+}
+
+@media (max-width: 960px) {
+  .image-editor-bottom-toolbar {
+    bottom: 10px;
+  }
+
+  .image-editor-zoom-status {
+    right: 16px;
+    bottom: 10px;
+  }
+}
+
+@media (max-width: 620px) {
+  .image-editor-zoom-status {
+    display: flex;
+    top: 8px;
+    left: 8px;
+    right: auto;
+    bottom: auto;
+    z-index: 50;
+    height: 26px;
+    gap: 0;
+    padding: 0;
+    max-width: calc(100% - 132px);
+    overflow: hidden;
+  }
+
+  .image-editor-zoom-status button {
+    height: 26px;
+    min-height: 26px;
+    min-width: 0;
+    border-radius: 6px;
+    background: transparent;
+    box-shadow: none;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+
+  .image-editor-zoom-status .zoom-icon-btn {
+    width: 28px;
+    min-width: 28px;
+    padding: 0;
+  }
+
+  .image-editor-zoom-status .zoom-percent-btn {
+    min-width: 42px;
+    max-width: 52px;
+    padding: 0 6px;
+  }
+
+  .image-editor-zoom-status .zoom-chip {
+    min-width: 30px;
+    padding: 0 6px;
+    font-size: 10px;
+  }
+
+  .image-editor-bottom-toolbar {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    transform: none;
+    border-radius: 0;
+    padding: 4px 12px calc(4px + env(safe-area-inset-bottom));
+    margin: 0;
+    border: none;
+    background: #f4f5f7;
+    backdrop-filter: none;
+    box-shadow: none;
+    z-index: 50;
+    gap: 6px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+}
+
+.image-editor-bottom-toolbar button {
+    flex: 0 0 auto;
+    min-width: 56px;
+    min-height: 46px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 0;
+    margin: 0;
+    background: transparent !important;
+    color: #000000;
+  }
+  
+  .image-editor-bottom-toolbar .tool-icon-wrapper {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: transparent;
+    transition: background-color 0.2s ease;
+  }
+
+  .image-editor-bottom-toolbar button.active {
+    color: #0ea5e9;
+  }
+
+  .image-editor-bottom-toolbar button.active .tool-icon-wrapper {
+    background: #0ea5e9;
+    color: #ffffff;
+  }
+
+  .image-editor-bottom-toolbar button:hover:not(.active) .tool-icon-wrapper {
+    background: #f1f5f9;
+  }
+
+  .image-editor-bottom-toolbar .tool-label {
+    display: block;
+    max-width: 100%;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.15;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+}
+
+@media (max-width: 380px) {
+  .image-editor-zoom-status {
+    top: 7px;
+    left: 7px;
+    height: 24px;
+    max-width: calc(100% - 116px);
+  }
+
+  .image-editor-zoom-status button {
+    height: 24px;
+    min-height: 24px;
+    padding: 0 4px;
+    font-size: 10px;
+  }
+
+  .image-editor-zoom-status .zoom-icon-btn {
+    width: 26px;
+    min-width: 26px;
+  }
+
+  .image-editor-zoom-status .zoom-percent-btn {
+    min-width: 38px;
+    max-width: 46px;
+  }
+
+  .image-editor-zoom-status .zoom-chip {
+    min-width: 28px;
+    padding: 0 5px;
+  }
+
+  .image-editor-bottom-toolbar {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .image-editor-bottom-toolbar .tool-icon-wrapper {
+    width: 32px;
+    height: 32px;
+  }
+
+  .image-editor-bottom-toolbar .tool-label {
+    font-size: 9px;
+  }
+}
+

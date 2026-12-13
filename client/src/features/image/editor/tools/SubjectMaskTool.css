@@ -1,0 +1,391 @@
+/* ==========================================================================
+   SubjectMaskTool - Clean, Studio-Grade Layout (Matching Editor System)
+   ========================================================================== */
+
+.subject-mask-section-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  box-sizing: border-box;
+}
+
+/* Mode Switcher: Replace / Add / Subtract */
+.subject-mask-mode-pills {
+  display: flex;
+  gap: 3px;
+  background: #f1f5f9;
+  padding: 2.5px;
+  border-radius: 8px;
+}
+
+.subject-mask-mode-pill {
+  flex: 1;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+
+.subject-mask-mode-pill.active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.subject-mask-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.subject-mask-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin: 0;
+}
+
+.subject-mask-status-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: #be185d;
+  background: #fdf2f8;
+  border: 1px solid #fbcfe8;
+  padding: 1.5px 7px;
+  border-radius: 5px;
+  letter-spacing: 0.02em;
+}
+
+.subject-mask-status-badge.is-busy {
+  color: #db2777;
+  background: #fce7f3;
+  animation: target-pulse 1.5s infinite;
+}
+
+@keyframes target-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* Category Grid (Face, Hair, Clothing, Background, Subject) */
+.subject-mask-targets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.subject-target-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.subject-target-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.subject-target-btn.active {
+  background: #ffffff;
+  border-color: #ec4899;
+  color: #0f172a;
+  box-shadow: 0 0 0 1px #ec4899, 0 1px 3px rgba(236, 72, 153, 0.12);
+}
+
+.subject-target-btn.full-width {
+  grid-column: span 2;
+}
+
+.subject-target-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.subject-target-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.subject-target-btn:hover:not(:disabled) .subject-target-icon-box {
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.subject-target-btn.active .subject-target-icon-box {
+  background: #fdf2f8;
+  border-color: #fbcfe8;
+  color: #ec4899;
+}
+
+.subject-target-name {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 600;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subject-target-active-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ec4899;
+  flex-shrink: 0;
+}
+
+.subject-target-spinner {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fbcfe8;
+  border-top-color: #ec4899;
+  border-radius: 50%;
+  animation: target-spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes target-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Quick Tools Row (Point, Invert, Clear) */
+.subject-mask-tools-row {
+  display: flex;
+  gap: 5px;
+}
+
+.subject-mask-tool-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.subject-mask-tool-btn:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.subject-mask-tool-btn.active {
+  background: #e0f2fe;
+  border-color: #38bdf8;
+  color: #0284c7;
+}
+
+/* Inpaint Input Wrapper */
+.subject-mask-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.subject-mask-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+  min-height: 52px;
+  resize: none;
+  box-sizing: border-box;
+  font-family: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.subject-mask-textarea:focus {
+  border-color: #ec4899;
+}
+
+/* Brush refinement & styling popup/accordion */
+.subject-mask-refine-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.subject-mask-refine-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+
+/* Swatches */
+.subject-mask-swatches {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.subject-mask-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease;
+}
+
+.subject-mask-swatch.active {
+  transform: scale(1.2);
+  border-color: #0f172a;
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.15);
+}
+
+/* Primary Action Container (Properly positioned below) */
+.subject-mask-action-container {
+  margin-top: auto;
+  padding-top: 14px;
+  padding-bottom: 8px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.subject-mask-proper-btn {
+  width: 100% !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  border-radius: 9px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  background: #ec4899 !important;
+  color: #ffffff !important;
+  border: none !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 8px rgba(236, 72, 153, 0.35) !important;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-sizing: border-box !important;
+  user-select: none !important;
+}
+
+.subject-mask-proper-btn:hover:not(:disabled) {
+  background: #db2777 !important;
+  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.45) !important;
+  transform: translateY(-1px) !important;
+}
+
+.subject-mask-proper-btn:active:not(:disabled) {
+  transform: translateY(0) !important;
+  box-shadow: 0 1px 4px rgba(236, 72, 153, 0.3) !important;
+}
+
+.subject-mask-proper-btn:disabled {
+  opacity: 0.55 !important;
+  background: #94a3b8 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.subject-mask-secondary-row {
+  display: flex;
+  gap: 6px;
+}
+
+.subject-mask-secondary-btn {
+  flex: 1;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.subject-mask-secondary-btn:hover:not(:disabled) {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.subject-mask-secondary-btn.danger {
+  color: #dc2626;
+  border-color: #fecaca;
+  background: #fff5f5;
+}
+
+.subject-mask-secondary-btn.danger:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+.subject-mask-secondary-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

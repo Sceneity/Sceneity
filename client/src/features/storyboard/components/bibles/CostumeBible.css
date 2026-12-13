@@ -1,0 +1,268 @@
+.costume-bible-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.costume-bible-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.costume-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.costume-subtitle {
+    font-size: 11px;
+    color: #64748b;
+    margin: 2px 0 0 0;
+}
+
+.btn-new-costume {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.btn-new-costume:hover {
+    background: #0369a1;
+}
+
+.costume-char-picker {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.costume-char-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.costume-char-pill:hover {
+    background: #e2e8f0;
+}
+
+.costume-char-pill.active {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #0284c7;
+}
+
+.costume-create-form {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.form-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+.costume-create-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.costume-create-form label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+}
+
+.costume-create-form input {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 11px;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.form-actions-right {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.btn-cancel {
+    padding: 5px 12px;
+    background: transparent;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 11px;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.btn-save {
+    padding: 5px 14px;
+    background: #0284c7;
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.costumes-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 12px;
+}
+
+.costume-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.costume-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 8px;
+}
+
+.costume-card-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    display: block;
+}
+
+.costume-card-char {
+    font-size: 10px;
+    color: #64748b;
+}
+
+.costume-approved-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9.5px;
+    font-weight: 700;
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+    padding: 2px 7px;
+    border-radius: 12px;
+}
+
+.costume-items-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #f8fafc;
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.costume-item-row {
+    display: flex;
+    font-size: 10.5px;
+    gap: 6px;
+}
+
+.item-label {
+    font-weight: 700;
+    color: #64748b;
+    width: 80px;
+    flex-shrink: 0;
+}
+
+.item-val {
+    color: #1e293b;
+    flex: 1;
+}
+
+.costume-continuity-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 10px;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.continuity-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.costume-scenes-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+}
+
+.scenes-label {
+    font-weight: 700;
+    color: #64748b;
+}
+
+.scenes-badges {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.scene-track-pill {
+    background: #e0f2fe;
+    color: #0284c7;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 9px;
+}

@@ -1,0 +1,53 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   VersionHistory Component Styles (Plain CSS)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.flow-drawer.right:not(.flow-drawer-docked-right).flow-version-history-drawer {
+    width: 400px;
+}
+
+.flow-version-history-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.flow-version-diff-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.flow-version-diff-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.flow-version-diff-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.flow-version-diff-tag.added {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.flow-version-diff-tag.removed {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.flow-version-diff-tag.modified {
+    background: #eff6ff;
+    color: #2563eb;
+}

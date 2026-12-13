@@ -1,0 +1,240 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Sceneity Creative OS — Storyboard Studio
+   Component: CinemaView.css
+   Fullscreen Cinematic Preview
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.cinema-view-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #0f172a;
+    color: #f8fafc;
+    overflow: hidden;
+    position: relative;
+}
+
+.cinema-preview-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 24px;
+    min-height: 0;
+}
+
+.cinema-media-wrapper {
+    max-width: 100%;
+    max-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    background-color: #000000;
+}
+
+.cinema-media {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.cinema-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    gap: 16px;
+}
+
+.cinema-empty-icon {
+    width: 64px;
+    height: 64px;
+    opacity: 0.5;
+}
+
+.cinema-empty-text {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.cinema-navigation-controls {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 32px;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.cinema-nav-btn {
+    pointer-events: auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: rgba(15, 23, 42, 0.6);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+}
+
+.cinema-nav-btn:hover:not(:disabled) {
+    background-color: rgba(16, 104, 118, 0.8);
+    transform: scale(1.05);
+}
+
+.cinema-nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.cinema-play-all-btn {
+    position: absolute;
+    top: 24px;
+    right: 32px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background-color: rgba(15, 23, 42, 0.6);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background-color 0.2s;
+}
+
+.cinema-play-all-btn:hover {
+    background-color: rgba(16, 104, 118, 0.8);
+}
+
+.cinema-shot-info-bar {
+    background-color: rgba(15, 23, 42, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.cinema-info-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.cinema-info-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #94a3b8;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+.cinema-info-value {
+    font-size: 14px;
+    color: #f8fafc;
+    font-weight: 500;
+}
+
+.cinema-filmstrip {
+    height: 80px;
+    background-color: #000000;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.cinema-filmstrip::-webkit-scrollbar {
+    height: 6px;
+}
+
+.cinema-filmstrip::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 3px;
+}
+
+.cinema-thumbnail {
+    height: 64px;
+    aspect-ratio: 16/9;
+    background-color: #1e293b;
+    border-radius: 4px;
+    cursor: pointer;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+    position: relative;
+}
+
+.cinema-thumbnail img, .cinema-thumbnail video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cinema-thumbnail.active {
+    border-color: #106876;
+    box-shadow: 0 0 0 2px rgba(16, 104, 118, 0.5);
+}
+
+.cinema-thumbnail:hover:not(.active) {
+    border-color: #475569;
+}
+
+.cinema-thumbnail-empty {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+}
+
+/* Dialogue Subtitle Overlay */
+.cinema-dialogue-overlay {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 80%;
+    z-index: 5;
+}
+
+.cinema-dialogue-text {
+    background: rgba(0, 0, 0, 0.82);
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+    backdrop-filter: blur(8px);
+}
+
+.cinema-speaker {
+    color: #60a5fa;
+    font-weight: 600;
+}
